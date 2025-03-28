@@ -1,0 +1,299 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:pafcosta/common_widgets/custom_text_form_field.dart';
+import 'package:pafcosta/constants/text_font_style.dart';
+import 'package:pafcosta/constants/validator.dart';
+import 'package:pafcosta/gen/assets.gen.dart';
+import 'package:pafcosta/helpers/ui_helpers.dart';
+
+import '../../../../common_widgets/custom_appbar.dart';
+import '../../../../gen/colors.gen.dart';
+
+class SignInScreen extends StatefulWidget {
+  const SignInScreen({super.key});
+
+  @override
+  State<SignInScreen> createState() => _SignInScreenState();
+}
+
+class _SignInScreenState extends State<SignInScreen> {
+  final TextEditingController _nameController = TextEditingController();
+  final TextEditingController _emailController = TextEditingController();
+  final TextEditingController _cargoController = TextEditingController();
+  final TextEditingController _anosController = TextEditingController();
+  final TextEditingController _palavraController = TextEditingController();
+  final _formKey = GlobalKey<FormState>();
+
+  bool isChecked = false;
+
+  void toogleCheckedUpdated() {
+    setState(() {
+      isChecked = !isChecked;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.scaffoldBackgroundColor,
+      appBar: CustomAppBar(
+        title: 'Register',
+        style: TextFontStyle.textStyle32c101820Nunitow700,
+        centerTitle: false,
+        automaticallyImplyLeading: false,
+      ),
+      body: SingleChildScrollView(
+        padding: EdgeInsets.symmetric(horizontal: 30.w),
+        physics: BouncingScrollPhysics(),
+        child: Form(
+          key: _formKey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text.rich(
+                TextSpan(
+                  text: 'Bem-vindo! ',
+                  style: TextFontStyle.textStyle15c101820NunitoSansw700,
+                  children: <TextSpan>[
+                    TextSpan(
+                      text:
+                          'Faça o seu registo para começar a ganhar pontos e contribuir para um ambiente de trabalho mais seguro.',
+                      style: TextFontStyle.textStyle15c101820NunitoSansw400,
+                    ),
+                  ],
+                ),
+              ),
+          
+              //name Field
+              UIHelper.verticalSpace(20.h),
+              Text('Name', style: TextFontStyle.textStyle15c101820NunitoSansw700),
+              UIHelper.verticalSpace(10.h),
+              CustomTextFormField(
+                keyboardType: TextInputType.name,
+                textInputAction: TextInputAction.next,
+                controller: _nameController,
+                hintText: 'Nome Apelido',
+                prefixIcon: SvgPicture.asset(
+                  Assets.icons.profile,
+                  width: 24.w,
+                  height: 24.h,
+                  fit: BoxFit.none,
+                ),
+              ),
+          
+              //Email Field
+              UIHelper.verticalSpace(20.h),
+              Text(
+                'Email',
+                style: TextFontStyle.textStyle15c101820NunitoSansw700,
+              ),
+              UIHelper.verticalSpace(10.h),
+              CustomTextFormField(
+                keyboardType: TextInputType.name,
+                textInputAction: TextInputAction.next,
+                controller: _emailController,
+                hintText: 'Email profissional',
+                prefixIcon: SvgPicture.asset(
+                  Assets.icons.email,
+                  width: 24.w,
+                  height: 24.h,
+                  fit: BoxFit.none,
+                ),
+              ),
+          
+              //Cargo na empresa
+              UIHelper.verticalSpace(20.h),
+              Text(
+                'Cargo na empresa',
+                style: TextFontStyle.textStyle15c101820NunitoSansw700,
+              ),
+              UIHelper.verticalSpace(10.h),
+              CustomTextFormField(
+                keyboardType: TextInputType.name,
+                textInputAction: TextInputAction.next,
+                controller: _cargoController,
+                hintText: 'A sua função',
+                prefixIcon: SvgPicture.asset(
+                  Assets.icons.pencilLabel,
+                  width: 24.w,
+                  height: 24.h,
+                  fit: BoxFit.none,
+                ),
+              ),
+              //Anos na empresa
+              UIHelper.verticalSpace(20.h),
+              Text(
+                'Anos na empresa',
+                style: TextFontStyle.textStyle15c101820NunitoSansw700,
+              ),
+              UIHelper.verticalSpace(10.h),
+              CustomTextFormField(
+                keyboardType: TextInputType.name,
+                textInputAction: TextInputAction.next,
+                controller: _anosController,
+                hintText: '2 anos',
+                prefixIcon: SvgPicture.asset(
+                  Assets.icons.calendarOutline,
+                  width: 24.w,
+                  height: 24.h,
+                  fit: BoxFit.none,
+                ),
+              ),
+              //Palavra
+              UIHelper.verticalSpace(20.h),
+              Text(
+                'Palavra-passe',
+                style: TextFontStyle.textStyle15c101820NunitoSansw700,
+              ),
+              UIHelper.verticalSpace(10.h),
+              CustomTextFormField(
+                validator: passwordValidator,
+                keyboardType: TextInputType.name,
+                textInputAction: TextInputAction.next,
+                controller: _palavraController,
+                hintText: 'Criar palavra-passe',
+                suffixIcon: SvgPicture.asset(
+                  Assets.icons.eyeOff,
+                  width: 24.w,
+                  height: 24.h,
+                  fit: BoxFit.none,
+                ),
+                prefixIcon: SvgPicture.asset(
+                  Assets.icons.primeLock,
+                  width: 24.w,
+                  height: 24.h,
+                  fit: BoxFit.none,
+                ),
+              ),
+              UIHelper.verticalSpace(20.h),
+              CustomTextFormField(
+                validator: (value) => confirmPasswordValidator(value, _palavraController.text),
+                keyboardType: TextInputType.name,
+                textInputAction: TextInputAction.next,
+                controller: _nameController,
+                hintText: 'Confirmar palavra-passe',
+                suffixIcon: SvgPicture.asset(
+                  Assets.icons.eyeOff,
+                  width: 24.w,
+                  height: 24.h,
+                  fit: BoxFit.none,
+                ),
+                prefixIcon: SvgPicture.asset(
+                  Assets.icons.primeLock,
+                  width: 24.w,
+                  height: 24.h,
+                  fit: BoxFit.none,
+                ),
+              ),
+          
+              UIHelper.verticalSpace(20.h),
+          
+              Row(
+                spacing: 10.w,
+                mainAxisAlignment: MainAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  //Check Box
+                  GestureDetector(
+                    onTap: () {
+                      setState(() {
+                        isChecked = !isChecked;
+                      });
+                    },
+                    child: Container(
+                      width: 24.w,
+                      height: 24.h,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(6.r),
+                        shape: BoxShape.rectangle,
+                        border: Border.all(
+                          color: isChecked ? AppColors.cF1C400 : AppColors.c8F9098,
+                          width: 1.w,
+                        ),
+                        color: isChecked ? AppColors.cF1C400 : Colors.transparent,
+                      ),
+                      child:
+                          isChecked
+                              ? Icon(
+                                Icons.check,
+                                color: AppColors.cFFFFFF,
+                                size: 20.sp,
+                              )
+                              : null,
+                    ),
+                  ),
+          
+                  Expanded(
+                    child: Text.rich(
+                      TextSpan(
+                        text: 'Li e concordo com os ',
+                        style: TextFontStyle.textStyle15c101820NunitoSansw400,
+                        children: <TextSpan>[
+                          TextSpan(
+                            text: 'Termos e Condições',
+                            style: TextFontStyle.textStyle15c101820NunitoSansw700
+                                .copyWith(decoration: TextDecoration.underline),
+                          ),
+                          TextSpan(
+                            text: 'e com a ',
+                            style: TextFontStyle.textStyle15c101820NunitoSansw400,
+                          ),
+                          TextSpan(
+                            text: 'Política de Privacidade.',
+                            style: TextFontStyle.textStyle15c101820NunitoSansw700
+                                .copyWith(decoration: TextDecoration.underline),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+          
+              UIHelper.verticalSpace(20.h),
+          
+              /*  CustomButton(
+                textStyle: TextFontStyle.textStyle16c101820NunitoSansw800,
+                buttonName: 'Registar',
+                color: AppColors.cF1C400,
+              ), */
+              MaterialButton(
+                onPressed: () {},
+                color: AppColors.cF1C400,
+                minWidth: 1.sw,
+                height: 50.h,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14.r),
+                ),
+          
+                child: Text(
+                  'Registar',
+                  style: TextFontStyle.textStyle16c101820NunitoSansw800,
+                ),
+              ),
+          
+              UIHelper.verticalSpace(20.h),
+          
+              Center(
+                child: Text.rich(
+                  TextSpan(
+                    text: 'Tem alguma conta? ',
+                    style: TextFontStyle.textStyle15c101820NunitoSansw400,
+                    children: <TextSpan>[
+                      TextSpan(
+                        text: 'Inicie sessão',
+                        style: TextFontStyle.textStyle15c101820NunitoSansw700
+                            .copyWith(decoration: TextDecoration.underline),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
