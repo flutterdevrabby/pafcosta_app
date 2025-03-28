@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:pafcosta/constants/text_font_style.dart';
+import '../gen/colors.gen.dart';
 
 class CustomTextFormField extends StatelessWidget {
   final TextEditingController? controller;
@@ -75,8 +77,8 @@ class CustomTextFormField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TextFormField(
-      cursorColor: Colors.red,
-      style: style,
+      cursorColor: AppColors.c000000,
+      style: style ?? TextFontStyle.textStyle15c101820NunitoSansw400,
       obscuringCharacter: obscuringCharacter,
       controller: controller,
       obscureText: obscureText,
@@ -93,7 +95,7 @@ class CustomTextFormField extends StatelessWidget {
       inputFormatters: inputFormatters,
       onTap: onTap,
       decoration: InputDecoration(
-        hintStyle: hintStyle,
+        hintStyle: hintStyle ?? TextFontStyle.textStyle15cB4B6B4NunitoSansw400,
         fillColor: fillColor,
         filled: filled,
         labelText: labelText,
@@ -102,36 +104,33 @@ class CustomTextFormField extends StatelessWidget {
         errorText: errorText,
         prefixIcon: prefixIcon,
         suffixIcon: suffixIcon,
-
         contentPadding:
             contentPadding ??
             EdgeInsets.symmetric(horizontal: 12.w, vertical: 16.h),
 
         border:
             border ??
-            OutlineInputBorder(borderRadius: BorderRadius.circular(8.sp),),
+            OutlineInputBorder(
+              borderRadius: BorderRadius.circular(14.sp),
+              borderSide: BorderSide(color: AppColors.c8F9098, width: 1.w),
+            ),
         /*  enabledBorder:
             enabledBorder ??
             OutlineInputBorder(
               borderSide: BorderSide(color: Colors.grey, width: 1.5.w),
             ), */
-
-         /*  focusedBorder:
+        focusedBorder:
             focusedBorder ??
             OutlineInputBorder(
-              borderSide: BorderSide(color: Colors.blue, width: 2.0.w),
-            ), */ 
+              borderRadius: BorderRadius.circular(14.sp),
+              borderSide: BorderSide(color: AppColors.cF1C400, width: 1.w),
+            ),
         errorBorder:
             errorBorder ??
             OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8.sp),
-              borderSide: BorderSide(color: Colors.red, width: 2.0.w),
+              borderRadius: BorderRadius.circular(14.sp),
+              borderSide: BorderSide(color: AppColors.cFF0000, width: 1.w),
             ),
-        /*  focusedErrorBorder:
-            focusedErrorBorder ??
-            OutlineInputBorder(
-              borderSide: BorderSide(color: Colors.redAccent, width: 2.5.w),
-            ), */
       ),
     );
   }

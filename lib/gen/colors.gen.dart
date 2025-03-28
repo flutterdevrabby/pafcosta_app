@@ -49,6 +49,9 @@ class AppColors {
   /// Color: #FF0D0140
   static const Color c0D0140 = Color(0xFF0D0140);
 
+  /// Color: #FF101820
+  static const Color c101820 = Color(0xFF101820);
+
   /// Color: #FF130160
   static const Color c130160 = Color(0xFF130160);
 
@@ -184,6 +187,9 @@ class AppColors {
   /// Color: #FF8A8A8A
   static const Color c8A8A8A = Color(0xFF8A8A8A);
 
+  /// Color: #FF8F9098
+  static const Color c8F9098 = Color(0xFF8F9098);
+
   /// Color: #FF8cb1d1
   static const Color c8cb1d1 = Color(0xFF8CB1D1);
 
@@ -228,6 +234,9 @@ class AppColors {
 
   /// Color: #FFB3B3B3
   static const Color cB3B3B3 = Color(0xFFB3B3B3);
+
+  /// Color: #FFB4B6B4
+  static const Color cB4B6B4 = Color(0xFFB4B6B4);
 
   /// Color: #FFB6B6B6
   static const Color cB6B6B6 = Color(0xFFB6B6B6);

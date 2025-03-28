@@ -3,7 +3,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../gen/colors.gen.dart';
 
-
 class TextFontStyle {
   //Initialising Private Constractor
   TextFontStyle._();
@@ -16,6 +15,45 @@ class TextFontStyle {
     fontSize: 30.sp,
     color: AppColors.c0D0140,
     fontWeight: FontWeight.w700,
+  );
+
+  ///
+  static final textStyle32c101820Nunitow700 = TextStyle(
+    fontFamily: 'Nunito',
+    fontSize: 32.sp,
+    color: AppColors.c101820,
+    fontWeight: FontWeight.w700,
+  );
+  static final textStyle15c101820NunitoSansw700 = TextStyle(
+    fontFamily: 'NunitoSans',
+    fontSize: 15.sp,
+    color: AppColors.c101820,
+    fontWeight: FontWeight.w700,
+  );
+  static final textStyle15c101820NunitoSansw400 = TextStyle(
+    fontFamily: 'NunitoSans',
+    fontSize: 15.sp,
+    color: AppColors.c101820,
+    fontWeight: FontWeight.w400,
+  );
+  static final textStyle15cB4B6B4NunitoSansw400 = TextStyle(
+    fontFamily: 'NunitoSans',
+    fontSize: 15.sp,
+    color: AppColors.cB4B6B4,
+    fontWeight: FontWeight.w400,
+  );
+  
+  static final textStyle16c101820NunitoSansw800 = TextStyle(
+    fontFamily: 'NunitoSans',
+    fontSize: 16.sp,
+    color: AppColors.c101820,
+    fontWeight: FontWeight.w800,
+  );
+  static final textStyle16cffffffNunitoSansw400 = TextStyle(
+    fontFamily: 'NunitoSans',
+    fontSize: 16.sp,
+    color: AppColors.cffffff,
+    fontWeight: FontWeight.w400,
   );
   static final textStyle10c797C7BInter400 = TextStyle(
     fontFamily: 'Inter',

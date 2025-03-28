@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
 import '../constants/text_font_style.dart';
 import '../gen/colors.gen.dart';
-
 
 class CustomButton extends StatelessWidget {
   final String buttonName;
@@ -30,36 +28,21 @@ class CustomButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
+    return MaterialButton(
+      shape: RoundedRectangleBorder(
+        side: side ?? BorderSide(color: AppColors.c000000, width: 1.w),
+        borderRadius: BorderRadius.circular(borderRadius ?? 10.r),
+      
+      ),
+      padding: padding ?? EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
+      onPressed: onPressed,
+      color: color ?? AppColors.c000000,
+      minWidth: width ?? 1.sw,
       height: height ?? 50.h,
-      width: width ?? double.maxFinite,
-      child: ElevatedButton(
-        onPressed: onPressed,
-        style: ElevatedButton.styleFrom(
-          backgroundColor: color ?? AppColors.c060644,
-          shape: RoundedRectangleBorder(
-            side: side ?? BorderSide.none,
-            borderRadius: BorderRadius.circular(borderRadius ?? 10.r),
-          ),
-        ),
-        child: Text(
-          buttonName,
-          style: textStyle ?? TextFontStyle.textStyle15cFFFFFFPoppins400,
-        ),
+      child: Text(
+        buttonName,
+        style: textStyle ?? TextFontStyle.textStyle16cffffffNunitoSansw400,
       ),
     );
-
-    // MaterialButton(
-    //   padding: padding,
-    //   onPressed: onPressed,
-    //   color: color,
-    //   height: height,
-    //   width: width,
-    //   shape: RoundedRectangleBorder(
-    //     side: side ?? BorderSide.none,
-    //     borderRadius: BorderRadius.circular(10 ?? borderRadius!),
-    //   ),
-    //   child: Text(buttonName, style: textStyle),
-    // );
   }
 }

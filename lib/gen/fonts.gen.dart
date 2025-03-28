@@ -12,4 +12,10 @@ class FontFamily {
 
   /// Font family: Inter
   static const String inter = 'Inter';
+
+  /// Font family: Nunito
+  static const String nunito = 'Nunito';
+
+  /// Font family: NunitoSans
+  static const String nunitoSans = 'NunitoSans';
 }

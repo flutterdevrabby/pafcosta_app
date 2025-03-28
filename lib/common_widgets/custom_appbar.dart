@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:pafcosta/constants/text_font_style.dart';
 
 import '../gen/colors.gen.dart';
 
 
 class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
-  final String title;
+  final String? title;
   final bool automaticallyImplyLeading;
   final List<Widget>? actions;
   final Color? backgroundColor;
@@ -16,7 +17,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   const CustomAppBar({
     super.key,
-    required this.title,
+     this.title,
     this.centerTitle = true,
     this.automaticallyImplyLeading = true,
     this.actions,
@@ -29,12 +30,12 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      title: Text(title, style: style),
+      title: Text(title ?? '', style: style  ?? TextFontStyle.textStyle16c000000Inter600),
       centerTitle: centerTitle,
       automaticallyImplyLeading: automaticallyImplyLeading,
       foregroundColor: foregroundColor ?? AppColors.c000000,
       actions: actions,
-      backgroundColor: backgroundColor,
+      backgroundColor: backgroundColor ?? AppColors.cFFFFFF,
     );
   }
 
