@@ -11,7 +11,6 @@ class TextFontStyle {
 
   static final textStyle30c0D0140DmSans700 = TextStyle(
     fontFamily: 'DmSans',
-
     fontSize: 30.sp,
     color: AppColors.c0D0140,
     fontWeight: FontWeight.w700,
@@ -24,12 +23,30 @@ class TextFontStyle {
     color: AppColors.c101820,
     fontWeight: FontWeight.w700,
   );
+  static final textStyle24cF1C400NunitoW700 = TextStyle(
+    fontFamily: 'Nunito',
+    fontSize: 24.sp,
+    color: AppColors.cF1C400,
+    fontWeight: FontWeight.w700,
+  );
+  static final textStyle15c101820NunitoW400 = TextStyle(
+    fontFamily: 'Nunito',
+    fontSize: 15.sp,
+    color: AppColors.c101820,
+    fontWeight: FontWeight.w400,
+  );
 
   static final textStyle15c101820NunitoSansw400 = TextStyle(
     fontFamily: 'NunitoSans',
     fontSize: 15.sp,
     color: AppColors.c101820,
     fontWeight: FontWeight.w400,
+  );
+  static final textStyle10c101820NunitoSansW600 = TextStyle(
+    fontFamily: 'NunitoSans',
+    fontSize: 10.sp,
+    color: AppColors.c101820,
+    fontWeight: FontWeight.w600,
   );
   static final textStyle15cB4B6B4NunitoSansw400 = TextStyle(
     fontFamily: 'NunitoSans',
@@ -59,14 +76,12 @@ class TextFontStyle {
   );
   static final textStyle10c797C7BInter400 = TextStyle(
     fontFamily: 'Inter',
-
     fontSize: 10.sp,
     color: AppColors.c797C7B,
     fontWeight: FontWeight.w400,
   );
   static final textStyle40c24265FInter500 = TextStyle(
     fontFamily: 'Inter ',
-
     fontSize: 40.sp,
     color: AppColors.c24265F,
     fontWeight: FontWeight.w500,

@@ -12,14 +12,23 @@ import 'package:flutter/widgets.dart';
 class $AssetsIconsGen {
   const $AssetsIconsGen();
 
+  /// File path: assets/icons/about.svg
+  String get about => 'assets/icons/about.svg';
+
   /// File path: assets/icons/calendar_outline.svg
   String get calendarOutline => 'assets/icons/calendar_outline.svg';
 
   /// File path: assets/icons/email.svg
   String get email => 'assets/icons/email.svg';
 
+  /// File path: assets/icons/evolucao_bottom_icon.svg
+  String get evolucaoBottomIcon => 'assets/icons/evolucao_bottom_icon.svg';
+
   /// File path: assets/icons/eye_off.svg
   String get eyeOff => 'assets/icons/eye_off.svg';
+
+  /// File path: assets/icons/home_bottom_icon.svg
+  String get homeBottomIcon => 'assets/icons/home_bottom_icon.svg';
 
   /// File path: assets/icons/logo.svg
   String get logo => 'assets/icons/logo.svg';
@@ -33,15 +42,30 @@ class $AssetsIconsGen {
   /// File path: assets/icons/profile.svg
   String get profile => 'assets/icons/profile.svg';
 
+  /// File path: assets/icons/ranking_bottom_icon.svg
+  String get rankingBottomIcon => 'assets/icons/ranking_bottom_icon.svg';
+
+  /// File path: assets/icons/social_bottom_icon.svg
+  String get socialBottomIcon => 'assets/icons/social_bottom_icon.svg';
+
+  /// File path: assets/icons/tarefas_bottom_icon.svg
+  String get tarefasBottomIcon => 'assets/icons/tarefas_bottom_icon.svg';
+
   /// List of all assets
   List<String> get values => [
+    about,
     calendarOutline,
     email,
+    evolucaoBottomIcon,
     eyeOff,
+    homeBottomIcon,
     logo,
     pencilLabel,
     primeLock,
     profile,
+    rankingBottomIcon,
+    socialBottomIcon,
+    tarefasBottomIcon,
   ];
 }
 
