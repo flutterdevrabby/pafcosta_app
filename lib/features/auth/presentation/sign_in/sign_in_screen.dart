@@ -6,10 +6,12 @@ import 'package:pafcosta/constants/text_font_style.dart';
 import 'package:pafcosta/constants/validator.dart';
 import 'package:pafcosta/gen/assets.gen.dart';
 import 'package:pafcosta/helpers/ui_helpers.dart';
+import 'package:provider/provider.dart';
 
 import '../../../../common_widgets/custom_appbar.dart';
 import '../../../../common_widgets/custom_button.dart';
 import '../../../../gen/colors.gen.dart';
+import '../../../../provider/sign_in_provider.dart';
 
 class SignInScreen extends StatefulWidget {
   const SignInScreen({super.key});
@@ -55,7 +57,7 @@ class _SignInScreenState extends State<SignInScreen> {
               Text.rich(
                 TextSpan(
                   text: 'Bem-vindo! ',
-                  style: TextFontStyle.textStyle15c101820NunitoSansw700,
+                  style: TextFontStyle.textStyle15c000000NunitoSansSemiBoldw700,
                   children: <TextSpan>[
                     TextSpan(
                       text:
@@ -69,14 +71,19 @@ class _SignInScreenState extends State<SignInScreen> {
               //name Field
               UIHelper.verticalSpace(20.h),
               Text(
+                'Nome', //textStyle15cB4B6B4NunitoSansSemiBoldw700
+                style: TextFontStyle.textStyle15c000000NunitoSansSemiBoldw700,
+              ),
+              /*  Text(
                 'Nome',
-                style: TextFontStyle.textStyle15c101820NunitoSansw700.copyWith(
+                style: TextFontStyle.textStyle15c000000NunitoSansSemiBoldw700.copyWith(
                   color: Colors.black,
                   fontWeight: FontWeight.bold,
                 ),
-              ),
+              ), */
               UIHelper.verticalSpace(10.h),
               CustomTextFormField(
+                validator: nameValidator,
                 keyboardType: TextInputType.name,
                 textInputAction: TextInputAction.next,
                 controller: _nameController,
@@ -93,11 +100,12 @@ class _SignInScreenState extends State<SignInScreen> {
               UIHelper.verticalSpace(20.h),
               Text(
                 'Email',
-                style: TextFontStyle.textStyle15c101820NunitoSansw700,
+                style: TextFontStyle.textStyle15c000000NunitoSansSemiBoldw700,
               ),
               UIHelper.verticalSpace(10.h),
               CustomTextFormField(
                 keyboardType: TextInputType.name,
+                validator: emailValidator,
                 textInputAction: TextInputAction.next,
                 controller: _emailController,
                 hintText: 'Email profissional',
@@ -113,7 +121,7 @@ class _SignInScreenState extends State<SignInScreen> {
               UIHelper.verticalSpace(20.h),
               Text(
                 'Cargo na empresa',
-                style: TextFontStyle.textStyle15c101820NunitoSansw700,
+                style: TextFontStyle.textStyle15c000000NunitoSansSemiBoldw700,
               ),
               UIHelper.verticalSpace(10.h),
               CustomTextFormField(
@@ -132,7 +140,7 @@ class _SignInScreenState extends State<SignInScreen> {
               UIHelper.verticalSpace(20.h),
               Text(
                 'Anos na empresa',
-                style: TextFontStyle.textStyle15c101820NunitoSansw700,
+                style: TextFontStyle.textStyle15c000000NunitoSansSemiBoldw700,
               ),
               UIHelper.verticalSpace(10.h),
               CustomTextFormField(
@@ -151,51 +159,82 @@ class _SignInScreenState extends State<SignInScreen> {
               UIHelper.verticalSpace(20.h),
               Text(
                 'Palavra-passe',
-                style: TextFontStyle.textStyle15c101820NunitoSansw700,
+                style: TextFontStyle.textStyle15c000000NunitoSansSemiBoldw700,
               ),
               UIHelper.verticalSpace(10.h),
-              CustomTextFormField(
-                validator: passwordValidator,
-                keyboardType: TextInputType.name,
-                textInputAction: TextInputAction.next,
-                controller: _palavraController,
-                hintText: 'Criar palavra-passe',
-                suffixIcon: SvgPicture.asset(
-                  Assets.icons.eyeOff,
-                  width: 24.w,
-                  height: 24.h,
-                  fit: BoxFit.none,
-                ),
-                prefixIcon: SvgPicture.asset(
-                  Assets.icons.primeLock,
-                  width: 24.w,
-                  height: 24.h,
-                  fit: BoxFit.none,
-                ),
+              Consumer<SignupProvider>(
+                builder: (context, provider, child) {
+                  return CustomTextFormField(
+                    obscureText: !provider.passwordVisible,
+                    keyboardType: TextInputType.visiblePassword,
+                    validator: passwordValidator,
+                    textInputAction: TextInputAction.next,
+                    controller: _palavraController,
+                    hintText: 'Criar palavra-passe',
+                    suffixIcon: IconButton(
+                      onPressed: provider.togglePasswordVisibility,
+                      icon:
+                          provider.passwordVisible
+                              ? Icon(
+                                Icons.visibility_outlined,
+                                size: 20.sp,
+                                color: AppColors.cB4B6B4,
+                              )
+                              : SvgPicture.asset(
+                                Assets.icons.eyeOff,
+                                width: 24.w,
+                                height: 24.h,
+                                fit: BoxFit.none,
+                              ),
+                    ),
+
+                    prefixIcon: SvgPicture.asset(
+                      Assets.icons.primeLock,
+                      width: 24.w,
+                      height: 24.h,
+                      fit: BoxFit.none,
+                    ),
+                  );
+                },
               ),
               UIHelper.verticalSpace(20.h),
-              CustomTextFormField(
-                validator:
-                    (value) => confirmPasswordValidator(
-                      value,
-                      _palavraController.text,
+              Consumer<SignupProvider>(
+                builder: (context, provider, child) {
+                  return CustomTextFormField(
+                    obscureText: !provider.confirmPasswordVisible,
+                    keyboardType: TextInputType.visiblePassword,
+                    validator:
+                        (value) => confirmPasswordValidator(
+                          value,
+                          _palavraController.text,
+                        ),
+                    textInputAction: TextInputAction.next,
+                    controller: _nameController,
+                    hintText: 'Confirmar palavra-passe',
+                    suffixIcon: IconButton(
+                      onPressed: provider.toggleConfirmPasswordVisibility,
+                      icon:
+                          provider.confirmPasswordVisible
+                              ? Icon(
+                                Icons.visibility_outlined,
+                                size: 20.sp,
+                                color: AppColors.cB4B6B4,
+                              )
+                              : SvgPicture.asset(
+                                Assets.icons.eyeOff,
+                                width: 24.w,
+                                height: 24.h,
+                                fit: BoxFit.none,
+                              ),
                     ),
-                keyboardType: TextInputType.name,
-                textInputAction: TextInputAction.next,
-                controller: _nameController,
-                hintText: 'Confirmar palavra-passe',
-                suffixIcon: SvgPicture.asset(
-                  Assets.icons.eyeOff,
-                  width: 24.w,
-                  height: 24.h,
-                  fit: BoxFit.none,
-                ),
-                prefixIcon: SvgPicture.asset(
-                  Assets.icons.primeLock,
-                  width: 24.w,
-                  height: 24.h,
-                  fit: BoxFit.none,
-                ),
+                    prefixIcon: SvgPicture.asset(
+                      Assets.icons.primeLock,
+                      width: 24.w,
+                      height: 24.h,
+                      fit: BoxFit.none,
+                    ),
+                  );
+                },
               ),
 
               UIHelper.verticalSpace(20.h),
@@ -244,9 +283,9 @@ class _SignInScreenState extends State<SignInScreen> {
                         style: TextFontStyle.textStyle15c101820NunitoSansw400,
                         children: <TextSpan>[
                           TextSpan(
-                            text: 'Termos e Condições',
+                            text: 'Termos e Condições ',
                             style: TextFontStyle
-                                .textStyle15c101820NunitoSansw700
+                                .textStyle15c000000NunitoSansSemiBoldw700
                                 .copyWith(decoration: TextDecoration.underline),
                           ),
                           TextSpan(
@@ -257,7 +296,7 @@ class _SignInScreenState extends State<SignInScreen> {
                           TextSpan(
                             text: 'Política de Privacidade.',
                             style: TextFontStyle
-                                .textStyle15c101820NunitoSansw700
+                                .textStyle15c000000NunitoSansSemiBoldw700
                                 .copyWith(decoration: TextDecoration.underline),
                           ),
                         ],
@@ -271,7 +310,9 @@ class _SignInScreenState extends State<SignInScreen> {
 
               CustomButton(
                 buttonName: 'Registar',
-                onPressed: () {},
+                onPressed: () {
+                 // if (_formKey.currentState!.validate()) {}
+                },
                 color: AppColors.cF1C400,
                 side: BorderSide.none,
                 textStyle: TextFontStyle.textStyle16c101820NunitoSansw800,
@@ -288,7 +329,8 @@ class _SignInScreenState extends State<SignInScreen> {
                     children: <TextSpan>[
                       TextSpan(
                         text: 'Inicie sessão',
-                        style: TextFontStyle.textStyle15c101820NunitoSansw700
+                        style: TextFontStyle
+                            .textStyle15c000000NunitoSansSemiBoldw700
                             .copyWith(decoration: TextDecoration.underline),
                       ),
                     ],

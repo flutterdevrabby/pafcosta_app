@@ -47,7 +47,7 @@ String? validatePhoneNumber(String? value) {
 //validation Name
 String? nameValidator(String? value) {
   if (value == null || value.isEmpty) {
-    return 'Name is required';
+    return 'Please enter your name';
   }
 
   return null;

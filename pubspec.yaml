@@ -94,10 +94,13 @@ flutter:
     - family: Inter
       fonts:
         - asset: assets/fonts/Inter_18pt-Regular.ttf
-    - family: Nunito
+    - family: NunitoRegular
       fonts:
         - asset: assets/fonts/Nunito-Regular.ttf
     - family: NunitoSans
       fonts:
         - asset: assets/fonts/Nunito-Sans.ttf
+    - family: NunitoSansSemiBold
+      fonts:
+        - asset: assets/fonts/nunito_sans_semibold.ttf
     
