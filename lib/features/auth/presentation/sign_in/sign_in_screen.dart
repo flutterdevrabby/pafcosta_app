@@ -8,6 +8,7 @@ import 'package:pafcosta/gen/assets.gen.dart';
 import 'package:pafcosta/helpers/ui_helpers.dart';
 
 import '../../../../common_widgets/custom_appbar.dart';
+import '../../../../common_widgets/custom_button.dart';
 import '../../../../gen/colors.gen.dart';
 
 class SignInScreen extends StatefulWidget {
@@ -64,10 +65,16 @@ class _SignInScreenState extends State<SignInScreen> {
                   ],
                 ),
               ),
-          
+
               //name Field
               UIHelper.verticalSpace(20.h),
-              Text('Name', style: TextFontStyle.textStyle15c101820NunitoSansw700),
+              Text(
+                'Nome',
+                style: TextFontStyle.textStyle15c101820NunitoSansw700.copyWith(
+                  color: Colors.black,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
               UIHelper.verticalSpace(10.h),
               CustomTextFormField(
                 keyboardType: TextInputType.name,
@@ -81,7 +88,7 @@ class _SignInScreenState extends State<SignInScreen> {
                   fit: BoxFit.none,
                 ),
               ),
-          
+
               //Email Field
               UIHelper.verticalSpace(20.h),
               Text(
@@ -101,7 +108,7 @@ class _SignInScreenState extends State<SignInScreen> {
                   fit: BoxFit.none,
                 ),
               ),
-          
+
               //Cargo na empresa
               UIHelper.verticalSpace(20.h),
               Text(
@@ -168,7 +175,11 @@ class _SignInScreenState extends State<SignInScreen> {
               ),
               UIHelper.verticalSpace(20.h),
               CustomTextFormField(
-                validator: (value) => confirmPasswordValidator(value, _palavraController.text),
+                validator:
+                    (value) => confirmPasswordValidator(
+                      value,
+                      _palavraController.text,
+                    ),
                 keyboardType: TextInputType.name,
                 textInputAction: TextInputAction.next,
                 controller: _nameController,
@@ -186,9 +197,9 @@ class _SignInScreenState extends State<SignInScreen> {
                   fit: BoxFit.none,
                 ),
               ),
-          
+
               UIHelper.verticalSpace(20.h),
-          
+
               Row(
                 spacing: 10.w,
                 mainAxisAlignment: MainAxisAlignment.start,
@@ -208,10 +219,12 @@ class _SignInScreenState extends State<SignInScreen> {
                         borderRadius: BorderRadius.circular(6.r),
                         shape: BoxShape.rectangle,
                         border: Border.all(
-                          color: isChecked ? AppColors.cF1C400 : AppColors.c8F9098,
+                          color:
+                              isChecked ? AppColors.cF1C400 : AppColors.c8F9098,
                           width: 1.w,
                         ),
-                        color: isChecked ? AppColors.cF1C400 : Colors.transparent,
+                        color:
+                            isChecked ? AppColors.cF1C400 : Colors.transparent,
                       ),
                       child:
                           isChecked
@@ -223,7 +236,7 @@ class _SignInScreenState extends State<SignInScreen> {
                               : null,
                     ),
                   ),
-          
+
                   Expanded(
                     child: Text.rich(
                       TextSpan(
@@ -232,16 +245,19 @@ class _SignInScreenState extends State<SignInScreen> {
                         children: <TextSpan>[
                           TextSpan(
                             text: 'Termos e Condições',
-                            style: TextFontStyle.textStyle15c101820NunitoSansw700
+                            style: TextFontStyle
+                                .textStyle15c101820NunitoSansw700
                                 .copyWith(decoration: TextDecoration.underline),
                           ),
                           TextSpan(
                             text: 'e com a ',
-                            style: TextFontStyle.textStyle15c101820NunitoSansw400,
+                            style:
+                                TextFontStyle.textStyle15c101820NunitoSansw400,
                           ),
                           TextSpan(
                             text: 'Política de Privacidade.',
-                            style: TextFontStyle.textStyle15c101820NunitoSansw700
+                            style: TextFontStyle
+                                .textStyle15c101820NunitoSansw700
                                 .copyWith(decoration: TextDecoration.underline),
                           ),
                         ],
@@ -250,31 +266,20 @@ class _SignInScreenState extends State<SignInScreen> {
                   ),
                 ],
               ),
-          
+
               UIHelper.verticalSpace(20.h),
-          
-              /*  CustomButton(
-                textStyle: TextFontStyle.textStyle16c101820NunitoSansw800,
+
+              CustomButton(
                 buttonName: 'Registar',
-                color: AppColors.cF1C400,
-              ), */
-              MaterialButton(
                 onPressed: () {},
                 color: AppColors.cF1C400,
-                minWidth: 1.sw,
-                height: 50.h,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14.r),
-                ),
-          
-                child: Text(
-                  'Registar',
-                  style: TextFontStyle.textStyle16c101820NunitoSansw800,
-                ),
+                side: BorderSide.none,
+                textStyle: TextFontStyle.textStyle16c101820NunitoSansw800,
+                borderRadius: 14.r,
               ),
-          
+
               UIHelper.verticalSpace(20.h),
-          
+
               Center(
                 child: Text.rich(
                   TextSpan(

@@ -5,9 +5,7 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:pafcosta/gen/colors.gen.dart';
 import 'package:provider/provider.dart';
-
 import 'constants/custome_theme.dart';
-import 'features/auth/presentation/sign_in/sign_in_screen.dart';
 import 'helpers/all_routes.dart';
 import 'helpers/di.dart';
 import 'helpers/helper_methods.dart';
