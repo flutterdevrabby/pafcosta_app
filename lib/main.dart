@@ -6,6 +6,7 @@ import 'package:get_storage/get_storage.dart';
 import 'package:pafcosta/gen/colors.gen.dart';
 import 'package:provider/provider.dart';
 import 'constants/custome_theme.dart';
+import 'features/auth/presentation/log_in/log_in_screen.dart';
 import 'helpers/all_routes.dart';
 import 'helpers/di.dart';
 import 'helpers/helper_methods.dart';
@@ -89,7 +90,7 @@ class UtillScreenMobile extends StatelessWidget {
             navigatorKey: NavigationService.navigatorKey,
 
             onGenerateRoute: RouteGenerator.generateRoute,
-            home: Loading(),
+            home: LogInScreen(),
           ),
         );
       },
