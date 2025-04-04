@@ -15,8 +15,14 @@ class $AssetsIconsGen {
   /// File path: assets/icons/about.svg
   String get about => 'assets/icons/about.svg';
 
+  /// File path: assets/icons/arrow-right.svg
+  String get arrowRight => 'assets/icons/arrow-right.svg';
+
   /// File path: assets/icons/calendar_outline.svg
   String get calendarOutline => 'assets/icons/calendar_outline.svg';
+
+  /// File path: assets/icons/close.svg
+  String get close => 'assets/icons/close.svg';
 
   /// File path: assets/icons/email.svg
   String get email => 'assets/icons/email.svg';
@@ -60,7 +66,9 @@ class $AssetsIconsGen {
   /// List of all assets
   List<String> get values => [
     about,
+    arrowRight,
     calendarOutline,
+    close,
     email,
     evolucaoBottomIcon,
     eyeOff,

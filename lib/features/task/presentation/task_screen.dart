@@ -3,11 +3,10 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:pafcosta/common_widgets/custom_appbar.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
+import 'package:pafcosta/features/home/widgets/custom_drawer.dart';
 import 'package:pafcosta/features/task/widgets/notification_badges.dart';
 import 'package:pafcosta/gen/assets.gen.dart';
 import 'package:pafcosta/helpers/ui_helpers.dart';
-
-import '../../../common_widgets/custom_end_drawer.dart';
 import '../../../gen/colors.gen.dart';
 
 class TaskScreen extends StatefulWidget {
