@@ -33,6 +33,12 @@ class $AssetsIconsGen {
   /// File path: assets/icons/logo.svg
   String get logo => 'assets/icons/logo.svg';
 
+  /// File path: assets/icons/menu_bar.svg
+  String get menuBar => 'assets/icons/menu_bar.svg';
+
+  /// File path: assets/icons/notification.svg
+  String get notification => 'assets/icons/notification.svg';
+
   /// File path: assets/icons/pencil_label.svg
   String get pencilLabel => 'assets/icons/pencil_label.svg';
 
@@ -60,6 +66,8 @@ class $AssetsIconsGen {
     eyeOff,
     homeBottomIcon,
     logo,
+    menuBar,
+    notification,
     pencilLabel,
     primeLock,
     profile,

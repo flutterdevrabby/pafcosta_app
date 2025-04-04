@@ -7,8 +7,6 @@ import 'package:pafcosta/gen/assets.gen.dart';
 import 'package:pafcosta/gen/colors.gen.dart';
 import 'package:pafcosta/provider/login_provider.dart';
 import 'package:provider/provider.dart';
-
-import '../../../../common_widgets/custom_alert_dialog.dart';
 import '../../../../common_widgets/custom_text_form_field.dart';
 import '../../../../constants/text_font_style.dart';
 import '../../../../constants/validator.dart';

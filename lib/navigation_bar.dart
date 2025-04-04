@@ -3,6 +3,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
 import 'package:pafcosta/gen/assets.gen.dart';
+import 'features/Evolution/presentaion/evolution_screen.dart';
+import 'features/home/presentation/home_screen.dart';
+import 'features/ranking/presentation/ranking_screen.dart';
+import 'features/social/presentation/social_screen.dart';
+import 'features/task/presentation/task_screen.dart';
 import 'gen/colors.gen.dart';
 import 'helpers/ui_helpers.dart';
 
@@ -14,12 +19,24 @@ class NavigationBarScreen extends StatefulWidget {
 }
 
 class _NavigationBarScreenState extends State<NavigationBarScreen> {
- int _selectedIndex = 0;
+
+  // List of screens 
+  final List<Widget> _screen = [
+    TaskScreen(),
+    EvolutionScreen(),
+    const HomeScreen(),
+    const RankingScreen(),
+    const SocialScreen(),
+  ];
+
+
+
+  int _selectedIndex = 0;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Center(child: Text("Page $_selectedIndex")),
+      body: _screen[_selectedIndex],
       bottomNavigationBar: Container(
         margin: EdgeInsets.symmetric(vertical: 20.h, horizontal: 30.w),
         padding: EdgeInsets.symmetric(vertical: 20.h),

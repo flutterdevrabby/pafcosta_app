@@ -16,11 +16,16 @@ class TextFontStyle {
     fontWeight: FontWeight.w700,
   );
 
-  ///
   static final textStyle32c101820Nunitow700 = TextStyle(
     fontFamily: 'Nunito',
     fontSize: 32.sp,
     color: AppColors.c101820,
+    fontWeight: FontWeight.w700,
+  );
+  static final textStyle10cFFFFFFNunitow700 = TextStyle(
+    fontFamily: 'Nunito',
+    fontSize: 10.sp,
+    color: AppColors.cFFFFFF,
     fontWeight: FontWeight.w700,
   );
   static final textStyle24cF1C400NunitoW700 = TextStyle(
@@ -41,6 +46,12 @@ class TextFontStyle {
     fontSize: 15.sp,
     color: AppColors.c101820,
     fontWeight: FontWeight.w400,
+  );
+  static final textStyle18c000000NunitoSansW700 = TextStyle(
+    fontFamily: 'NunitoSans',
+    fontSize: 18.sp,
+    color: AppColors.c000000,
+    fontWeight: FontWeight.w700,
   );
   static final textStyle10c101820NunitoSansW600 = TextStyle(
     fontFamily: 'NunitoSans',
