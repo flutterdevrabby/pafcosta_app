@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:pafcosta/features/auth/presentation/sign_in/sign_in_screen.dart';
+import 'package:pafcosta/navigation_bar.dart';
 import 'package:pafcosta/splash_screen.dart';
 import 'constants/app_constants.dart';
 import 'helpers/di.dart';
@@ -46,7 +46,7 @@ class _LoadingState extends State<Loading> {
       return const SplashScreen();
     } else {
       // return appData.read(kKeyIsLoggedIn)
-      return const SignInScreen();
+      return const NavigationBarScreen();
     }
   }
 }

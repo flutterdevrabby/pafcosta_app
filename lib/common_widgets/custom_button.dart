@@ -15,7 +15,7 @@ class CustomButton extends StatelessWidget {
   final EdgeInsetsGeometry? padding;
   const CustomButton({
     required this.buttonName,
-    this.onPressed,
+    required this.onPressed,
     this.height,
     this.width,
     this.borderRadius,

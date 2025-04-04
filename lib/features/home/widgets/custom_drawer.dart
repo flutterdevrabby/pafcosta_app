@@ -1,0 +1,79 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:pafcosta/common_widgets/custom_snakbar.dart';
+import 'package:pafcosta/constants/text_font_style.dart';
+import 'package:pafcosta/features/home/widgets/list_tile.dart';
+import 'package:pafcosta/gen/assets.gen.dart';
+import 'package:pafcosta/helpers/navigation_service.dart';
+import 'package:pafcosta/helpers/ui_helpers.dart';
+
+class CustomEndDrawer extends StatelessWidget {
+  const CustomEndDrawer({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Drawer(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(15.r),
+          bottomLeft: Radius.circular(15.r),
+        ),
+      ),
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 20.w),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            UIHelper.verticalSpaceLarge,
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text('Menu', style: TextFontStyle.textStyle24c101820Nunitow700),
+                IconButton(
+                  onPressed: () {
+                    NavigationService.goBack;
+                  },
+                  icon: SvgPicture.asset(
+                    Assets.icons.close,
+                    width: 30.w,
+                    height: 30.h,
+                    fit: BoxFit.none,
+                  ),
+                ),
+              ],
+            ),
+            UIHelper.verticalSpace(30.h),
+            DrawerListTile(
+              title: 'Meu Perfil',
+              icon: Assets.icons.arrowRight,
+              onTap: () {
+              
+                CustomAwesomeSnackBar();
+              },
+            ),
+            UIHelper.verticalSpaceMedium, //20px
+            DrawerListTile(
+              title: 'Votação Anual',
+              icon: Assets.icons.arrowRight,
+              onTap: () { CustomAwesomeSnackBar();},
+            ),
+            UIHelper.verticalSpaceMedium,
+            DrawerListTile(
+              title: 'Definições',
+              icon: Assets.icons.arrowRight,
+              onTap: () { CustomAwesomeSnackBar();},
+            ),
+            UIHelper.verticalSpaceMedium,
+            DrawerListTile(
+              title: 'Terminar Sessão',
+              icon: Assets.icons.arrowRight,
+              onTap: () { CustomAwesomeSnackBar();},
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
