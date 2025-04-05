@@ -7,6 +7,7 @@ import 'package:pafcosta/features/home/widgets/custom_drawer.dart';
 import 'package:pafcosta/features/task/widgets/notification_badges.dart';
 import 'package:pafcosta/gen/assets.gen.dart';
 import 'package:pafcosta/helpers/ui_helpers.dart';
+
 import '../../../gen/colors.gen.dart';
 
 class TaskScreen extends StatefulWidget {
@@ -26,13 +27,9 @@ class _TaskScreenState extends State<TaskScreen> {
         backgroundColor: AppColors.cF1C400,
         title: 'Tarefas',
         style: TextFontStyle.textStyle18c000000NunitoSansW700,
-
         actions: [
-         NotificationBadge(notificationCount: 22,onTap: (){},),
-
-
-         UIHelper.horizontalSpace(15.w),
-
+         NotificationBadge(notificationCount: 33,onTap: (){},),
+           UIHelper.horizontalSpace(5.w),
           Builder(
             builder:
                 (context) => IconButton(

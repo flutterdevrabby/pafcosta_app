@@ -19,7 +19,7 @@ class NotificationBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return badges.Badge(badgeAnimation: badges.BadgeAnimation.rotation(),
-      position: badges.BadgePosition.topEnd(end: -3.w, top: 4.h),
+      position: badges.BadgePosition.topEnd(end: 0.w, top: 4.h),
       showBadge: notificationCount > 0,
       badgeStyle: badges.BadgeStyle(shape: badges.BadgeShape.circle,
         badgeColor: AppColors.c000000, 
