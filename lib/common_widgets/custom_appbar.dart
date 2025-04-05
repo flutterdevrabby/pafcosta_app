@@ -14,6 +14,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final TextStyle? style;
   final bool centerTitle;
   final double height;
+  final Widget? leading;
 
   const CustomAppBar({
     super.key,
@@ -24,12 +25,14 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.backgroundColor,
     this.foregroundColor,
     this.style,
+    this.leading,
     this.height = 56,
   });
 
   @override
   Widget build(BuildContext context) {
     return AppBar(
+      leading: leading,
       title: Text(title ?? '', style: style  ?? TextFontStyle.textStyle16c000000Inter600),
       centerTitle: centerTitle,
       automaticallyImplyLeading: automaticallyImplyLeading,

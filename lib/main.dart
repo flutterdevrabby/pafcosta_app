@@ -3,11 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:pafcosta/features/home/presentation/home_screen.dart';
 import 'package:pafcosta/gen/colors.gen.dart';
-import 'package:pafcosta/navigation_bar.dart';
 import 'package:provider/provider.dart';
 
 import 'constants/custome_theme.dart';
+import 'features/home/presentation/point.dart';
 import 'helpers/all_routes.dart';
 import 'helpers/di.dart';
 import 'helpers/helper_methods.dart';
@@ -89,7 +90,9 @@ class UtillScreenMobile extends StatelessWidget {
             navigatorKey: NavigationService.navigatorKey,
 
             onGenerateRoute: RouteGenerator.generateRoute,
-            home: NavigationBarScreen(),
+        
+          // home: PointCardWidget(),
+            home: MyWidget(),
           ),
         );
       },
