@@ -1,20 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:pafcosta/helpers/navigation_service.dart';
 import 'package:pafcosta/helpers/ui_helpers.dart';
 import '../../../common_widgets/custom_button.dart';
 import '../../../constants/text_font_style.dart';
 import '../../../gen/colors.gen.dart';
+import '../../../helpers/all_routes.dart';
 
 class EarnPointRegistrationWidget extends StatefulWidget {
   final String points;
   final String subtitle;
-  final VoidCallback onPressed;
+//  final VoidCallback onPressed;
 
   const EarnPointRegistrationWidget({
     super.key,
     required this.points,
     required this.subtitle,
-    required this.onPressed,
+   // required this.onPressed,
   });
 
   @override
@@ -124,7 +126,10 @@ class _EarnPointRegistrationWidgetState
           //  Button
           CustomButton(
             buttonName: 'Registar',
-            onPressed: widget.onPressed,
+            onPressed: (){
+              NavigationService.navigateTo(Routes.recordEvidanceScreen);
+            },
+            //widget.onPressed,
             textStyle: TextFontStyle.textStyle16c101820NunitoW800,
             color: AppColors.cF1C400,
             borderRadius: 15.r,

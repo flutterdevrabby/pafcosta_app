@@ -7,7 +7,9 @@ import 'package:pafcosta/gen/colors.gen.dart';
 import 'package:provider/provider.dart';
 
 import 'constants/custome_theme.dart';
+import 'features/record_evidance/presentation/record_evidance_screen.dart';
 import 'features/task/presentation/task_screen.dart';
+import 'features/task/widgets/pending_card_widget.dart';
 import 'helpers/all_routes.dart';
 import 'helpers/di.dart';
 import 'helpers/helper_methods.dart';
@@ -91,7 +93,7 @@ class UtillScreenMobile extends StatelessWidget {
             onGenerateRoute: RouteGenerator.generateRoute,
         
           // home: PointCardWidget(),
-            home: TaskScreen(),
+            home: RecordEvidanceScreen(),
           ),
         );
       },

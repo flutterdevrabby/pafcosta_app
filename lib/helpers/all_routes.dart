@@ -1,4 +1,9 @@
+import 'dart:io';
+
 import 'package:flutter/cupertino.dart';
+import 'package:pafcosta/features/home/presentation/home_screen.dart';
+
+import '../features/record_evidance/presentation/record_evidance_screen.dart';
 
 final class Routes {
   static final Routes _routes = Routes._internal();
@@ -7,7 +12,9 @@ final class Routes {
 
   /// App routes Start
 
-  static const String authTabScreen = '/authTabScreen';
+  //static const String authTabScreen = '/authTabScreen';
+  static const String recordEvidanceScreen = '/recordEvidanceScreen';
+  static const String homeScreen = '/homeScreen';
 }
 
 final class RouteGenerator {
@@ -17,13 +24,20 @@ final class RouteGenerator {
 
   static Route<dynamic>? generateRoute(RouteSettings settings) {
     switch (settings.name) {
-      /* case Routes.resetPasswordScreen:
+      case Routes.recordEvidanceScreen:
         return Platform.isAndroid
             ? _FadedTransitionRoute(
-              widget: ResetPasswordScreen(),
+              widget: RecordEvidanceScreen(),
               settings: settings,
             )
-            : CupertinoPageRoute(builder: (context) => ResetPasswordScreen()); */
+            : CupertinoPageRoute(builder: (context) => RecordEvidanceScreen()); 
+      case Routes.homeScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+              widget: HomeScreen(),
+              settings: settings,
+            )
+            : CupertinoPageRoute(builder: (context) => HomeScreen()); 
 
       default:
         return null;

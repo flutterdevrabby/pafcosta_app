@@ -311,11 +311,11 @@ class _SignInScreenState extends State<SignInScreen> {
               CustomButton(
                 buttonName: 'Registar',
                 onPressed: () {
-                 // if (_formKey.currentState!.validate()) {}
+                  // if (_formKey.currentState!.validate()) {}
                 },
                 color: AppColors.cF1C400,
                 side: BorderSide.none,
-                textStyle: TextFontStyle.textStyle16c101820NunitoSansw800,
+                textStyle: TextFontStyle.textStyle16c101820Nunitow800,
                 borderRadius: 14.r,
               ),
 
