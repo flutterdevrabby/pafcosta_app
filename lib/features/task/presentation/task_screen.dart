@@ -8,7 +8,9 @@ import 'package:pafcosta/features/task/widgets/notification_badges.dart';
 import 'package:pafcosta/gen/assets.gen.dart';
 import 'package:pafcosta/helpers/ui_helpers.dart';
 
+import '../../../common_widgets/custom_button.dart';
 import '../../../gen/colors.gen.dart';
+import '../widgets/earn_point_registration_widget.dart';
 
 class TaskScreen extends StatefulWidget {
   const TaskScreen({super.key});
@@ -28,8 +30,8 @@ class _TaskScreenState extends State<TaskScreen> {
         title: 'Tarefas',
         style: TextFontStyle.textStyle18c000000NunitoSansW700,
         actions: [
-         NotificationBadge(notificationCount: 33,onTap: (){},),
-           UIHelper.horizontalSpace(5.w),
+          NotificationBadge(notificationCount: 3, onTap: () {}),
+          UIHelper.horizontalSpace(5.w),
           Builder(
             builder:
                 (context) => IconButton(
@@ -49,6 +51,65 @@ class _TaskScreenState extends State<TaskScreen> {
                 ),
           ),
         ],
+      ),
+
+      body: SingleChildScrollView(
+        physics: BouncingScrollPhysics(),
+        padding: EdgeInsets.symmetric(horizontal: 15.w),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            UIHelper.verticalSpace(10.h),
+            Text(
+              'Tarefas a realizar',
+              style: TextFontStyle.textStyle24c101820NunitoW700,
+            ),
+            UIHelper.verticalSpace(5.h),
+            Text(
+              'Registe tarefas para ganhar pontos.',
+              style: TextFontStyle.textStyle15c101820NunitoSansW400,
+            ),
+            UIHelper.verticalSpace(20.h),
+
+            //
+            ListView.builder(
+              shrinkWrap: true,
+              physics: NeverScrollableScrollPhysics(),
+              itemCount: 2,
+              itemBuilder: (_, index) {
+                return Padding(
+                  padding: EdgeInsets.symmetric(vertical: 10.h),
+                  child: EarnPointRegistrationWidget(
+                    points: '+5 pontos',
+                    subtitle: 'Treino básico de segurança',
+                    onPressed: () {
+                      if (index == 0) {
+                        print('Task 1');
+                      } else if (index == 5) {
+                        print('Task 5');
+                      }
+                    },
+                  ),
+                );
+              },
+            ),
+
+            UIHelper.verticalSpace(20.h),
+
+            CustomButton(
+              buttonName: 'Ver todas as tarefas',
+              onPressed: () {},
+              textStyle: TextFontStyle.textStyle16c101820NunitoW800,
+              color: AppColors.cF1C400,
+              borderRadius: 15.r,
+              side: BorderSide.none,
+
+              width: 1.sw,
+            ),
+
+            UIHelper.verticalSpace(30.h),
+          ],
+        ),
       ),
     );
   }
