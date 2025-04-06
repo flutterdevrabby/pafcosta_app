@@ -45,8 +45,10 @@ class _LoadingState extends State<Loading> {
     if (_isLoading) {
       return const SplashScreen();
     } else {
-      // return appData.read(kKeyIsLoggedIn)
-      return const NavigationBarScreen();
+       return appData.read(kKeyIsLoggedIn)
+       ? const NavigationBarScreen()
+        : const SplashScreen();
+     // return const NavigationBarScreen();
     }
   }
 }

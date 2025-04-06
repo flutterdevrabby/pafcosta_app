@@ -3,13 +3,13 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:pafcosta/common_widgets/custom_snakbar.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
-import 'package:pafcosta/features/home/widgets/list_tile.dart';
+import 'package:pafcosta/features/home/widgets/drawer_list_tile_widget.dart';
 import 'package:pafcosta/gen/assets.gen.dart';
 import 'package:pafcosta/helpers/navigation_service.dart';
 import 'package:pafcosta/helpers/ui_helpers.dart';
 
-class CustomEndDrawer extends StatelessWidget {
-  const CustomEndDrawer({super.key});
+class CustomDrawerWidget extends StatelessWidget {
+  const CustomDrawerWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -45,7 +45,7 @@ class CustomEndDrawer extends StatelessWidget {
               ],
             ),
             UIHelper.verticalSpace(30.h),
-            DrawerListTile(
+            DrawerListTileWidget(
               title: 'Meu Perfil',
               icon: Assets.icons.arrowRight,
               onTap: () {
@@ -54,19 +54,19 @@ class CustomEndDrawer extends StatelessWidget {
               },
             ),
             UIHelper.verticalSpaceMedium, //20px
-            DrawerListTile(
+            DrawerListTileWidget(
               title: 'Votação Anual',
               icon: Assets.icons.arrowRight,
               onTap: () { CustomAwesomeSnackBar();},
             ),
             UIHelper.verticalSpaceMedium,
-            DrawerListTile(
+            DrawerListTileWidget(
               title: 'Definições',
               icon: Assets.icons.arrowRight,
               onTap: () { CustomAwesomeSnackBar();},
             ),
             UIHelper.verticalSpaceMedium,
-            DrawerListTile(
+            DrawerListTileWidget(
               title: 'Terminar Sessão',
               icon: Assets.icons.arrowRight,
               onTap: () { CustomAwesomeSnackBar();},

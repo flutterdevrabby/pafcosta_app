@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -10,6 +11,8 @@ import 'package:provider/provider.dart';
 import '../../../../common_widgets/custom_text_form_field.dart';
 import '../../../../constants/text_font_style.dart';
 import '../../../../constants/validator.dart';
+import '../../../../helpers/all_routes.dart';
+import '../../../../helpers/navigation_service.dart';
 import '../../../../helpers/ui_helpers.dart';
 
 class LogInScreen extends StatefulWidget {
@@ -170,6 +173,7 @@ class _LogInScreenState extends State<LogInScreen> {
                         buttonName: 'Iniciar sessão',
                         onPressed: () {
                           // if (_formKey.currentState!.validate()) {}
+                          NavigationService.navigateToReplacement(Routes.navigationBarScreen);
                           
                         },
                         color: AppColors.cF1C400,
@@ -189,6 +193,13 @@ class _LogInScreenState extends State<LogInScreen> {
                                 TextFontStyle.textStyle15c101820NunitoSansw400,
                             children: <TextSpan>[
                               TextSpan(
+                                 recognizer:
+                            TapGestureRecognizer()
+                              ..onTap = () {
+                                NavigationService.navigateTo(
+                                  Routes.signInScreen,
+                                );
+                              },
                                 text: 'Registe-se',
                                 style: TextFontStyle
                                     .textStyle15c000000NunitoSansSemiBoldw700

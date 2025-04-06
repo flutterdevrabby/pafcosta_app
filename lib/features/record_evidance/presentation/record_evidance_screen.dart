@@ -14,7 +14,7 @@ import '../../../common_widgets/custom_alert_dialog.dart';
 import '../../../common_widgets/custom_appbar.dart';
 import '../../../common_widgets/custom_button.dart';
 import '../../../gen/colors.gen.dart';
-import '../../home/widgets/custom_drawer.dart';
+import '../../home/widgets/custom_drawer_widget.dart';
 
 class RecordEvidanceScreen extends StatefulWidget {
   const RecordEvidanceScreen({super.key});
@@ -39,12 +39,12 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      endDrawer: const CustomEndDrawer(),
+      endDrawer: const CustomDrawerWidget(),
       appBar: CustomAppBar(
         leading: BackButton(
           color: AppColors.c000000,
           onPressed: () {
-            NavigationService.goBack();
+            NavigationService.goBack;
           },
         ),
         height: 60.h,

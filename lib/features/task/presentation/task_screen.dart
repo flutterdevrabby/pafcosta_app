@@ -3,7 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:pafcosta/common_widgets/custom_appbar.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
-import 'package:pafcosta/features/home/widgets/custom_drawer.dart';
+import 'package:pafcosta/features/home/widgets/custom_drawer_widget.dart';
 import 'package:pafcosta/features/task/widgets/notification_badges.dart';
 import 'package:pafcosta/features/task/widgets/pending_task_widget.dart';
 import 'package:pafcosta/gen/assets.gen.dart';
@@ -27,7 +27,7 @@ class _TaskScreenState extends State<TaskScreen> {
   Widget build(BuildContext context) {
     double progress = currentStep / totalSteps;
     return Scaffold(
-      endDrawer: const CustomEndDrawer(),
+      endDrawer: const CustomDrawerWidget(),
       appBar: CustomAppBar(
         height: 60.h,
         backgroundColor: AppColors.cF1C400,

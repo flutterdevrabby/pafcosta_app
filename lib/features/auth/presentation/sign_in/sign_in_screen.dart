@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
@@ -5,6 +6,8 @@ import 'package:pafcosta/common_widgets/custom_text_form_field.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
 import 'package:pafcosta/constants/validator.dart';
 import 'package:pafcosta/gen/assets.gen.dart';
+import 'package:pafcosta/helpers/all_routes.dart';
+import 'package:pafcosta/helpers/navigation_service.dart';
 import 'package:pafcosta/helpers/ui_helpers.dart';
 import 'package:provider/provider.dart';
 
@@ -269,7 +272,7 @@ class _SignInScreenState extends State<SignInScreen> {
                           isChecked
                               ? Icon(
                                 Icons.check,
-                                color: AppColors.cFFFFFF,
+                                color: AppColors.c000000,
                                 size: 20.sp,
                               )
                               : null,
@@ -328,6 +331,13 @@ class _SignInScreenState extends State<SignInScreen> {
                     style: TextFontStyle.textStyle15c101820NunitoSansw400,
                     children: <TextSpan>[
                       TextSpan(
+                        recognizer:
+                            TapGestureRecognizer()
+                              ..onTap = () {
+                                NavigationService.navigateTo(
+                                  Routes.logInScreen,
+                                );
+                              },
                         text: 'Inicie sessão',
                         style: TextFontStyle
                             .textStyle15c000000NunitoSansSemiBoldw700
