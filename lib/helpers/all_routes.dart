@@ -1,4 +1,12 @@
+import 'dart:io';
+
 import 'package:flutter/cupertino.dart';
+import 'package:pafcosta/features/auth/presentation/log_in/log_in_screen.dart';
+import 'package:pafcosta/features/auth/presentation/sign_in/sign_in_screen.dart';
+import 'package:pafcosta/features/home/presentation/home_screen.dart';
+
+import '../features/record_evidance/presentation/record_evidance_screen.dart';
+import '../navigation_bar.dart';
 
 final class Routes {
   static final Routes _routes = Routes._internal();
@@ -7,7 +15,12 @@ final class Routes {
 
   /// App routes Start
 
-  static const String authTabScreen = '/authTabScreen';
+  //static const String authTabScreen = '/authTabScreen';
+  static const String recordEvidanceScreen = '/recordEvidanceScreen';
+  static const String homeScreen = '/homeScreen';
+  static const String logInScreen = '/logInScreen';
+  static const String signInScreen = '/signInScreen';
+   static const String navigationBarScreen = '/navigationBarScreen';
 }
 
 final class RouteGenerator {
@@ -17,13 +30,41 @@ final class RouteGenerator {
 
   static Route<dynamic>? generateRoute(RouteSettings settings) {
     switch (settings.name) {
-      /* case Routes.resetPasswordScreen:
+      case Routes.navigationBarScreen:
         return Platform.isAndroid
             ? _FadedTransitionRoute(
-              widget: ResetPasswordScreen(),
+              widget: NavigationBarScreen(),
               settings: settings,
             )
-            : CupertinoPageRoute(builder: (context) => ResetPasswordScreen()); */
+            : CupertinoPageRoute(builder: (context) => NavigationBarScreen()); 
+      case Routes.signInScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+              widget: SignInScreen(),
+              settings: settings,
+            )
+            : CupertinoPageRoute(builder: (context) => SignInScreen()); 
+      case Routes.logInScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+              widget: LogInScreen(),
+              settings: settings,
+            )
+            : CupertinoPageRoute(builder: (context) => LogInScreen()); 
+      case Routes.recordEvidanceScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+              widget: RecordEvidanceScreen(),
+              settings: settings,
+            )
+            : CupertinoPageRoute(builder: (context) => RecordEvidanceScreen()); 
+      case Routes.homeScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+              widget: HomeScreen(),
+              settings: settings,
+            )
+            : CupertinoPageRoute(builder: (context) => HomeScreen()); 
 
       default:
         return null;

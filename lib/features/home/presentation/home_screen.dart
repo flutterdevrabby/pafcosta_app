@@ -10,8 +10,9 @@ import '../../../gen/assets.gen.dart';
 import '../../../gen/colors.gen.dart';
 import '../../../helpers/ui_helpers.dart';
 import '../../task/widgets/notification_badges.dart';
-import '../widgets/custom_drawer.dart';
-import 'point_card_widget.dart';
+import '../widgets/custom_drawer_widget.dart';
+import '../widgets/level_card_widget.dart';
+import '../widgets/point_card_widget.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -24,7 +25,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      endDrawer: const CustomEndDrawer(),
+      endDrawer: const CustomDrawerWidget(),
       appBar: CustomAppBar(
         title: 'Início',
         backgroundColor: AppColors.cF1C400,
@@ -76,7 +77,6 @@ class _HomeScreenState extends State<HomeScreen> {
         child: Column(
           children: [
             Stack(
-           
               clipBehavior: Clip.none,
               children: [
                 Container(
@@ -111,7 +111,9 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ),
 
-                Positioned(child: PointCardWidget(),),
+                Positioned(child: PointCardWidget()),
+
+                   Positioned(child: LevelCardWidget()),
               ],
             ),
           ],

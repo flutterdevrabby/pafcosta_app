@@ -4,11 +4,11 @@ import 'package:flutter_svg/svg.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
 import '../../../gen/colors.gen.dart';
 
-class DrawerListTile extends StatelessWidget {
+class DrawerListTileWidget extends StatelessWidget {
   final String title;
   final String icon;
   final VoidCallback onTap;
-  const DrawerListTile({super.key, required this.title, required this.icon, required this.onTap});
+  const DrawerListTileWidget({super.key, required this.title, required this.icon, required this.onTap});
   @override
   Widget build(BuildContext context) {
     return InkWell(
