@@ -8,6 +8,7 @@ import 'package:pafcosta/gen/assets.gen.dart';
 import 'package:pafcosta/gen/colors.gen.dart';
 import 'package:pafcosta/provider/login_provider.dart';
 import 'package:provider/provider.dart';
+
 import '../../../../common_widgets/custom_text_form_field.dart';
 import '../../../../constants/text_font_style.dart';
 import '../../../../constants/validator.dart';
@@ -173,8 +174,9 @@ class _LogInScreenState extends State<LogInScreen> {
                         buttonName: 'Iniciar sessão',
                         onPressed: () {
                           // if (_formKey.currentState!.validate()) {}
-                          NavigationService.navigateToReplacement(Routes.navigationBarScreen);
-                          
+                          NavigationService.navigateToReplacement(
+                            Routes.navigationBarScreen,
+                          );
                         },
                         color: AppColors.cF1C400,
                         side: BorderSide.none,
@@ -193,13 +195,13 @@ class _LogInScreenState extends State<LogInScreen> {
                                 TextFontStyle.textStyle15c101820NunitoSansw400,
                             children: <TextSpan>[
                               TextSpan(
-                                 recognizer:
-                            TapGestureRecognizer()
-                              ..onTap = () {
-                                NavigationService.navigateTo(
-                                  Routes.signInScreen,
-                                );
-                              },
+                                recognizer:
+                                    TapGestureRecognizer()
+                                      ..onTap = () {
+                                        NavigationService.navigateTo(
+                                          Routes.signInScreen,
+                                        );
+                                      },
                                 text: 'Registe-se',
                                 style: TextFontStyle
                                     .textStyle15c000000NunitoSansSemiBoldw700
@@ -211,6 +213,7 @@ class _LogInScreenState extends State<LogInScreen> {
                           ),
                         ),
                       ),
+                      UIHelper.verticalSpace(20.h),
                     ],
                   ),
                 ),

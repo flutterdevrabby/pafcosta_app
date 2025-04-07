@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:pafcosta/common_widgets/custom_button.dart';
-
 import '../../../common_widgets/custom_appbar.dart';
 import '../../../constants/text_font_style.dart';
 import '../../../gen/assets.gen.dart';
@@ -26,6 +25,7 @@ class _SocialScreenState extends State<SocialScreen> {
     return Scaffold(
       endDrawer: const CustomDrawerWidget(),
       appBar: CustomAppBar(
+        automaticallyImplyLeading: false,
         title: 'Rede Social R3E',
         backgroundColor: AppColors.cF1C400,
         style: TextFontStyle.textStyle18c000000Nunitow700,
@@ -135,7 +135,7 @@ class _SocialScreenState extends State<SocialScreen> {
               width: 1.sw,
               padding: EdgeInsets.symmetric(vertical: 15.h, horizontal: 15.w),
               decoration: ShapeDecoration(
-                color: AppColors.cFFFFFF,
+                color: const Color.fromARGB(255, 77, 48, 48),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(15.r),
                 ),

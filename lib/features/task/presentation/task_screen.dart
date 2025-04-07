@@ -29,6 +29,7 @@ class _TaskScreenState extends State<TaskScreen> {
     return Scaffold(
       endDrawer: const CustomDrawerWidget(),
       appBar: CustomAppBar(
+        automaticallyImplyLeading: false,
         height: 60.h,
         backgroundColor: AppColors.cF1C400,
         title: 'Tarefas',
@@ -86,7 +87,7 @@ class _TaskScreenState extends State<TaskScreen> {
                   child: EarnPointRegistrationWidget(
                     points: '+5 pontos',
                     subtitle: 'Treino básico de segurança',
-                  /*   onPressed: () {
+                    /*   onPressed: () {
                       if (index == 0) {
                         print('Task 1');
                       } else if (index == 5) {
@@ -107,7 +108,6 @@ class _TaskScreenState extends State<TaskScreen> {
               color: AppColors.cF1C400,
               borderRadius: 15.r,
               side: BorderSide.none,
-
               width: 1.sw,
             ),
 
@@ -155,7 +155,8 @@ class _TaskScreenState extends State<TaskScreen> {
               backgroundColor: AppColors.cFFFFFF,
               valueColor: AlwaysStoppedAnimation<Color>(Colors.yellow.shade700),
               minHeight: 15.h,
-            ),  UIHelper.verticalSpace(20.h),
+            ),
+            UIHelper.verticalSpace(20.h),
 
             PendingTaskWidget(),
           ],
