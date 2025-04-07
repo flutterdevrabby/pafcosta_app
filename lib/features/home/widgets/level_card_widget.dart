@@ -31,19 +31,26 @@ class LevelCardWidget extends StatelessWidget {
             child: Column(
               children: [
                 Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  // mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(
-                      'Evolução',
-                      style: TextFontStyle.textStyle16c101820NunitoW700,
+                    SizedBox(
+                      width: MediaQuery.of(context).size.width * 0.35,
+                      child: Text(
+                        'Evolução',
+                        style: TextFontStyle.textStyle16c101820NunitoW700,
+                      ),
                     ),
-                    Text(
-                      'Ver mais',
-                      style: TextFontStyle.textStyle13c101820NunitoSansW600
-                          .copyWith(
-                            decoration: TextDecoration.underline,
-                            decorationThickness: 1.5.w,
-                          ),
+                    SizedBox(
+                      width: MediaQuery.of(context).size.width * 0.37,
+                      child: Text(
+                        'Ver mais',
+                        style: TextFontStyle.textStyle13c101820NunitoSansW600
+                            .copyWith(
+                              decoration: TextDecoration.underline,
+                              decorationThickness: 1.5.w,
+                            ),
+                            textAlign: TextAlign.end,
+                      ),
                     ),
                   ],
                 ),
