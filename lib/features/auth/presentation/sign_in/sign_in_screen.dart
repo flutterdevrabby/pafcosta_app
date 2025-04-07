@@ -314,7 +314,7 @@ class _SignInScreenState extends State<SignInScreen> {
               CustomButton(
                 buttonName: 'Registar',
                 onPressed: () {
-                  // if (_formKey.currentState!.validate()) {}
+                   if (_formKey.currentState!.validate()) {}
                 },
                 color: AppColors.cF1C400,
                 side: BorderSide.none,
@@ -347,6 +347,7 @@ class _SignInScreenState extends State<SignInScreen> {
                   ),
                 ),
               ),
+              UIHelper.verticalSpace(20.h),
             ],
           ),
         ),

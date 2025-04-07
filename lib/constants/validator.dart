@@ -38,7 +38,7 @@ String? validatePhoneNumber(String? value) {
   if (value == null || value.isEmpty) {
     return 'Please enter a phone number';
   }
-   /* else if (!regExp.hasMatch(value)) {
+  /* else if (!regExp.hasMatch(value)) {
      return 'Please enter a valid phone number';
    } */
   return null;
@@ -82,12 +82,11 @@ String? validateDate(String? value) {
     if (year < 1900 || year > DateTime.now().year) return 'Invalid year';
 
     DateTime enteredDate = DateTime(year, month, day);
-    if (enteredDate.isAfter(DateTime.now())) return 'Date cannot be in the future';
+    if (enteredDate.isAfter(DateTime.now()))
+      return 'Date cannot be in the future';
 
     return null;
   } catch (e) {
     return 'Invalid date';
   }
 }
-
-

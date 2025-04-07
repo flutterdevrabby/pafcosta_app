@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
 import 'package:pafcosta/gen/assets.gen.dart';
+
 import 'features/Evolution/presentaion/evolution_screen.dart';
 import 'features/home/presentation/home_screen.dart';
 import 'features/ranking/presentation/ranking_screen.dart';
@@ -19,8 +20,7 @@ class NavigationBarScreen extends StatefulWidget {
 }
 
 class _NavigationBarScreenState extends State<NavigationBarScreen> {
-
-  // List of screens 
+  // List of screens
   final List<Widget> _screen = [
     TaskScreen(),
     EvolutionScreen(),
@@ -28,8 +28,6 @@ class _NavigationBarScreenState extends State<NavigationBarScreen> {
     const RankingScreen(),
     const SocialScreen(),
   ];
-
-
 
   int _selectedIndex = 0;
 
@@ -83,16 +81,35 @@ class _NavigationBarScreenState extends State<NavigationBarScreen> {
             fit: BoxFit.none,
             width: 20.w,
             height: 20.h,
-
             colorFilter: ColorFilter.mode(
-              _selectedIndex == index ? Colors.amber : Colors.grey,
+              _selectedIndex == index ? AppColors.cF1C400 : AppColors.c101820,
               BlendMode.srcIn,
             ),
           ),
 
           UIHelper.verticalSpace(5.h),
 
-          Text(label, style: TextFontStyle.textStyle10c101820NunitoSansW600),
+          Text(
+            label,
+            style:
+                _selectedIndex == index
+                    ? TextFontStyle.textStyle10c101820NunitoSansW600.copyWith(
+                      color: AppColors.cF1C400,
+                    )
+                    : TextFontStyle.textStyle10c101820NunitoSansW600,
+          ),
+
+          UIHelper.verticalSpace(5.h),
+          SvgPicture.asset(
+            colorFilter: ColorFilter.mode(
+              _selectedIndex == index ? AppColors.cF1C400 : Colors.transparent,
+              BlendMode.srcIn,
+            ),
+            Assets.icons.dotIcon,
+            fit: BoxFit.none,
+            width: 4.w,
+            height: 4.h,
+          ),
         ],
       ),
     );

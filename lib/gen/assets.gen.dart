@@ -33,6 +33,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/cloud_upload.svg
   String get cloudUpload => 'assets/icons/cloud_upload.svg';
 
+  /// File path: assets/icons/dot_icon.svg
+  String get dotIcon => 'assets/icons/dot_icon.svg';
+
   /// File path: assets/icons/email.svg
   String get email => 'assets/icons/email.svg';
 
@@ -41,6 +44,9 @@ class $AssetsIconsGen {
 
   /// File path: assets/icons/eye_off.svg
   String get eyeOff => 'assets/icons/eye_off.svg';
+
+  /// File path: assets/icons/file_image.svg
+  String get fileImage => 'assets/icons/file_image.svg';
 
   /// File path: assets/icons/home_bottom_icon.svg
   String get homeBottomIcon => 'assets/icons/home_bottom_icon.svg';
@@ -81,9 +87,11 @@ class $AssetsIconsGen {
     checkCircle,
     close,
     cloudUpload,
+    dotIcon,
     email,
     evolucaoBottomIcon,
     eyeOff,
+    fileImage,
     homeBottomIcon,
     logo,
     menuBar,
