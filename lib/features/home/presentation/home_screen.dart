@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -7,7 +5,6 @@ import 'package:flutter_svg/svg.dart';
 import 'package:pafcosta/common_widgets/custom_appbar.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
-
 import '../../../gen/assets.gen.dart';
 import '../../../gen/colors.gen.dart';
 import '../../../helpers/ui_helpers.dart';
@@ -50,12 +47,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ),
         actions: [
-          NotificationBadge(
-            notificationCount: 3,
-            onTap: () {
-              log('Tapped me');
-            },
-          ),
+          NotificationBadge(notificationCount: 3, onTap: () {}),
           UIHelper.horizontalSpace(5.w),
           Padding(
             padding: EdgeInsets.only(right: 10.w),
@@ -82,7 +74,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
 
       body: SingleChildScrollView(
-        physics: ClampingScrollPhysics(),
+        physics: BouncingScrollPhysics(),
         child: Column(
           children: [
             Stack(
@@ -121,12 +113,14 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
 
                 Positioned(
-               //   top: 95.h,
-                  child: PointCardWidget()),
+                  //   top: 95.h,
+                  child: PointCardWidget(),
+                ),
 
                 Positioned(
-                 // top: 210.h,
-                  child: LevelCardWidget() ,),
+                  // top: 210.h,
+                  child: LevelCardWidget(),
+                ),
               ],
             ),
             UIHelper.verticalSpace(20.h),
@@ -169,7 +163,8 @@ class _HomeScreenState extends State<HomeScreen> {
                 return NewsOnboardingCardWidget();
               },
               options: CarouselOptions(
-                autoPlay: true,viewportFraction: 0.9,
+                autoPlay: true,
+                viewportFraction: 0.9,
                 autoPlayInterval: Duration(seconds: 3),
                 enlargeCenterPage: true,
                 onPageChanged: (index, reason) {
@@ -182,19 +177,18 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
 
             UIHelper.verticalSpace(20.h),
-
             SmoothPageIndicator(
               controller: PageController(initialPage: _currentIndex),
               count: 3,
               effect: WormEffect(
                 dotHeight: 8.h,
                 dotWidth: 8.w,
-                activeDotColor: Colors.blue,
+                activeDotColor: AppColors.cF1C400,
               ),
               onDotClicked: (index) {
                 _carouselController.animateToPage(index);
               },
-            ), 
+            ),
           ],
         ),
       ),

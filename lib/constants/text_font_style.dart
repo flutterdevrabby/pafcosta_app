@@ -164,6 +164,18 @@ class TextFontStyle {
     color: AppColors.c101820,
     fontWeight: FontWeight.w800,
   );
+  static final textStyle16c101820Nunitow400 = TextStyle(
+    fontFamily: 'Nunito',
+    fontSize: 16.sp,
+    color: AppColors.c101820,
+    fontWeight: FontWeight.w400,
+  );
+  static final textStyle16c101820Nunitow700 = TextStyle(
+    fontFamily: 'Nunito',
+    fontSize: 16.sp,
+    color: AppColors.c101820,
+    fontWeight: FontWeight.w700,
+  );
   static final textStyle16cffffffNunitoSansw400 = TextStyle(
     fontFamily: 'NunitoSans',
     fontSize: 16.sp,

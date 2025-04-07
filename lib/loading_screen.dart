@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:pafcosta/navigation_bar.dart';
 import 'package:pafcosta/splash_screen.dart';
 import 'constants/app_constants.dart';
-import 'features/home/presentation/home_screen.dart';
 import 'helpers/di.dart';
 import 'helpers/helper_methods.dart';
 import 'helpers/post_login.dart';
@@ -46,10 +45,7 @@ class _LoadingState extends State<Loading> {
     if (_isLoading) {
       return const SplashScreen();
     } else {
-       return appData.read(kKeyIsLoggedIn)
-       ? const NavigationBarScreen()
-        : const HomeScreen();
-    
+      return const NavigationBarScreen();
     }
   }
 }
