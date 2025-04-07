@@ -1,10 +1,12 @@
 import 'dart:developer';
 
+import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:pafcosta/common_widgets/custom_appbar.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
+import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 import '../../../gen/assets.gen.dart';
 import '../../../gen/colors.gen.dart';
@@ -12,7 +14,10 @@ import '../../../helpers/ui_helpers.dart';
 import '../../task/widgets/notification_badges.dart';
 import '../widgets/custom_drawer_widget.dart';
 import '../widgets/level_card_widget.dart';
+import '../widgets/news_onboarding_card_widget.dart';
 import '../widgets/point_card_widget.dart';
+import '../widgets/ranking_card_widget.dart';
+import '../widgets/task_card_widget.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -22,6 +27,10 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  final CarouselSliderController _carouselController =
+      CarouselSliderController();
+  int _currentIndex = 0;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -73,7 +82,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
 
       body: SingleChildScrollView(
-        physics: BouncingScrollPhysics(),
+        physics: ClampingScrollPhysics(),
         child: Column(
           children: [
             Stack(
@@ -111,11 +120,81 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ),
 
-                Positioned(child: PointCardWidget()),
+                Positioned(
+               //   top: 95.h,
+                  child: PointCardWidget()),
 
-                   Positioned(child: LevelCardWidget()),
+                Positioned(
+                 // top: 210.h,
+                  child: LevelCardWidget() ,),
               ],
             ),
+            UIHelper.verticalSpace(20.h),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 15.w),
+              child: FittedBox(
+                child: Row(
+                  spacing: 10.w,
+                  children: [TaskCardWidget(), RankingCardWidget()],
+                ),
+              ),
+            ),
+
+            UIHelper.verticalSpace(20.h),
+
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 15.w),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'Novidades',
+                    style: TextFontStyle.textStyle15c101820NunitoW700,
+                  ),
+                  Text(
+                    'Ver mais',
+                    style: TextFontStyle.textStyle13c101820NunitoSansW600
+                        .copyWith(decoration: TextDecoration.underline),
+                  ),
+                ],
+              ),
+            ),
+
+            UIHelper.verticalSpace(20.h),
+
+            CarouselSlider.builder(
+              itemCount: 3,
+              carouselController: _carouselController,
+              itemBuilder: (_, itemIndex, pageViewIndex) {
+                return NewsOnboardingCardWidget();
+              },
+              options: CarouselOptions(
+                autoPlay: true,viewportFraction: 0.9,
+                autoPlayInterval: Duration(seconds: 3),
+                enlargeCenterPage: true,
+                onPageChanged: (index, reason) {
+                  setState(() {
+                    _currentIndex = index;
+                  });
+                },
+                scrollDirection: Axis.horizontal,
+              ),
+            ),
+
+            UIHelper.verticalSpace(20.h),
+
+            SmoothPageIndicator(
+              controller: PageController(initialPage: _currentIndex),
+              count: 3,
+              effect: WormEffect(
+                dotHeight: 8.h,
+                dotWidth: 8.w,
+                activeDotColor: Colors.blue,
+              ),
+              onDotClicked: (index) {
+                _carouselController.animateToPage(index);
+              },
+            ), 
           ],
         ),
       ),
