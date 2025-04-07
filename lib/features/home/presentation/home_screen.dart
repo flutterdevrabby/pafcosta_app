@@ -5,6 +5,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:pafcosta/common_widgets/custom_appbar.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
+
 import '../../../gen/assets.gen.dart';
 import '../../../gen/colors.gen.dart';
 import '../../../helpers/ui_helpers.dart';
@@ -74,54 +75,62 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
 
       body: SingleChildScrollView(
-        physics: BouncingScrollPhysics(),
+        physics: ClampingScrollPhysics(),
         child: Column(
           children: [
-            Stack(
-              clipBehavior: Clip.none,
-              children: [
-                Container(
-                  width: 1.sw,
-                  color: AppColors.cF1C400,
-                  height: 0.40.sh,
-                ),
-
-                UIHelper.verticalSpace(10.h),
-
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 15.w),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-
-                    spacing: 5.h,
-                    children: [
-                      Text(
-                        'Olá, João',
-                        style: TextFontStyle.textStyle32c101820Nunitow700
-                            .copyWith(color: AppColors.c000000),
-                      ),
-                      Text(
-                        ' Venha acumular mais pontos',
-                        style: TextFontStyle.textStyle18c000000NunitoSansW700
-                            .copyWith(
-                              color: AppColors.c000000,
-                              fontWeight: FontWeight.w400,
-                            ),
-                      ),
-                    ],
+            SizedBox(
+              // color: Colors.red,
+              height: 410.h,
+              child: Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  Container(
+                    width: 1.sw,
+                    color: AppColors.cF1C400,
+                    height: 0.40.sh,
                   ),
-                ),
 
-                Positioned(
-                  //   top: 95.h,
-                  child: PointCardWidget(),
-                ),
+                  UIHelper.verticalSpace(10.h),
 
-                Positioned(
-                  // top: 210.h,
-                  child: LevelCardWidget(),
-                ),
-              ],
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 15.w),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+
+                      spacing: 5.h,
+                      children: [
+                        Text(
+                          'Olá, João',
+                          style: TextFontStyle.textStyle32c101820Nunitow700
+                              .copyWith(color: AppColors.c000000),
+                        ),
+                        Text(
+                          ' Venha acumular mais pontos',
+                          style: TextFontStyle.textStyle18c000000NunitoSansW700
+                              .copyWith(
+                                color: AppColors.c000000,
+                                fontWeight: FontWeight.w400,
+                              ),
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  Positioned(
+                    top: 90.h,
+                    left: 0,
+                    right: 0,
+                    child: PointCardWidget(),
+                  ),
+
+                  Positioned(
+                    top: 220.h,
+                    left: 0,
+                    right: 0,
+                    child: LevelCardWidget(),
+                  ),
+                ],
+              ),
             ),
             UIHelper.verticalSpace(20.h),
             Padding(
@@ -163,8 +172,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 return NewsOnboardingCardWidget();
               },
               options: CarouselOptions(
+                height: 280.h,
                 autoPlay: true,
-                viewportFraction: 0.9,
+                aspectRatio: 2,
+                viewportFraction: 1,
                 autoPlayInterval: Duration(seconds: 3),
                 enlargeCenterPage: true,
                 onPageChanged: (index, reason) {

@@ -44,6 +44,7 @@ class _SignInScreenState extends State<SignInScreen> {
     return Scaffold(
       backgroundColor: AppColors.scaffoldBackgroundColor,
       appBar: CustomAppBar(
+        backgroundColor: AppColors.scaffoldBackgroundColor,
         title: 'Register',
         style: TextFontStyle.textStyle32c101820Nunitow700,
         centerTitle: false,
@@ -74,16 +75,10 @@ class _SignInScreenState extends State<SignInScreen> {
               //name Field
               UIHelper.verticalSpace(20.h),
               Text(
-                'Nome', //textStyle15cB4B6B4NunitoSansSemiBoldw700
+                'Nome',
                 style: TextFontStyle.textStyle15c000000NunitoSansSemiBoldw700,
               ),
-              /*  Text(
-                'Nome',
-                style: TextFontStyle.textStyle15c000000NunitoSansSemiBoldw700.copyWith(
-                  color: Colors.black,
-                  fontWeight: FontWeight.bold,
-                ),
-              ), */
+
               UIHelper.verticalSpace(10.h),
               CustomTextFormField(
                 validator: nameValidator,
@@ -128,6 +123,12 @@ class _SignInScreenState extends State<SignInScreen> {
               ),
               UIHelper.verticalSpace(10.h),
               CustomTextFormField(
+                validator: (value){
+                  if(value == null || value.isEmpty){
+                    return 'This field is required';
+                  }
+                  null;
+                },
                 keyboardType: TextInputType.name,
                 textInputAction: TextInputAction.next,
                 controller: _cargoController,
@@ -147,6 +148,12 @@ class _SignInScreenState extends State<SignInScreen> {
               ),
               UIHelper.verticalSpace(10.h),
               CustomTextFormField(
+                validator: (value){
+                  if(value == null || value.isEmpty){
+                     return 'This field is required';
+                  }
+                  null;
+                },
                 keyboardType: TextInputType.name,
                 textInputAction: TextInputAction.next,
                 controller: _anosController,
@@ -314,7 +321,7 @@ class _SignInScreenState extends State<SignInScreen> {
               CustomButton(
                 buttonName: 'Registar',
                 onPressed: () {
-                   if (_formKey.currentState!.validate()) {}
+                  if (_formKey.currentState!.validate()) {}
                 },
                 color: AppColors.cF1C400,
                 side: BorderSide.none,

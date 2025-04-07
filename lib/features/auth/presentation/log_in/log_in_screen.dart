@@ -78,7 +78,7 @@ class _LogInScreenState extends State<LogInScreen> {
                         'Iniciar sessão',
                         style: TextFontStyle
                             .textStyle15c000000NunitoSansSemiBoldw700
-                            .copyWith(fontSize: 30.sp),
+                            .copyWith(fontSize: 32.sp, fontFamily: 'Nunito'),
                       ),
 
                       UIHelper.verticalSpace(15.h),
@@ -180,9 +180,7 @@ class _LogInScreenState extends State<LogInScreen> {
                         },
                         color: AppColors.cF1C400,
                         side: BorderSide.none,
-                        textStyle:
-                            TextFontStyle
-                                .textStyle15c000000NunitoSansSemiBoldw700,
+                        textStyle: TextFontStyle.textStyle16c101820Nunitow800,
                         borderRadius: 14.r,
                       ),
 

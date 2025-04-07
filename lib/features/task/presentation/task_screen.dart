@@ -33,7 +33,9 @@ class _TaskScreenState extends State<TaskScreen> {
         height: 60.h,
         backgroundColor: AppColors.cF1C400,
         title: 'Tarefas',
-        style: TextFontStyle.textStyle18c000000NunitoSansW700,
+        style: TextFontStyle.textStyle18c000000NunitoSansW700.copyWith(
+          fontFamily: 'Nunito'
+        ),
         actions: [
           NotificationBadge(notificationCount: 3, onTap: () {}),
           UIHelper.horizontalSpace(5.w),
