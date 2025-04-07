@@ -110,8 +110,22 @@ class $AssetsImagesGen {
   AssetGenImage get loginBackgroundImage =>
       const AssetGenImage('assets/images/login_background_image.png');
 
+  /// File path: assets/images/userImage.png
+  AssetGenImage get userImage =>
+      const AssetGenImage('assets/images/userImage.png');
+
+  /// File path: assets/images/user_profile.png
+  AssetGenImage get userProfile =>
+      const AssetGenImage('assets/images/user_profile.png');
+
   /// List of all assets
-  List<AssetGenImage> get values => [avatar, bronze, loginBackgroundImage];
+  List<AssetGenImage> get values => [
+    avatar,
+    bronze,
+    loginBackgroundImage,
+    userImage,
+    userProfile,
+  ];
 }
 
 class $AssetsLottieGen {

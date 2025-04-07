@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:pafcosta/gen/colors.gen.dart';
+
 import '../../../constants/text_font_style.dart';
 import '../../../helpers/ui_helpers.dart';
 
@@ -40,7 +41,7 @@ class _TaskTileListWidgetState extends State<TaskTileListWidget> {
                 borderRadius: BorderRadius.circular(15.r),
               ),
             ),
-            padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
+            padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 3.h),
             child: Text(
               widget.points,
               style: TextFontStyle.textStyle13c101820NunitoSansW400,
@@ -67,7 +68,7 @@ class _TaskTileListWidgetState extends State<TaskTileListWidget> {
                 ),
                 child: Icon(
                   isChecked ? Icons.check : null,
-                  color: AppColors.cFFFFFF,
+                  color: AppColors.c000000,
                   size: 10.sp,
                 ),
               ),
@@ -83,7 +84,7 @@ class _TaskTileListWidgetState extends State<TaskTileListWidget> {
             ),
           ],
         ),
-        UIHelper.verticalSpace(15.h),
+        UIHelper.verticalSpace(10.h),
       ],
     );
   }

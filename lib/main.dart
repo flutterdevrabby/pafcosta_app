@@ -8,6 +8,7 @@ import 'package:provider/provider.dart';
 
 import 'constants/custome_theme.dart';
 import 'features/home/presentation/home_screen.dart';
+import 'features/social/presentation/social_screen.dart';
 import 'helpers/all_routes.dart';
 import 'helpers/di.dart';
 import 'helpers/helper_methods.dart';
@@ -91,7 +92,9 @@ class UtillScreenMobile extends StatelessWidget {
             onGenerateRoute: RouteGenerator.generateRoute,
         
          
-            home: HomeScreen(),
+          //  home: HomeScreen(),
+            home: SocialScreen(),
+
           ),
         );
       },
