@@ -13,6 +13,7 @@ import '../../task/widgets/notification_badges.dart';
 import '../widgets/custom_drawer_widget.dart';
 import '../widgets/level_card_widget.dart';
 import '../widgets/point_card_widget.dart';
+import '../widgets/task_card_widget.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -116,6 +117,9 @@ class _HomeScreenState extends State<HomeScreen> {
                    Positioned(child: LevelCardWidget()),
               ],
             ),
+
+
+            TaskCardWidget(),
           ],
         ),
       ),
