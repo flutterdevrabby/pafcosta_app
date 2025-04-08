@@ -39,6 +39,14 @@ class _SignInScreenState extends State<SignInScreen> {
     });
   }
 
+  bool isCargoChecked = false;
+
+  void toogleCargoCheckedUpdated() {
+    setState(() {
+      isCargoChecked = !isCargoChecked;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -117,12 +125,56 @@ class _SignInScreenState extends State<SignInScreen> {
 
               //Cargo na empresa
               UIHelper.verticalSpace(20.h),
-              Text(
-                'Cargo na empresa',
-                style: TextFontStyle.textStyle15c000000NunitoSansSemiBoldw700,
+              Row(
+                children: [
+                  //Check Box
+                  GestureDetector(
+                    onTap: () {
+                      toogleCargoCheckedUpdated();
+                    },
+                    child: Container(
+                      width: 24.w,
+                      height: 24.h,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(6.r),
+                        shape: BoxShape.rectangle,
+                        border: Border.all(
+                          color:
+                              isCargoChecked
+                                  ? AppColors.cF1C400
+                                  : AppColors.c8F9098,
+                          width: 1.w,
+                        ),
+                        color:
+                            isCargoChecked
+                                ? AppColors.cF1C400
+                                : Colors.transparent,
+                      ),
+                      child:
+                          isCargoChecked
+                              ? Icon(
+                                Icons.check,
+                                color: AppColors.c000000,
+                                size: 20.sp,
+                              )
+                              : null,
+                    ),
+                  ),
+                  UIHelper.horizontalSpace(10.w),
+                  Text(
+                    'Cargo na empresa',
+                    style:
+                        TextFontStyle.textStyle15c000000NunitoSansSemiBoldw700,
+                  ),
+                ],
               ),
-              UIHelper.verticalSpace(10.h),
-              CustomTextFormField(
+              UIHelper.verticalSpace(20.h),
+              Text(
+                    'NIF',
+                    style:
+                        TextFontStyle.textStyle15c000000NunitoSansSemiBoldw700,
+                  ),  UIHelper.verticalSpace(10.h),
+                CustomTextFormField(
                 validator: (value) {
                   if (value == null || value.isEmpty) {
                     return 'This field is required';
@@ -132,14 +184,14 @@ class _SignInScreenState extends State<SignInScreen> {
                 keyboardType: TextInputType.name,
                 textInputAction: TextInputAction.next,
                 controller: _cargoController,
-                hintText: 'A sua função',
+                hintText: 'Portuguese VAT number',
                 prefixIcon: SvgPicture.asset(
                   Assets.icons.pencilLabel,
                   width: 24.w,
                   height: 24.h,
                   fit: BoxFit.none,
                 ),
-              ),
+              ), 
               //Anos na empresa
               UIHelper.verticalSpace(20.h),
               Text(
@@ -257,9 +309,7 @@ class _SignInScreenState extends State<SignInScreen> {
                   //Check Box
                   GestureDetector(
                     onTap: () {
-                      setState(() {
-                        isChecked = !isChecked;
-                      });
+                      toogleCheckedUpdated();
                     },
                     child: Container(
                       width: 24.w,
