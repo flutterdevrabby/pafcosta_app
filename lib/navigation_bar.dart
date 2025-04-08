@@ -3,7 +3,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
 import 'package:pafcosta/gen/assets.gen.dart';
-
 import 'features/Evolution/presentaion/evolution_screen.dart';
 import 'features/home/presentation/home_screen.dart';
 import 'features/ranking/presentation/ranking_screen.dart';
@@ -21,15 +20,15 @@ class NavigationBarScreen extends StatefulWidget {
 
 class _NavigationBarScreenState extends State<NavigationBarScreen> {
   // List of screens
-  final List<Widget> _screen = [
+  final List<Widget> _screen = const [
     TaskScreen(),
     EvolutionScreen(),
-    const HomeScreen(),
-    const RankingScreen(),
-    const SocialScreen(),
+    HomeScreen(),
+    RankingScreen(),
+    SocialScreen(),
   ];
 
-  int _selectedIndex = 0;
+  int _selectedIndex = 2;
 
   @override
   Widget build(BuildContext context) {

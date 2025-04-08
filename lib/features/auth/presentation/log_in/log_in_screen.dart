@@ -9,6 +9,7 @@ import 'package:pafcosta/gen/colors.gen.dart';
 import 'package:pafcosta/provider/login_provider.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../common_widgets/custom_alert_dialog.dart';
 import '../../../../common_widgets/custom_text_form_field.dart';
 import '../../../../constants/text_font_style.dart';
 import '../../../../constants/validator.dart';
@@ -176,6 +177,27 @@ class _LogInScreenState extends State<LogInScreen> {
                           // if (_formKey.currentState!.validate()) {}
                           NavigationService.navigateToReplacement(
                             Routes.navigationBarScreen,
+                          );
+                          showCustomDialog(
+                            subTitleAlign: TextAlign.justify,
+                            context: context,
+
+                            icon: Assets.icons.about,
+                            title: 'Tarefa Bónus do Dia!',
+                            subTitle:
+                                'Se hoje, completar a tarefa “Verificação diária dos Equipamentos de Proteção Individual (EPIs)” vale 2 pontos extra! Não perca a oportunidade de ganhar mais pontuação! ',
+
+                            button1Text: 'Ver tarefas',
+                            button2Text: 'Início',
+                            button1Action: () {
+                              NavigationService.goBack;
+                            },
+                            button2Action: () {
+                              NavigationService.goBack;
+                            },
+                            titleTextStyle: TextFontStyle
+                                .textStyle24cF1C400NunitoW700
+                                .copyWith(color: AppColors.cF1C400),
                           );
                         },
                         color: AppColors.cF1C400,

@@ -130,18 +130,7 @@ class _SocialScreenState extends State<SocialScreen> {
 
             UIHelper.verticalSpace(30.h),
 
-            Container(
-              height: 60.h,
-              width: 1.sw,
-              padding: EdgeInsets.symmetric(vertical: 15.h, horizontal: 15.w),
-              decoration: ShapeDecoration(
-                color: const Color.fromARGB(255, 77, 48, 48),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(15.r),
-                ),
-              ),
-              child: TabBarWidget(itemList: _tabList),
-            ),
+           SocialNewsTabWidget(),
           ],
         ),
       ),
