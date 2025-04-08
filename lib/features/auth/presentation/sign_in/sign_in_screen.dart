@@ -123,8 +123,8 @@ class _SignInScreenState extends State<SignInScreen> {
               ),
               UIHelper.verticalSpace(10.h),
               CustomTextFormField(
-                validator: (value){
-                  if(value == null || value.isEmpty){
+                validator: (value) {
+                  if (value == null || value.isEmpty) {
                     return 'This field is required';
                   }
                   null;
@@ -148,9 +148,9 @@ class _SignInScreenState extends State<SignInScreen> {
               ),
               UIHelper.verticalSpace(10.h),
               CustomTextFormField(
-                validator: (value){
-                  if(value == null || value.isEmpty){
-                     return 'This field is required';
+                validator: (value) {
+                  if (value == null || value.isEmpty) {
+                    return 'This field is required';
                   }
                   null;
                 },

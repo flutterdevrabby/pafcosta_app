@@ -29,7 +29,7 @@ class _NavigationBarScreenState extends State<NavigationBarScreen> {
     const SocialScreen(),
   ];
 
-  int _selectedIndex = 0;
+  int _selectedIndex = 2;
 
   @override
   Widget build(BuildContext context) {

@@ -172,7 +172,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 return NewsOnboardingCardWidget();
               },
               options: CarouselOptions(
-                height: 280.h,
+                height: 270.h,
                 autoPlay: true,
                 aspectRatio: 2,
                 viewportFraction: 1,
