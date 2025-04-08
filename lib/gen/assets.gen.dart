@@ -21,11 +21,17 @@ class $AssetsIconsGen {
   /// File path: assets/icons/arrow_down.svg
   String get arrowDown => 'assets/icons/arrow_down.svg';
 
+  /// File path: assets/icons/arrow_left.svg
+  String get arrowLeft => 'assets/icons/arrow_left.svg';
+
   /// File path: assets/icons/calendar_outline.svg
   String get calendarOutline => 'assets/icons/calendar_outline.svg';
 
-  /// File path: assets/icons/check-circle.svg
-  String get checkCircle => 'assets/icons/check-circle.svg';
+  /// File path: assets/icons/check-circle_green_bg.svg
+  String get checkCircleGreenBg => 'assets/icons/check-circle_green_bg.svg';
+
+  /// File path: assets/icons/check_circle_yellow_bg.svg
+  String get checkCircleYellowBg => 'assets/icons/check_circle_yellow_bg.svg';
 
   /// File path: assets/icons/close.svg
   String get close => 'assets/icons/close.svg';
@@ -83,8 +89,10 @@ class $AssetsIconsGen {
     about,
     arrowRight,
     arrowDown,
+    arrowLeft,
     calendarOutline,
-    checkCircle,
+    checkCircleGreenBg,
+    checkCircleYellowBg,
     close,
     cloudUpload,
     dotIcon,

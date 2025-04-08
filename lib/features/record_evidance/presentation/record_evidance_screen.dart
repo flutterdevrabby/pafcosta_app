@@ -248,7 +248,7 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
                   context: context,
                   titleAlign: TextAlign.center,
                   subTitleAlign: TextAlign.justify,
-                  icon: Assets.icons.checkCircle,
+                  icon: Assets.icons.checkCircleGreenBg,
                   title: 'Evidência registada com sucesso!',
                   button1Text: 'Tarefas',
                   button2Text: 'Início',
