@@ -190,7 +190,7 @@ class _LogInScreenState extends State<LogInScreen> {
                             button1Text: 'Ver tarefas',
                             button2Text: 'Início',
                             button1Action: () {
-
+                              NavigationService.goBack;
                             },
                             button2Action: () {
                               NavigationService.goBack;
