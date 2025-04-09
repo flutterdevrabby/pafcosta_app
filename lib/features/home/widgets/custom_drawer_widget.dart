@@ -50,26 +50,32 @@ class CustomDrawerWidget extends StatelessWidget {
               title: 'Meu Perfil',
               icon: Assets.icons.arrowRight,
               onTap: () {
-              NavigationService.navigateTo(Routes.myProfileScreen);
+                NavigationService.navigateTo(Routes.myProfileScreen);
               },
             ),
-            UIHelper.verticalSpaceMedium, //20px
+            UIHelper.verticalSpaceMedium,
             DrawerListTileWidget(
               title: 'Votação Anual',
               icon: Assets.icons.arrowRight,
-              onTap: () { CustomAwesomeSnackBar();},
+              onTap: () {
+                NavigationService.navigateTo(Routes.anualVotingScreen);
+              },
             ),
             UIHelper.verticalSpaceMedium,
             DrawerListTileWidget(
               title: 'Definições',
               icon: Assets.icons.arrowRight,
-              onTap: () { CustomAwesomeSnackBar();},
+              onTap: () {
+                CustomAwesomeSnackBar();
+              },
             ),
             UIHelper.verticalSpaceMedium,
             DrawerListTileWidget(
               title: 'Terminar Sessão',
               icon: Assets.icons.arrowRight,
-              onTap: () { CustomAwesomeSnackBar();},
+              onTap: () {
+                CustomAwesomeSnackBar();
+              },
             ),
           ],
         ),
