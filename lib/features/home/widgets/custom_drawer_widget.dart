@@ -5,6 +5,7 @@ import 'package:pafcosta/common_widgets/custom_snakbar.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
 import 'package:pafcosta/features/home/widgets/drawer_list_tile_widget.dart';
 import 'package:pafcosta/gen/assets.gen.dart';
+import 'package:pafcosta/helpers/all_routes.dart';
 import 'package:pafcosta/helpers/navigation_service.dart';
 import 'package:pafcosta/helpers/ui_helpers.dart';
 
@@ -49,8 +50,7 @@ class CustomDrawerWidget extends StatelessWidget {
               title: 'Meu Perfil',
               icon: Assets.icons.arrowRight,
               onTap: () {
-              
-                CustomAwesomeSnackBar();
+              NavigationService.navigateTo(Routes.myProfileScreen);
               },
             ),
             UIHelper.verticalSpaceMedium, //20px

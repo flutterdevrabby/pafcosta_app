@@ -5,6 +5,7 @@ import 'package:pafcosta/features/auth/presentation/log_in/log_in_screen.dart';
 import 'package:pafcosta/features/auth/presentation/sign_in/sign_in_screen.dart';
 import 'package:pafcosta/features/home/presentation/home_screen.dart';
 
+import '../features/my_profile/presentation/my_profile_screen.dart';
 import '../features/record_evidance/presentation/record_evidance_screen.dart';
 import '../navigation_bar.dart';
 
@@ -21,6 +22,7 @@ final class Routes {
   static const String logInScreen = '/logInScreen';
   static const String signInScreen = '/signInScreen';
    static const String navigationBarScreen = '/navigationBarScreen';
+   static const String myProfileScreen = '/myProfileScreen';
 }
 
 final class RouteGenerator {
@@ -30,6 +32,13 @@ final class RouteGenerator {
 
   static Route<dynamic>? generateRoute(RouteSettings settings) {
     switch (settings.name) {
+      case Routes.myProfileScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+              widget: MyProfileScreen(),
+              settings: settings,
+            )
+            : CupertinoPageRoute(builder: (context) => MyProfileScreen()); 
       case Routes.navigationBarScreen:
         return Platform.isAndroid
             ? _FadedTransitionRoute(
