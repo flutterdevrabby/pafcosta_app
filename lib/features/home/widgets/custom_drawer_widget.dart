@@ -5,6 +5,7 @@ import 'package:pafcosta/common_widgets/custom_snakbar.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
 import 'package:pafcosta/features/home/widgets/drawer_list_tile_widget.dart';
 import 'package:pafcosta/gen/assets.gen.dart';
+import 'package:pafcosta/helpers/all_routes.dart';
 import 'package:pafcosta/helpers/navigation_service.dart';
 import 'package:pafcosta/helpers/ui_helpers.dart';
 
@@ -49,27 +50,32 @@ class CustomDrawerWidget extends StatelessWidget {
               title: 'Meu Perfil',
               icon: Assets.icons.arrowRight,
               onTap: () {
-              
-                CustomAwesomeSnackBar();
+                NavigationService.navigateTo(Routes.myProfileScreen);
               },
             ),
-            UIHelper.verticalSpaceMedium, //20px
+            UIHelper.verticalSpaceMedium,
             DrawerListTileWidget(
               title: 'Votação Anual',
               icon: Assets.icons.arrowRight,
-              onTap: () { CustomAwesomeSnackBar();},
+              onTap: () {
+                NavigationService.navigateTo(Routes.anualVotingScreen);
+              },
             ),
             UIHelper.verticalSpaceMedium,
             DrawerListTileWidget(
               title: 'Definições',
               icon: Assets.icons.arrowRight,
-              onTap: () { CustomAwesomeSnackBar();},
+              onTap: () {
+                CustomAwesomeSnackBar();
+              },
             ),
             UIHelper.verticalSpaceMedium,
             DrawerListTileWidget(
               title: 'Terminar Sessão',
               icon: Assets.icons.arrowRight,
-              onTap: () { CustomAwesomeSnackBar();},
+              onTap: () {
+                CustomAwesomeSnackBar();
+              },
             ),
           ],
         ),

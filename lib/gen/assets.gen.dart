@@ -150,6 +150,10 @@ class $AssetsImagesGen {
   AssetGenImage get userImage =>
       const AssetGenImage('assets/images/userImage.png');
 
+  /// File path: assets/images/user_image2.png
+  AssetGenImage get userImage2 =>
+      const AssetGenImage('assets/images/user_image2.png');
+
   /// File path: assets/images/user_profile.png
   AssetGenImage get userProfile =>
       const AssetGenImage('assets/images/user_profile.png');
@@ -160,6 +164,7 @@ class $AssetsImagesGen {
     bronze,
     loginBackgroundImage,
     userImage,
+    userImage2,
     userProfile,
   ];
 }

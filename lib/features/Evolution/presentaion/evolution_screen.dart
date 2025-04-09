@@ -12,7 +12,7 @@ import '../../home/widgets/custom_drawer_widget.dart';
 import '../../task/widgets/notification_badges.dart';
 import '../widgets/cicular_percentage_widget.dart';
 import '../widgets/evolution_earn_point_registration_widget.dart';
-import '../widgets/period_selection_widget.dart';
+import '../widgets/evolution_tab_bar_widget.dart';
 
 class EvolutionScreen extends StatefulWidget {
   const EvolutionScreen({super.key});
@@ -74,7 +74,9 @@ class _EvolutionScreenState extends State<EvolutionScreen> {
             ),
             UIHelper.verticalSpace(20.h),
 
-            PeriodSelectionWidget(),
+            // Peroid Selected Widget
+            EvoluationTabBarWidget(),
+
             UIHelper.verticalSpace(20.h),
             Row(
               children: [
