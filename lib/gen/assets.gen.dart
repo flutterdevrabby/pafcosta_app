@@ -33,11 +33,20 @@ class $AssetsIconsGen {
   /// File path: assets/icons/check_circle_yellow_bg.svg
   String get checkCircleYellowBg => 'assets/icons/check_circle_yellow_bg.svg';
 
+  /// File path: assets/icons/check_heart.svg
+  String get checkHeart => 'assets/icons/check_heart.svg';
+
+  /// File path: assets/icons/checked_bookmark.svg
+  String get checkedBookmark => 'assets/icons/checked_bookmark.svg';
+
   /// File path: assets/icons/close.svg
   String get close => 'assets/icons/close.svg';
 
   /// File path: assets/icons/cloud_upload.svg
   String get cloudUpload => 'assets/icons/cloud_upload.svg';
+
+  /// File path: assets/icons/comments.svg
+  String get comments => 'assets/icons/comments.svg';
 
   /// File path: assets/icons/dot_icon.svg
   String get dotIcon => 'assets/icons/dot_icon.svg';
@@ -84,6 +93,12 @@ class $AssetsIconsGen {
   /// File path: assets/icons/tarefas_bottom_icon.svg
   String get tarefasBottomIcon => 'assets/icons/tarefas_bottom_icon.svg';
 
+  /// File path: assets/icons/unchecked_bookmark.svg
+  String get uncheckedBookmark => 'assets/icons/unchecked_bookmark.svg';
+
+  /// File path: assets/icons/unchecked_heart.svg
+  String get uncheckedHeart => 'assets/icons/unchecked_heart.svg';
+
   /// List of all assets
   List<String> get values => [
     about,
@@ -93,8 +108,11 @@ class $AssetsIconsGen {
     calendarOutline,
     checkCircleGreenBg,
     checkCircleYellowBg,
+    checkHeart,
+    checkedBookmark,
     close,
     cloudUpload,
+    comments,
     dotIcon,
     email,
     evolucaoBottomIcon,
@@ -110,6 +128,8 @@ class $AssetsIconsGen {
     rankingBottomIcon,
     socialBottomIcon,
     tarefasBottomIcon,
+    uncheckedBookmark,
+    uncheckedHeart,
   ];
 }
 

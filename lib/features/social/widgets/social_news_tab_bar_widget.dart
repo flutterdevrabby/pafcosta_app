@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
-
 import '../../../constants/text_font_style.dart';
 import '../../../gen/colors.gen.dart';
 import '../../../provider/social_news_tab_provider.dart';
 
-class SocialNewsTabWidget extends StatelessWidget {
-  const SocialNewsTabWidget({super.key});
+class SocialNewsTabBarWidget extends StatelessWidget {
+  const SocialNewsTabBarWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +25,6 @@ class SocialNewsTabWidget extends StatelessWidget {
             itemCount: provider.itemList.length,
             itemBuilder: (context, index) {
               final isSelected = provider.selectedIndex == index;
-
               return GestureDetector(
                 onTap: () {
                   provider.updateSelectedIndex(index);
@@ -34,7 +32,7 @@ class SocialNewsTabWidget extends StatelessWidget {
                 child: Container(
                   margin: EdgeInsets.symmetric(horizontal: 5.w),
                   padding: EdgeInsets.symmetric(
-                   horizontal: 20.w,
+                    horizontal: 20.w,
                     vertical: 15.h,
                   ),
                   decoration: BoxDecoration(
