@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:pafcosta/splash_screen.dart';
-
 import 'constants/app_constants.dart';
 import 'features/auth/presentation/sign_in/sign_in_screen.dart';
 import 'helpers/di.dart';

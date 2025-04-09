@@ -37,10 +37,12 @@ dependencies:
   dio: ^5.8.0+1
   dots_indicator: ^4.0.1
   dotted_border: ^2.1.0
+  fl_chart: ^0.70.2
   flutter:
     sdk: flutter
   flutter_screenutil: ^5.9.3
   flutter_svg: ^2.0.17
+  gauge_indicator: ^0.4.3
   get: ^4.7.2
   get_it: ^8.0.3
   get_storage: ^2.1.1

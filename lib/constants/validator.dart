@@ -82,8 +82,9 @@ String? validateDate(String? value) {
     if (year < 1900 || year > DateTime.now().year) return 'Invalid year';
 
     DateTime enteredDate = DateTime(year, month, day);
-    if (enteredDate.isAfter(DateTime.now()))
+    if (enteredDate.isAfter(DateTime.now())) {
       return 'Date cannot be in the future';
+    }
 
     return null;
   } catch (e) {

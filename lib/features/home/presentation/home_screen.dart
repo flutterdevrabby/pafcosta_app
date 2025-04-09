@@ -5,6 +5,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:pafcosta/common_widgets/custom_appbar.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
+
 import '../../../gen/assets.gen.dart';
 import '../../../gen/colors.gen.dart';
 import '../../../helpers/ui_helpers.dart';
@@ -166,6 +167,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
             CarouselSlider.builder(
               itemCount: 3,
+
               carouselController: _carouselController,
               itemBuilder: (_, itemIndex, pageViewIndex) {
                 return NewsOnboardingCardWidget();
@@ -173,7 +175,7 @@ class _HomeScreenState extends State<HomeScreen> {
               options: CarouselOptions(
                 height: 270.h,
                 autoPlay: true,
-                aspectRatio: 2,
+
                 viewportFraction: 1,
                 autoPlayInterval: Duration(seconds: 3),
                 enlargeCenterPage: true,

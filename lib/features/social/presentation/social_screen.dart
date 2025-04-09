@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:pafcosta/common_widgets/custom_button.dart';
+
 import '../../../common_widgets/custom_appbar.dart';
 import '../../../constants/text_font_style.dart';
 import '../../../gen/assets.gen.dart';
@@ -9,7 +10,8 @@ import '../../../gen/colors.gen.dart';
 import '../../../helpers/ui_helpers.dart';
 import '../../home/widgets/custom_drawer_widget.dart';
 import '../../task/widgets/notification_badges.dart';
-import '../widgets/tab_bar_widget.dart';
+import '../widgets/social_news_tab_bar_widget.dart';
+import '../widgets/social_news_view_widget.dart';
 
 class SocialScreen extends StatefulWidget {
   const SocialScreen({super.key});
@@ -19,7 +21,6 @@ class SocialScreen extends StatefulWidget {
 }
 
 class _SocialScreenState extends State<SocialScreen> {
-  final List<String> _tabList = ['Tudo', 'Empresa', 'Tendências'];
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -130,7 +131,34 @@ class _SocialScreenState extends State<SocialScreen> {
 
             UIHelper.verticalSpace(30.h),
 
-           SocialNewsTabWidget(),
+            // Three Tab bar Widget
+            SocialNewsTabBarWidget(),
+
+            UIHelper.verticalSpace(10.h),
+
+            ListView.builder(
+              shrinkWrap: true,
+              physics: NeverScrollableScrollPhysics(),
+              itemCount: 10,
+              itemBuilder: (_, index) {
+                return Padding(
+                  padding: EdgeInsets.symmetric(vertical: 20.h),
+                  child: SocialNewsViewWidget(
+                    image: Assets.images.avatar.path,
+                    name: 'Hélder Simões',
+                    desination: 'Colaborador',
+                    time: '09:35',
+                    description:
+                        'Mais uma formação concluída! Aprender e aplicar para um ambiente de trabalho mais seguro.',
+                    onboardImageList: Assets.images.userImage.path,
+                    favoriteText: '30',
+                    commentsText: '1',
+                  ),
+                );
+              },
+            ),
+
+            UIHelper.verticalSpace(15.h),
           ],
         ),
       ),

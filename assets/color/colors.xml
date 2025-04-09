@@ -3,6 +3,9 @@
 
     <!-- For this app-->
  <color name="cffffff">#FFFFFFFF</color>
+ <color name="c8F9098f">#FF8F9098</color>
+ <color name="c934830">#FF934830</color>
+ <color name="cBD9B16">#FFBD9B16</color>
  <color name="c28A745">#FF28A745</color>
  <color name="c060644">#FF060644</color>
  <color name="c5A5A5E">#FF5A5A5E</color>
