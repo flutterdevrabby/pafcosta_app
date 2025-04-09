@@ -50,7 +50,7 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
         height: 60.h,
         backgroundColor: AppColors.cF1C400,
         title: 'Registar Evidência',
-        style: TextFontStyle.textStyle18c000000NunitoSansW700,
+        style: TextFontStyle.textStyle18c000000NunitoW700,
         actions: [
           NotificationBadge(notificationCount: 3, onTap: () {}),
           UIHelper.horizontalSpace(5.w),

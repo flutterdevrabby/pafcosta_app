@@ -180,6 +180,7 @@ class _SignInScreenState extends State<SignInScreen> {
                     return 'This field is required';
                   }
                   null;
+                  return null;
                 },
                 keyboardType: TextInputType.name,
                 textInputAction: TextInputAction.next,
@@ -205,6 +206,7 @@ class _SignInScreenState extends State<SignInScreen> {
                     return 'This field is required';
                   }
                   null;
+                  return null;
                 },
                 keyboardType: TextInputType.name,
                 textInputAction: TextInputAction.next,
