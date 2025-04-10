@@ -25,24 +25,23 @@ class CustomCachedNetworkImage extends StatelessWidget {
       width: width,
       height: height,
       fit: fit,
-      placeholder: (context, url) => Shimmer.fromColors(
-        baseColor: Colors.grey.shade300,
-        highlightColor: Colors.grey.shade100,
-        child: Container(
-          width: width,
-          height: height,
-          decoration: BoxDecoration(
-            color: Colors.grey.shade200, // Light grey to match shimmer effect
-            // borderRadius: BorderRadius.circular(8.r),
+      placeholder:
+          (context, url) => Shimmer.fromColors(
+            baseColor: Colors.grey.shade300,
+            highlightColor: Colors.grey.shade100,
+            child: Container(
+              width: width,
+              height: height,
+              decoration: BoxDecoration(
+                color:
+                    Colors.grey.shade200, // Light grey to match shimmer effect
+                // borderRadius: BorderRadius.circular(8.r),
+              ),
+            ),
           ),
-        ),
-      ),
-      errorWidget: (context, url, error) => Image.asset(
-        errorImage,
-        width: width,
-        height: height,
-        fit: fit,
-      ),
+      errorWidget:
+          (context, url, error) =>
+              Image.asset(errorImage, width: width, height: height, fit: fit),
     );
   }
 }

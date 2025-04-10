@@ -1,11 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:pafcosta/common_widgets/custom_appbar.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
 import 'package:pafcosta/features/home/widgets/custom_drawer_widget.dart';
-import 'package:pafcosta/features/task/widgets/notification_badges.dart';
-import 'package:pafcosta/gen/assets.gen.dart';
 import 'package:pafcosta/helpers/navigation_service.dart';
 import 'package:pafcosta/helpers/ui_helpers.dart';
 import '../../../common_widgets/custom_button.dart';
@@ -55,37 +52,7 @@ class _TaskScreenState extends State<TaskScreen> {
     double progress = currentStep / totalSteps;
     return Scaffold(
       endDrawer: const CustomDrawerWidget(),
-      appBar: CustomAppBar(
-        automaticallyImplyLeading: false,
-        height: 60.h,
-        backgroundColor: AppColors.cF1C400,
-        title: 'Tarefas',
-        style: TextFontStyle.textStyle18c000000NunitoSansW700.copyWith(
-          fontFamily: 'Nunito',
-        ),
-        actions: [
-          NotificationBadge(notificationCount: 3, onTap: () {}),
-          UIHelper.horizontalSpace(5.w),
-          Builder(
-            builder:
-                (context) => IconButton(
-                  icon: SvgPicture.asset(
-                    Assets.icons.menuBar,
-                    width: 25.w,
-                    height: 25.h,
-                    fit: BoxFit.none,
-                    colorFilter: ColorFilter.mode(
-                      AppColors.c000000,
-                      BlendMode.srcIn,
-                    ),
-                  ),
-                  onPressed: () {
-                    Scaffold.of(context).openEndDrawer();
-                  },
-                ),
-          ),
-        ],
-      ),
+      appBar: CustomAppBar(title: 'Tarefas'),
 
       body: SingleChildScrollView(
         physics: BouncingScrollPhysics(),
@@ -229,9 +196,8 @@ class _TaskScreenState extends State<TaskScreen> {
                 physics: NeverScrollableScrollPhysics(),
                 shrinkWrap: true,
                 itemBuilder: (_, index) {
-
                   return PendingTaskWidget(
-                      color: AppColors.c28A745,
+                    color: AppColors.c28A745,
                     isStatus: 'Pendente',
                     title: 'Reportar quase acidentes',
                     points: '5 pontos pendentes',
@@ -256,8 +222,8 @@ class _TaskScreenState extends State<TaskScreen> {
                 shrinkWrap: true,
                 itemBuilder: (_, index) {
                   return PendingTaskWidget(
-                     color: AppColors.cDC3545,
-                    
+                    color: AppColors.cDC3545,
+
                     isStatus: 'Pendente',
                     title: 'Reportar quase acidentes',
                     points: '5 pontos pendentes',

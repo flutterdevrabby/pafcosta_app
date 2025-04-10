@@ -52,11 +52,10 @@ class _SignInScreenState extends State<SignInScreen> {
     return Scaffold(
       backgroundColor: AppColors.scaffoldBackgroundColor,
       appBar: CustomAppBar(
+        actions: [],
         backgroundColor: AppColors.scaffoldBackgroundColor,
         title: 'Register',
-        style: TextFontStyle.textStyle32c101820Nunitow700,
         centerTitle: false,
-        automaticallyImplyLeading: false,
       ),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: 30.w),
@@ -170,11 +169,11 @@ class _SignInScreenState extends State<SignInScreen> {
               ),
               UIHelper.verticalSpace(20.h),
               Text(
-                    'NIF',
-                    style:
-                        TextFontStyle.textStyle15c000000NunitoSansSemiBoldw700,
-                  ),  UIHelper.verticalSpace(10.h),
-                CustomTextFormField(
+                'NIF',
+                style: TextFontStyle.textStyle15c000000NunitoSansSemiBoldw700,
+              ),
+              UIHelper.verticalSpace(10.h),
+              CustomTextFormField(
                 validator: (value) {
                   if (value == null || value.isEmpty) {
                     return 'This field is required';
@@ -192,7 +191,7 @@ class _SignInScreenState extends State<SignInScreen> {
                   height: 24.h,
                   fit: BoxFit.none,
                 ),
-              ), 
+              ),
               //Anos na empresa
               UIHelper.verticalSpace(20.h),
               Text(

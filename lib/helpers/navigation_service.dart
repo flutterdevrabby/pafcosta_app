@@ -19,23 +19,22 @@ final class NavigationService {
   }
 
   static Future<dynamic> navigateToUntilReplacement(String routeName) =>
-      navigatorKey.currentState!
-          .pushNamedAndRemoveUntil(routeName, (route) => false);
+      navigatorKey.currentState!.pushNamedAndRemoveUntil(
+        routeName,
+        (route) => false,
+      );
 
   static Future<dynamic> navigateToWithArgs(
     String routeName,
     Map<String, dynamic>? map,
-  ) =>
-      navigatorKey.currentState!.pushNamed(routeName, arguments: map);
+  ) => navigatorKey.currentState!.pushNamed(routeName, arguments: map);
 
   static Future<dynamic> popAndReplaceWihArgs(
-          String routeName, Map<String, dynamic>? map) =>
-      navigatorKey.currentState!.popAndPushNamed(routeName, arguments: map);
-
-  static Future<dynamic> navigateToWithObject(
     String routeName,
-    Object? obj,
-  ) =>
+    Map<String, dynamic>? map,
+  ) => navigatorKey.currentState!.popAndPushNamed(routeName, arguments: map);
+
+  static Future<dynamic> navigateToWithObject(String routeName, Object? obj) =>
       navigatorKey.currentState!.pushNamed(routeName, arguments: obj);
 
   static get goBack => navigatorKey.currentState!.pop();

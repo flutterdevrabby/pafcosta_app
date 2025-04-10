@@ -34,7 +34,7 @@ final class DateFormatedUtils {
     return DateTime(outputDateY, outputDateM, outputDateD);
   }
 
-//All Date are 12 hours Format
+  //All Date are 12 hours Format
   String date12format(String date) {
     var hour12Format = DateFormat("yyyy-MM-dd h:mm a");
     final formatedDate = hour12Format.format(DateTime.parse(date));
@@ -43,16 +43,26 @@ final class DateFormatedUtils {
 
   static String comapareDate(String date) {
     var now = new DateTime.now().copyWith(
-        hour: 0, minute: 0, second: 0, millisecond: 0, microsecond: 0);
+      hour: 0,
+      minute: 0,
+      second: 0,
+      millisecond: 0,
+      microsecond: 0,
+    );
     DateTime incomingDate = DateFormat("dd-MM-yyyy").parse(date);
 
     if (now.compareTo(incomingDate) == 0) {
-      return "Hoje".tr + " - ${incomingDate.day}" "/" " ${incomingDate.month}";
+      return "Hoje".tr +
+          " - ${incomingDate.day}"
+              "/"
+              " ${incomingDate.month}";
     }
 
     if (incomingDate.difference(now).inDays == 1) {
       return "Amanha".tr +
-          " - ${incomingDate.day}" "/" " ${incomingDate.month}";
+          " - ${incomingDate.day}"
+              "/"
+              " ${incomingDate.month}";
     }
     return date;
   }

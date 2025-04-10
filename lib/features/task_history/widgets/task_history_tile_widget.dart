@@ -25,7 +25,6 @@ class TaskHistoryTileWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-   
       width: 1.sw,
       decoration: ShapeDecoration(
         color: Colors.white,
@@ -49,7 +48,7 @@ class TaskHistoryTileWidget extends StatelessWidget {
             width: 1.sw,
             padding: EdgeInsets.symmetric(vertical: 5.h),
             decoration: ShapeDecoration(
-              color:backgroundColor,// AppColors.c28A745,
+              color: backgroundColor, // AppColors.c28A745,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.only(
                   topLeft: Radius.circular(15.r),
@@ -68,11 +67,14 @@ class TaskHistoryTileWidget extends StatelessWidget {
           UIHelper.verticalSpace(18.h),
 
           Padding(
-            padding:  EdgeInsets.symmetric(horizontal: 15.w),
+            padding: EdgeInsets.symmetric(horizontal: 15.w),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(time, style: TextFontStyle.textStyle13c101820NunitoSansW600),
+                Text(
+                  time,
+                  style: TextFontStyle.textStyle13c101820NunitoSansW600,
+                ),
                 Container(
                   padding: EdgeInsets.symmetric(horizontal: 7.w, vertical: 3.h),
                   decoration: ShapeDecoration(
@@ -92,13 +94,19 @@ class TaskHistoryTileWidget extends StatelessWidget {
 
           UIHelper.verticalSpace(8.h),
           Padding(
-            padding:  EdgeInsets.symmetric(horizontal: 15.w),
-            child: Text(title, style: TextFontStyle.textStyle15c101820NunitoW700),
+            padding: EdgeInsets.symmetric(horizontal: 15.w),
+            child: Text(
+              title,
+              style: TextFontStyle.textStyle15c101820NunitoW700,
+            ),
           ),
           UIHelper.verticalSpace(2.h),
           Padding(
-            padding:  EdgeInsets.symmetric(horizontal: 15.w),
-            child: Text(subtitle, style: TextFontStyle.textStyle13c101820NunitoSansW600),
+            padding: EdgeInsets.symmetric(horizontal: 15.w),
+            child: Text(
+              subtitle,
+              style: TextFontStyle.textStyle13c101820NunitoSansW600,
+            ),
           ),
           UIHelper.verticalSpace(15.h),
         ],

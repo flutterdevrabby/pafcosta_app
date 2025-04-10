@@ -16,7 +16,7 @@ class LevelCardWidget extends StatelessWidget {
       children: [
         Container(
           padding: EdgeInsets.all(15.sp),
-          margin:   EdgeInsets.symmetric(horizontal: 15.w),
+          margin: EdgeInsets.symmetric(horizontal: 15.w),
           decoration: BoxDecoration(
             color: AppColors.cFFFFFF,
             borderRadius: BorderRadius.circular(15.r),
@@ -49,14 +49,14 @@ class LevelCardWidget extends StatelessWidget {
                             decoration: TextDecoration.underline,
                             decorationThickness: 1.5.w,
                           ),
-                          textAlign: TextAlign.end,
+                      textAlign: TextAlign.end,
                     ),
                   ),
                 ],
               ),
-    
+
               UIHelper.verticalSpace(10.h),
-    
+
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -76,21 +76,19 @@ class LevelCardWidget extends StatelessWidget {
                               Text(
                                 'Patamar Bronze',
                                 style:
-                                    TextFontStyle
-                                        .textStyle16c101820NunitoW700,
+                                    TextFontStyle.textStyle16c101820NunitoW700,
                               ),
                               UIHelper.verticalSpace(5.h),
                               Text(
                                 '250 pontos para o\npróximo patamar',
                                 style:
-                                    TextFontStyle
-                                        .textStyle15c101820NunitoW400,
+                                    TextFontStyle.textStyle15c101820NunitoW400,
                               ),
                             ],
                           ),
                         ],
                       ),
-    
+
                       UIHelper.verticalSpace(20.h),
                       Text(
                         'Data da conquista',
@@ -104,7 +102,7 @@ class LevelCardWidget extends StatelessWidget {
                       ),
                     ],
                   ),
-    
+
                   CircularPercentIndicator(
                     radius: 50.r,
                     lineWidth: 10.w,

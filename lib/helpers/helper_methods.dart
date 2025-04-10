@@ -8,24 +8,21 @@ import 'package:pafcosta/helpers/ui_helpers.dart';
 import '../constants/app_constants.dart';
 import 'di.dart';
 
-
-
-void showMaterialDialog(
-  BuildContext context,
-) {
+void showMaterialDialog(BuildContext context) {
   showDialog<bool>(
     context: context,
-    builder: (context) => AlertDialog(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16.r),
-      ),
-      title: const Text(
-        "Do you want to exit the app?",
-        textAlign: TextAlign.center,
-        // style: TextFontStyle.headline14StylePoppins,
-      ),
-      actions: <Widget>[
-     /*    CustomButton(
+    builder:
+        (context) => AlertDialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16.r),
+          ),
+          title: const Text(
+            "Do you want to exit the app?",
+            textAlign: TextAlign.center,
+            // style: TextFontStyle.headline14StylePoppins,
+          ),
+          actions: <Widget>[
+            /*    CustomButton(
           btnName: "No",
           onTap: () {
             Navigator.of(context).pop(false);
@@ -37,8 +34,8 @@ void showMaterialDialog(
             Navigator.of(context).pop(false);
           },
         ), */
-      ],
-    ),
+          ],
+        ),
   );
 }
 
@@ -51,23 +48,24 @@ void showCustomDialog({
   showDialog(
     context: context,
     barrierDismissible: false,
-    builder: (context) => AlertDialog(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(20.r),
-      ),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            title,
-           // style: TextFontStyle.headline12w400C999999Poppins,
-            textAlign: TextAlign.center,
+    builder:
+        (context) => AlertDialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20.r),
           ),
-          UIHelper.verticalSpace(20.h),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
             children: [
-             /*  CustomButton(
+              Text(
+                title,
+                // style: TextFontStyle.headline12w400C999999Poppins,
+                textAlign: TextAlign.center,
+              ),
+              UIHelper.verticalSpace(20.h),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  /*  CustomButton(
                 // width: 110.w,
                 // height: 40.h,
                 onTap: onTapYes,
@@ -82,11 +80,11 @@ void showCustomDialog({
                 btnName: "No".tr,
                 // fontSize: 14.sp,
               ), */
+                ],
+              ),
             ],
           ),
-        ],
-      ),
-    ),
+        ),
   );
 }
 
@@ -99,23 +97,26 @@ Future<dynamic> customSuccessDilaog(
 }) {
   return showDialog(
     context: context,
-    builder: (_) => AlertDialog(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30.r)),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            title,
-           // style: TextFontStyle.headline14w600CFF7A01Poppins,
+    builder:
+        (_) => AlertDialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(30.r),
           ),
-          UIHelper.verticalSpace(8.h),
-          Text(
-            message,
-            textAlign: TextAlign.center,
-            //style: TextFontStyle.headline14w400C999999Poppins,
-          ),
-          UIHelper.verticalSpace(12.h),
-        /*   CustomButton(
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                title,
+                // style: TextFontStyle.headline14w600CFF7A01Poppins,
+              ),
+              UIHelper.verticalSpace(8.h),
+              Text(
+                message,
+                textAlign: TextAlign.center,
+                //style: TextFontStyle.headline14w400C999999Poppins,
+              ),
+              UIHelper.verticalSpace(12.h),
+              /*   CustomButton(
             // width: 140.w,
             // height: 42.h,
             // borderRadius: 30.r,
@@ -123,9 +124,9 @@ Future<dynamic> customSuccessDilaog(
             onTap: onTap!,
             btnName: btnName ?? "Back",
           ), */
-        ],
-      ),
-    ),
+            ],
+          ),
+        ),
   );
 }
 
@@ -136,24 +137,25 @@ Future<dynamic> showImagePickerDialog({
 }) {
   return showCupertinoModalPopup(
     context: context,
-    builder: (_) => CupertinoActionSheet(
-      actions: [
-        CupertinoActionSheetAction(
-          onPressed: onTapCamera,
-          child: const Text('Take a Photo'),
+    builder:
+        (_) => CupertinoActionSheet(
+          actions: [
+            CupertinoActionSheetAction(
+              onPressed: onTapCamera,
+              child: const Text('Take a Photo'),
+            ),
+            CupertinoActionSheetAction(
+              onPressed: onTapGallery,
+              child: const Text('Choose from Gallery'),
+            ),
+          ],
+          cancelButton: CupertinoActionSheetAction(
+            onPressed: () {
+              Navigator.pop(context);
+            },
+            child: const Text('Cancel'),
+          ),
         ),
-        CupertinoActionSheetAction(
-          onPressed: onTapGallery,
-          child: const Text('Choose from Gallery'),
-        ),
-      ],
-      cancelButton: CupertinoActionSheetAction(
-        onPressed: () {
-          Navigator.pop(context);
-        },
-        child: const Text('Cancel'),
-      ),
-    ),
   );
 }
 
@@ -249,13 +251,15 @@ Future<dynamic> showImagePickerDialog({
 // }
 
 String formatTimeOfDay(TimeOfDay time) {
-  final hour = time.hourOfPeriod == 0
-      ? 12
-      : time.hourOfPeriod; // Convert 0 to 12 for AM/PM format
+  final hour =
+      time.hourOfPeriod == 0
+          ? 12
+          : time.hourOfPeriod; // Convert 0 to 12 for AM/PM format
   final period = time.period == DayPeriod.am ? "AM" : "PM";
-  final minute = time.minute
-      .toString()
-      .padLeft(2, '0'); // Add leading zero to minutes if needed
+  final minute = time.minute.toString().padLeft(
+    2,
+    '0',
+  ); // Add leading zero to minutes if needed
   return "$hour:$minute $period";
 }
 
@@ -335,12 +339,14 @@ String formatTime(TimeOfDay time, BuildContext context) {
 }
 
 String formatedTime(TimeOfDay time) {
-  final hour = time.hourOfPeriod == 0
-      ? 12
-      : time.hourOfPeriod; // Adjusts for 12-hour format
-  final minute = time.minute
-      .toString()
-      .padLeft(2, '0'); // Pads minutes with a leading zero if needed
+  final hour =
+      time.hourOfPeriod == 0
+          ? 12
+          : time.hourOfPeriod; // Adjusts for 12-hour format
+  final minute = time.minute.toString().padLeft(
+    2,
+    '0',
+  ); // Pads minutes with a leading zero if needed
   final period = time.period == DayPeriod.am ? 'AM' : 'PM';
 
   return '$hour:$minute $period';
@@ -375,13 +381,13 @@ Future<void> initInternetChecker() async {
   ).onStatusChange.listen((status) {
     switch (status) {
       case InternetConnectionStatus.connected:
-       // ToastUtil.showShortToast('Data connection is available.');
+        // ToastUtil.showShortToast('Data connection is available.');
         break;
       case InternetConnectionStatus.disconnected:
-       // ToastUtil.showNoInternetToast();
+        // ToastUtil.showNoInternetToast();
         break;
       case InternetConnectionStatus.slow:
-      //  ToastUtil.showShortToast('Your internet connection is slow.');
+        //  ToastUtil.showShortToast('Your internet connection is slow.');
         break;
     }
   });
@@ -398,10 +404,10 @@ Future<void> setInitValue() async {
   // appData.writeIfNull(kKeyLanguage, kKeyPortuguese);
   // appData.writeIfNull(kKeyCountryCode, countriesCode[kKeyPortuguese]);
   // appData.writeIfNull(kKeySelectedLocation, false);
-//lisbon
+  //lisbon
   // appData.writeIfNull(kKeySelectedLat, 38.74631383626653);
   // appData.writeIfNull(kKeySelectedLng, -9.130169921874991);
-//codemen
+  //codemen
   // await appData.writeIfNull(kKeySelectedLat, 22.818285677915657);
   // await appData.writeIfNull(kKeySelectedLng, 89.5535583794117);
 
@@ -419,10 +425,12 @@ Future<void> setInitValue() async {
 }
 
 void rotation() {
-  SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
-    statusBarColor: Colors.transparent,
-    statusBarIconBrightness: Brightness.dark,
-  ));
+  SystemChrome.setSystemUIOverlayStyle(
+    const SystemUiOverlayStyle(
+      statusBarColor: Colors.transparent,
+      statusBarIconBrightness: Brightness.dark,
+    ),
+  );
 
   SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,

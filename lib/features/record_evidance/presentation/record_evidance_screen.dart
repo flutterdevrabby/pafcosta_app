@@ -4,7 +4,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:pafcosta/common_widgets/custom_text_form_field.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
-import 'package:pafcosta/features/task/widgets/notification_badges.dart';
 import 'package:pafcosta/gen/assets.gen.dart';
 import 'package:pafcosta/helpers/all_routes.dart';
 import 'package:pafcosta/helpers/navigation_service.dart';
@@ -39,7 +38,6 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      
       endDrawer: const CustomDrawerWidget(),
       appBar: CustomAppBar(
         leading: BackButton(
@@ -48,32 +46,7 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
             NavigationService.goBack;
           },
         ),
-        height: 60.h,
-        backgroundColor: AppColors.cF1C400,
         title: 'Registar Evidência',
-        style: TextFontStyle.textStyle18c000000NunitoW700,
-        actions: [
-          NotificationBadge(notificationCount: 3, onTap: () {}),
-          UIHelper.horizontalSpace(5.w),
-          Builder(
-            builder:
-                (context) => IconButton(
-                  icon: SvgPicture.asset(
-                    Assets.icons.menuBar,
-                    width: 25.w,
-                    height: 25.h,
-                    fit: BoxFit.none,
-                    colorFilter: ColorFilter.mode(
-                      AppColors.c000000,
-                      BlendMode.srcIn,
-                    ),
-                  ),
-                  onPressed: () {
-                    Scaffold.of(context).openEndDrawer();
-                  },
-                ),
-          ),
-        ],
       ),
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: 15.w),
@@ -116,7 +89,7 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
             CustomTextFormField(
               hintText: 'Breve descrição da situação que ocorreu',
               hintStyle: TextFontStyle.textStyle15cB4B6B4NunitoSansw400,
-           
+
               onTap: () {},
               controller: breveController,
             ),
@@ -129,7 +102,7 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
             CustomTextFormField(
               hintText: 'Equipa a que pretence',
               hintStyle: TextFontStyle.textStyle15cB4B6B4NunitoSansw400,
-             
+
               onTap: () {},
               controller: nomeController,
               maxLines: 4,

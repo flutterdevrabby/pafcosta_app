@@ -26,7 +26,7 @@ class PointCardWidget extends StatelessWidget {
             'Registo de picagens',
             style: TextFontStyle.textStyle16c000000Inter600,
           ),
-    
+
           Row(
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -37,7 +37,7 @@ class PointCardWidget extends StatelessWidget {
                   style: TextFontStyle.textStyle15c101820NunitoW400,
                 ),
               ),
-              
+
               CustomButton(
                 side: BorderSide.none,
                 borderRadius: 14.r,

@@ -18,12 +18,14 @@ class NotificationBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return badges.Badge(badgeAnimation: badges.BadgeAnimation.rotation(),
+    return badges.Badge(
+      badgeAnimation: badges.BadgeAnimation.rotation(),
       position: badges.BadgePosition.topEnd(end: 0.w, top: 4.h),
       showBadge: notificationCount > 0,
-      badgeStyle: badges.BadgeStyle(shape: badges.BadgeShape.circle,
-        badgeColor: AppColors.c000000, 
-        padding: EdgeInsets.all(5.w), 
+      badgeStyle: badges.BadgeStyle(
+        shape: badges.BadgeShape.circle,
+        badgeColor: AppColors.c000000,
+        padding: EdgeInsets.all(5.w),
       ),
       badgeContent: Text(
         notificationCount.toString(),
@@ -35,12 +37,9 @@ class NotificationBadge extends StatelessWidget {
           width: 25.w,
           height: 25.h,
           fit: BoxFit.none,
-          colorFilter: ColorFilter.mode(
-            AppColors.c000000,
-            BlendMode.srcIn,
-          ),
+          colorFilter: ColorFilter.mode(AppColors.c000000, BlendMode.srcIn),
         ),
-        onPressed: onTap, 
+        onPressed: onTap,
       ),
     );
   }

@@ -1,16 +1,15 @@
 import 'package:flutter/material.dart';
 
 class CustomDropDownButton extends StatelessWidget {
-
   final List<String> itemsList;
   final String selectedItem;
   final ValueChanged<String> onChanged;
 
-  const CustomDropDownButton({super.key,
-      required this.itemsList,
-      required this.selectedItem,
-      required this.onChanged,
-  
+  const CustomDropDownButton({
+    super.key,
+    required this.itemsList,
+    required this.selectedItem,
+    required this.onChanged,
   });
 
   @override
@@ -22,12 +21,18 @@ class CustomDropDownButton extends StatelessWidget {
           onChanged(newValue);
         }
       },
-      items: itemsList.map((item) => DropdownMenuItem<String>(value: item, child: Text(item))).toList(),
+      items:
+          itemsList
+              .map(
+                (item) =>
+                    DropdownMenuItem<String>(value: item, child: Text(item)),
+              )
+              .toList(),
+
       /* decoration: InputDecoration(
         border: OutlineInputBorder(),
         labelText: 'Select an item',
       ), */
-
     );
   }
 }

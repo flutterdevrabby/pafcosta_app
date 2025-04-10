@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 class SignupProvider extends ChangeNotifier {
-  
   bool _passwordVisible = false;
   bool get passwordVisible => _passwordVisible;
   void togglePasswordVisibility() {
@@ -9,9 +8,7 @@ class SignupProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-
-
-//Confirm Password
+  //Confirm Password
 
   bool _confirmPasswordVisible = false;
   bool get confirmPasswordVisible => _confirmPasswordVisible;

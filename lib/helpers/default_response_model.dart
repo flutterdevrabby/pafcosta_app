@@ -5,17 +5,9 @@ class DefaultResponse {
   int? code;
   String? message;
 
-  DefaultResponse({
-    this.success,
-    this.code,
-    this.message,
-  });
+  DefaultResponse({this.success, this.code, this.message});
 
-  DefaultResponse copyWith({
-    bool? success,
-    int? code,
-    String? message,
-  }) =>
+  DefaultResponse copyWith({bool? success, int? code, String? message}) =>
       DefaultResponse(
         success: success ?? this.success,
         code: code ?? this.code,
@@ -35,8 +27,8 @@ class DefaultResponse {
       );
 
   Map<String, dynamic> toJson() => {
-        "status": success,
-        "code": code,
-        "message": message,
-      };
+    "status": success,
+    "code": code,
+    "message": message,
+  };
 }

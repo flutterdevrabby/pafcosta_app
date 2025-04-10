@@ -19,7 +19,7 @@ class ImageVideoPickerProvider extends ChangeNotifier {
     } else {}
   }
 
-// Gallery a Image Picker
+  // Gallery a Image Picker
   Future<void> openGallery() async {
     final XFile? image = await _picker.pickImage(source: ImageSource.gallery);
     if (image != null) {

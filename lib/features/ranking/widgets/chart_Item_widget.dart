@@ -10,7 +10,12 @@ class ChartItemWidget extends StatelessWidget {
   final String label;
   final double? borderWidth;
 
-  const ChartItemWidget({super.key, required this.color, required this.label, this.borderWidth});
+  const ChartItemWidget({
+    super.key,
+    required this.color,
+    required this.label,
+    this.borderWidth,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -22,13 +27,16 @@ class ChartItemWidget extends StatelessWidget {
           decoration: ShapeDecoration(
             color: color,
             shape: OvalBorder(
-              side: BorderSide(width: borderWidth ??  0.50.w, color: AppColors.c101820),
+              side: BorderSide(
+                width: borderWidth ?? 0.50.w,
+                color: AppColors.c101820,
+              ),
             ),
           ),
         ),
-    
+
         UIHelper.horizontalSpace(10.w),
-    
+
         Expanded(
           child: Text(
             label,
