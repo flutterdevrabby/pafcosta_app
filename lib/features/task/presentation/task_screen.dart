@@ -5,7 +5,6 @@ import 'package:pafcosta/common_widgets/custom_appbar.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
 import 'package:pafcosta/features/home/widgets/custom_drawer_widget.dart';
 import 'package:pafcosta/features/task/widgets/notification_badges.dart';
-import 'package:pafcosta/features/task/widgets/pending_task_widget.dart';
 import 'package:pafcosta/gen/assets.gen.dart';
 import 'package:pafcosta/helpers/navigation_service.dart';
 import 'package:pafcosta/helpers/ui_helpers.dart';
@@ -14,6 +13,7 @@ import '../../../common_widgets/custom_button.dart';
 import '../../../gen/colors.gen.dart';
 import '../../../helpers/all_routes.dart';
 import '../widgets/earn_point_registration_widget.dart';
+import '../widgets/pending_task_widget.dart';
 
 class TaskScreen extends StatefulWidget {
   const TaskScreen({super.key});
@@ -25,6 +25,15 @@ class TaskScreen extends StatefulWidget {
 class _TaskScreenState extends State<TaskScreen> {
   final int currentStep = 3;
   final int totalSteps = 6;
+
+  bool isShowTask = false;
+
+  void toogleUpdate() {
+    setState(() {
+      isShowTask = !isShowTask;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     double progress = currentStep / totalSteps;
@@ -167,7 +176,85 @@ class _TaskScreenState extends State<TaskScreen> {
             ),
             UIHelper.verticalSpace(20.h),
 
-            PendingTaskWidget(),
+            // Pending task Card
+            InkWell(
+              onTap: () {
+                toogleUpdate();
+              },
+              child: Container(
+                padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
+                decoration: ShapeDecoration(
+                  color: AppColors.cFFFFFF,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(15.r),
+                  ),
+                  shadows: [
+                    BoxShadow(
+                      color: Color(0x0C000000),
+                      blurRadius: 13.r,
+                      offset: Offset(-3.w, 7.h),
+                    ),
+                  ],
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          'Tarefas Pendentes',
+                          style: TextFontStyle.textStyle16c101820NunitoW700,
+                        ),
+
+                        SvgPicture.asset(
+                          isShowTask
+                              ? Assets.icons.arrowUp
+                              : Assets.icons.arrowDown,
+                          width: 20.w,
+                          height: 20.h,
+                          fit: BoxFit.none,
+                        ),
+                      ],
+                    ),
+
+                    UIHelper.verticalSpace(10.h),
+
+                    Container(
+                      decoration: ShapeDecoration(
+                        color: AppColors.cF6F6F6,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(15.r),
+                        ),
+                        shadows: [
+                          BoxShadow(
+                            color: Color(0x0C000000),
+                            blurRadius: 13.r,
+                            offset: Offset(-3.w, 7.h),
+                          ),
+                        ],
+                      ),
+                      child: ListView.builder(
+                        itemCount: isShowTask ? 10 : 2,
+                        physics: NeverScrollableScrollPhysics(),
+                        shrinkWrap: true,
+                        itemBuilder: (_, index) {
+                          return PendingTaskWidget(
+                            isStatus: 'Pendente',
+                            title: 'Reportar quase acidentes',
+                            points: '5 pontos pendentes',
+                            subtitle: 'Quase acidente na obra de Viseu.',
+                            date: '13 de fevereiro 2025',
+                          );
+                        },
+                      ),
+                    ),
+
+                    UIHelper.verticalSpace(15.h),
+                  ],
+                ),
+              ),
+            ),
           ],
         ),
       ),

@@ -24,6 +24,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/arrow_left.svg
   String get arrowLeft => 'assets/icons/arrow_left.svg';
 
+  /// File path: assets/icons/arrow_up.svg
+  String get arrowUp => 'assets/icons/arrow_up.svg';
+
   /// File path: assets/icons/calendar_outline.svg
   String get calendarOutline => 'assets/icons/calendar_outline.svg';
 
@@ -35,6 +38,9 @@ class $AssetsIconsGen {
 
   /// File path: assets/icons/check_heart.svg
   String get checkHeart => 'assets/icons/check_heart.svg';
+
+  /// File path: assets/icons/checkbox.svg
+  String get checkbox => 'assets/icons/checkbox.svg';
 
   /// File path: assets/icons/checked_bookmark.svg
   String get checkedBookmark => 'assets/icons/checked_bookmark.svg';
@@ -105,10 +111,12 @@ class $AssetsIconsGen {
     arrowRight,
     arrowDown,
     arrowLeft,
+    arrowUp,
     calendarOutline,
     checkCircleGreenBg,
     checkCircleYellowBg,
     checkHeart,
+    checkbox,
     checkedBookmark,
     close,
     cloudUpload,
