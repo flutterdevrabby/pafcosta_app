@@ -289,6 +289,9 @@ class AppColors {
   /// Color: #FFCBC4C4
   static const Color cCBC4C4 = Color(0xFFCBC4C4);
 
+  /// Color: #FFDC3545
+  static const Color cDC3545 = Color(0xFFDC3545);
+
   /// Color: #FFEDEE1
   static const Color cDEDEE1 = Color(0xFFEDEE1);
 
