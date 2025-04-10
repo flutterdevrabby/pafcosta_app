@@ -1,7 +1,6 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:pafcosta/common_widgets/custom_appbar.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
@@ -9,7 +8,6 @@ import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import '../../../gen/assets.gen.dart';
 import '../../../gen/colors.gen.dart';
 import '../../../helpers/ui_helpers.dart';
-import '../../task/widgets/notification_badges.dart';
 import '../widgets/custom_drawer_widget.dart';
 import '../widgets/level_card_widget.dart';
 import '../widgets/news_onboarding_card_widget.dart';
@@ -35,8 +33,6 @@ class _HomeScreenState extends State<HomeScreen> {
       endDrawer: const CustomDrawerWidget(),
       appBar: CustomAppBar(
         title: 'Início',
-        backgroundColor: AppColors.cF1C400,
-        style: TextFontStyle.textStyle18c000000Nunitow700,
         leading: Padding(
           padding: EdgeInsets.only(left: 10.w),
           child: Container(
@@ -47,31 +43,6 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
         ),
-        actions: [
-          NotificationBadge(notificationCount: 3, onTap: () {}),
-          UIHelper.horizontalSpace(5.w),
-          Padding(
-            padding: EdgeInsets.only(right: 10.w),
-            child: Builder(
-              builder:
-                  (context) => IconButton(
-                    icon: SvgPicture.asset(
-                      Assets.icons.menuBar,
-                      width: 25.w,
-                      height: 25.h,
-                      fit: BoxFit.none,
-                      colorFilter: ColorFilter.mode(
-                        AppColors.c000000,
-                        BlendMode.srcIn,
-                      ),
-                    ),
-                    onPressed: () {
-                      Scaffold.of(context).openEndDrawer();
-                    },
-                  ),
-            ),
-          ),
-        ],
       ),
 
       body: SingleChildScrollView(

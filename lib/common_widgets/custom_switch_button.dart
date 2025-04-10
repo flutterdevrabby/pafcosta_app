@@ -3,8 +3,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../gen/colors.gen.dart';
 
-
-
 class CustomSwitch extends StatelessWidget {
   final bool value;
   final ValueChanged<bool> onChanged;

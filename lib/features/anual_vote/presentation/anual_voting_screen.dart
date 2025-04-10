@@ -1,16 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:pafcosta/helpers/all_routes.dart';
 import 'package:pafcosta/helpers/navigation_service.dart';
-
 import '../../../common_widgets/custom_appbar.dart';
 import '../../../constants/text_font_style.dart';
 import '../../../gen/assets.gen.dart';
 import '../../../gen/colors.gen.dart';
 import '../../../helpers/ui_helpers.dart';
 import '../../home/widgets/custom_drawer_widget.dart';
-import '../../task/widgets/notification_badges.dart';
 import '../widgets/anual_vote_tile_widget.dart';
 
 class AnualVotingScreen extends StatelessWidget {
@@ -21,41 +18,13 @@ class AnualVotingScreen extends StatelessWidget {
     return Scaffold(
       endDrawer: const CustomDrawerWidget(),
       appBar: CustomAppBar(
-        automaticallyImplyLeading: false,
-        height: 60.h,
-        backgroundColor: AppColors.cF1C400,
         title: 'Votação Anual',
-        style: TextFontStyle.textStyle18c000000NunitoSansW700.copyWith(
-          fontFamily: 'Nunito',
-        ),
         leading: BackButton(
           color: AppColors.c000000,
           onPressed: () {
             NavigationService.navigateTo(Routes.navigationBarScreen);
           },
         ),
-        actions: [
-          NotificationBadge(notificationCount: 3, onTap: () {}),
-          UIHelper.horizontalSpace(5.w),
-          Builder(
-            builder:
-                (context) => IconButton(
-                  icon: SvgPicture.asset(
-                    Assets.icons.menuBar,
-                    width: 25.w,
-                    height: 25.h,
-                    fit: BoxFit.none,
-                    colorFilter: ColorFilter.mode(
-                      AppColors.c000000,
-                      BlendMode.srcIn,
-                    ),
-                  ),
-                  onPressed: () {
-                    Scaffold.of(context).openEndDrawer();
-                  },
-                ),
-          ),
-        ],
       ),
 
       body: SingleChildScrollView(

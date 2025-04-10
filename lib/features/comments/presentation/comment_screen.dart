@@ -167,9 +167,7 @@ class CommentScreen extends StatelessWidget {
                 color: AppColors.cF1C400,
                 padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 15.h),
                 buttonName: 'Enviar',
-                onPressed: () {
-                  
-                },
+                onPressed: () {},
               ),
             ),
             fillColor: AppColors.cFFFFFF,

@@ -8,9 +8,6 @@ Future<void> urlLunch(String url) async {
   if (Platform.isIOS) {
     await launchUrl(uri, mode: LaunchMode.inAppBrowserView);
   } else if (Platform.isAndroid) {
-    await launchUrl(
-      uri,
-      mode: LaunchMode.inAppBrowserView,
-    );
+    await launchUrl(uri, mode: LaunchMode.inAppBrowserView);
   }
 }

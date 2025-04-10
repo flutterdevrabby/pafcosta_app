@@ -9,7 +9,6 @@ import '../../../constants/text_font_style.dart';
 import '../../../gen/assets.gen.dart';
 import '../../../gen/colors.gen.dart';
 import '../../home/widgets/custom_drawer_widget.dart';
-import '../../task/widgets/notification_badges.dart';
 import '../widgets/cicular_percentage_widget.dart';
 import '../widgets/evolution_earn_point_registration_widget.dart';
 import '../widgets/evolution_tab_bar_widget.dart';
@@ -28,37 +27,7 @@ class _EvolutionScreenState extends State<EvolutionScreen> {
       endDrawer: const CustomDrawerWidget(),
       appBar: CustomAppBar(
         automaticallyImplyLeading: false,
-        title: 'Evolução',
-        backgroundColor: AppColors.cF1C400,
-        style: TextFontStyle.textStyle18c000000Nunitow700,
-
-        actions: [
-          NotificationBadge(notificationCount: 3, onTap: () {}),
-          UIHelper.horizontalSpace(5.w),
-          Padding(
-            padding: EdgeInsets.only(right: 10.w),
-            child: Builder(
-              builder:
-                  (context) => IconButton(
-                    icon: SvgPicture.asset(
-                      Assets.icons.menuBar,
-                      width: 25.w,
-                      height: 25.h,
-                      fit: BoxFit.none,
-                      colorFilter: ColorFilter.mode(
-                        AppColors.c000000,
-                        BlendMode.srcIn,
-                      ),
-                    ),
-                    onPressed: () {
-                      Scaffold.of(context).openEndDrawer();
-                    },
-                  ),
-            ),
-          ),
-        ],
-      ),
-
+        title: 'Evolução'),
       body: SingleChildScrollView(
         physics: BouncingScrollPhysics(),
         padding: EdgeInsets.symmetric(horizontal: 15.w),

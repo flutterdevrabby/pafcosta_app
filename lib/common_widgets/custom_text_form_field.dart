@@ -79,10 +79,12 @@ class CustomTextFormField extends StatelessWidget {
   Widget build(BuildContext context) {
     return TextFormField(
       cursorColor: AppColors.c000000,
-      style: style ?? TextFontStyle.textStyle15c000000NunitoSansSemiBoldw700.copyWith(
-        color: AppColors.c101820,
-        fontWeight: FontWeight.w100,
-      ),
+      style:
+          style ??
+          TextFontStyle.textStyle15c000000NunitoSansSemiBoldw700.copyWith(
+            color: AppColors.c101820,
+            fontWeight: FontWeight.w100,
+          ),
       obscuringCharacter: obscuringCharacter,
       controller: controller,
       obscureText: obscureText,
@@ -96,12 +98,14 @@ class CustomTextFormField extends StatelessWidget {
       onFieldSubmitted: onFieldSubmitted,
       validator: validator,
       textInputAction: textInputAction,
-      inputFormatters: inputFormatters,//
+      inputFormatters: inputFormatters, //
       onTap: onTap,
       decoration: InputDecoration(
-        hintStyle: hintStyle ?? TextFontStyle.textStyle15c000000NunitoSansSemiBoldw700.copyWith(
-        color: AppColors.cB4B6B4,
-      ),
+        hintStyle:
+            hintStyle ??
+            TextFontStyle.textStyle15c000000NunitoSansSemiBoldw700.copyWith(
+              color: AppColors.cB4B6B4,
+            ),
         fillColor: fillColor,
         filled: filled,
         labelText: labelText,

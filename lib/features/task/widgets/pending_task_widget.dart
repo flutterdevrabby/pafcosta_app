@@ -15,7 +15,6 @@ class PendingTaskWidget extends StatelessWidget {
 
   const PendingTaskWidget({
     super.key,
-
     required this.isStatus,
     required this.title,
     required this.points,

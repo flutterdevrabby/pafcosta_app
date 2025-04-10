@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 class SocialNewsViewProvider extends ChangeNotifier {
-
   //Favorite
   bool _isFavorite = false;
 
@@ -12,8 +11,7 @@ class SocialNewsViewProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-
-  // Bookmarked 
+  // Bookmarked
 
   bool _isBookmark = false;
 
