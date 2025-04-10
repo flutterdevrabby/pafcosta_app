@@ -12,6 +12,7 @@ class PendingTaskWidget extends StatelessWidget {
   final String points;
   final String subtitle;
   final String date;
+  final Color color;
 
   const PendingTaskWidget({
     super.key,
@@ -21,6 +22,7 @@ class PendingTaskWidget extends StatelessWidget {
     required this.points,
     required this.subtitle,
     required this.date,
+    required this.color,
   });
 
   @override
@@ -33,7 +35,7 @@ class PendingTaskWidget extends StatelessWidget {
           width: 1.sw,
           padding: EdgeInsets.symmetric(vertical: 5.h),
           decoration: ShapeDecoration(
-            color: AppColors.cFFA500,
+            color: color,// AppColors.cFFA500,//
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.only(
                 topLeft: Radius.circular(15.r),
