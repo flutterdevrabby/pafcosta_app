@@ -10,6 +10,7 @@ import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 import '../../../gen/colors.gen.dart';
 import '../../../provider/social_news_view_provider.dart';
+import '../../comments/presentation/comment_screen.dart';
 
 class SocialNewsViewWidget extends StatefulWidget {
   final String image;
@@ -60,7 +61,6 @@ class _SocialNewsViewWidgetState extends State<SocialNewsViewWidget> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          
           Row(
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
@@ -78,17 +78,17 @@ class _SocialNewsViewWidgetState extends State<SocialNewsViewWidget> {
               ),
 
               UIHelper.horizontalSpace(10.w),
-             
+
               Column(
                 spacing: 5.h,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                   //Name
+                  //Name
                   Text(
                     widget.name,
                     style: TextFontStyle.textStyle15c101820NunitoW700,
                   ),
-                   //Desination
+                  //Desination
                   Text(
                     widget.desination,
                     style: TextFontStyle.textStyle13c101820NunitoSansW400,
@@ -105,7 +105,7 @@ class _SocialNewsViewWidgetState extends State<SocialNewsViewWidget> {
           ),
 
           UIHelper.verticalSpace(10.h),
-             //Description
+          //Description
           Text(
             widget.description,
             style: TextFontStyle.textStyle15c101820NunitoSansW400,
@@ -187,7 +187,21 @@ class _SocialNewsViewWidgetState extends State<SocialNewsViewWidget> {
                   // Comments
                   UIHelper.horizontalSpace(10.w),
                   InkWell(
-                    onTap: () {},
+                    onTap: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder:
+                              (context) => CommentScreen(
+                                userImage: Assets.images.avatar.path,
+                                name: 'Manuel Martins',
+                                desigination: 'Responsável de segurança',
+                                description:
+                                    'Boa iniciativa para promover a segurança de todos.',
+                                time: '13:31',
+                              ),
+                        ),
+                      );
+                    },
                     child: SvgPicture.asset(
                       Assets.icons.comments,
                       width: 30.w,
@@ -195,14 +209,14 @@ class _SocialNewsViewWidgetState extends State<SocialNewsViewWidget> {
                       fit: BoxFit.none,
                     ),
                   ),
-                    UIHelper.horizontalSpace(2.w),
+                  UIHelper.horizontalSpace(2.w),
                   Text(
                     widget.commentsText,
                     style: TextFontStyle.textStyle15c000000NunitoW400,
                   ),
 
                   Spacer(),
-                   InkWell(
+                  InkWell(
                     onTap: () {
                       provider.toogleUpdateBookmark();
                     },

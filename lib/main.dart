@@ -4,16 +4,15 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:pafcosta/gen/colors.gen.dart';
+import 'package:pafcosta/loading_screen.dart';
 import 'package:provider/provider.dart';
 
 import 'constants/custome_theme.dart';
-import 'features/task_history/presentation/task_history_screen.dart';
 import 'helpers/all_routes.dart';
 import 'helpers/di.dart';
 import 'helpers/helper_methods.dart';
 import 'helpers/navigation_service.dart';
 import 'helpers/register_provider.dart';
-import 'loading_screen.dart';
 import 'networks/dio/dio.dart';
 
 void main() async {
@@ -92,6 +91,10 @@ class UtillScreenMobile extends StatelessWidget {
             onGenerateRoute: RouteGenerator.generateRoute,
 
             home: Loading(),
+            /* CommentScreen(
+              userImage: Assets.images.avatar.path,
+               name: 'Manuel Martins', desigination: 'Responsável de segurança', 
+               description: 'Boa iniciativa para promover a segurança de todos.', time: '13:31',), */
           ),
         );
       },
