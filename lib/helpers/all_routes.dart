@@ -8,6 +8,7 @@ import 'package:pafcosta/features/home/presentation/home_screen.dart';
 import '../features/anual_vote/presentation/anual_voting_screen.dart';
 import '../features/my_profile/presentation/my_profile_screen.dart';
 import '../features/record_evidance/presentation/record_evidance_screen.dart';
+import '../features/task_history/presentation/task_history_screen.dart';
 import '../navigation_bar.dart';
 
 final class Routes {
@@ -25,6 +26,7 @@ final class Routes {
    static const String navigationBarScreen = '/navigationBarScreen';
    static const String myProfileScreen = '/myProfileScreen';
    static const String anualVotingScreen = '/anualVotingScreen';
+   static const String taskHistoryScreen = '/taskHistoryScreen';
 }
 
 final class RouteGenerator {
@@ -34,6 +36,13 @@ final class RouteGenerator {
 
   static Route<dynamic>? generateRoute(RouteSettings settings) {
     switch (settings.name) {
+      case Routes.taskHistoryScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+              widget: TaskHistoryScreen(),
+              settings: settings,
+            )
+            : CupertinoPageRoute(builder: (context) => TaskHistoryScreen()); 
       case Routes.anualVotingScreen:
         return Platform.isAndroid
             ? _FadedTransitionRoute(

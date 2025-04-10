@@ -3,10 +3,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:pafcosta/common_widgets/custom_button.dart';
 
+import '../../../common_widgets/custom_alert_dialog.dart';
 import '../../../common_widgets/custom_appbar.dart';
 import '../../../constants/text_font_style.dart';
 import '../../../gen/assets.gen.dart';
 import '../../../gen/colors.gen.dart';
+import '../../../helpers/navigation_service.dart';
 import '../../../helpers/ui_helpers.dart';
 import '../../home/widgets/custom_drawer_widget.dart';
 import '../../task/widgets/notification_badges.dart';
@@ -122,7 +124,26 @@ class _SocialScreenState extends State<SocialScreen> {
 
             CustomButton(
               buttonName: 'Publicar',
-              onPressed: () {},
+              onPressed: () {
+                showCustomDialog(
+                  titleAlign: TextAlign.center,
+                  subTitleAlign: TextAlign.justify,
+                  context: context,
+
+                  icon: Assets.icons.checkCircleGreenBg,
+                  title: 'Publicação enviada com sucesso!',
+                  subTitle:
+                      'A sua publicação ficará disponível assim que for aprovada pelo moderador. Receberá uma notificação assim que for aprovada ou, caso seja rejeitada, com o motivo correspondente.',
+
+                  button2Text: 'Voltar',
+
+                  button2Action: () {
+                    NavigationService.goBack;
+                  },
+                  titleTextStyle: TextFontStyle.textStyle24cF1C400NunitoW700
+                      .copyWith(color: AppColors.c28A745),
+                );
+              },
               borderRadius: 15.r,
               side: BorderSide.none,
               color: AppColors.cF1C400,

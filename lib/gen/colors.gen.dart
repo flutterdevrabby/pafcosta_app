@@ -442,8 +442,8 @@ class AppColors {
   /// Color: #FF02BF65
   static const Color primaruDarki = Color(0xFF02BF65);
 
-  /// Color: #FFfbfbfb
-  static const Color scaffoldBackgroundColor = Color(0xFFFBFBFB);
+  /// Color: #FFF6F6F6
+  static const Color scaffoldBackgroundColor = Color(0xFFF6F6F6);
 
   /// Color: #FF071112
   static const Color scaffoldColor = Color(0xFF071112);

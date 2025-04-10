@@ -7,10 +7,12 @@ import 'package:pafcosta/features/home/widgets/custom_drawer_widget.dart';
 import 'package:pafcosta/features/task/widgets/notification_badges.dart';
 import 'package:pafcosta/features/task/widgets/pending_task_widget.dart';
 import 'package:pafcosta/gen/assets.gen.dart';
+import 'package:pafcosta/helpers/navigation_service.dart';
 import 'package:pafcosta/helpers/ui_helpers.dart';
 
 import '../../../common_widgets/custom_button.dart';
 import '../../../gen/colors.gen.dart';
+import '../../../helpers/all_routes.dart';
 import '../widgets/earn_point_registration_widget.dart';
 
 class TaskScreen extends StatefulWidget {
@@ -34,7 +36,7 @@ class _TaskScreenState extends State<TaskScreen> {
         backgroundColor: AppColors.cF1C400,
         title: 'Tarefas',
         style: TextFontStyle.textStyle18c000000NunitoSansW700.copyWith(
-          fontFamily: 'Nunito'
+          fontFamily: 'Nunito',
         ),
         actions: [
           NotificationBadge(notificationCount: 3, onTap: () {}),
@@ -122,10 +124,15 @@ class _TaskScreenState extends State<TaskScreen> {
                   'Estado das tarefas',
                   style: TextFontStyle.textStyle24c101820NunitoW700,
                 ),
-                Text(
-                  'Ver histórico',
-                  style: TextFontStyle.textStyle13c101820NunitoSansW600
-                      .copyWith(decoration: TextDecoration.underline),
+                InkWell(
+                  onTap: () {
+                    NavigationService.navigateTo(Routes.taskHistoryScreen);
+                  },
+                  child: Text(
+                    'Ver histórico',
+                    style: TextFontStyle.textStyle13c101820NunitoSansW600
+                        .copyWith(decoration: TextDecoration.underline),
+                  ),
                 ),
               ],
             ),
