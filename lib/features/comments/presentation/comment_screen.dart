@@ -111,33 +111,36 @@ class CommentScreen extends StatelessWidget {
                     ),
 
                     UIHelper.horizontalSpace(10.w),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          name,
-                          style: TextFontStyle.textStyle15c101820NunitoW700,
-                        ),
-                        UIHelper.verticalSpace(3.h),
-                        Text(
-                          desigination,
-                          style: TextFontStyle.textStyle13c101820NunitoSansW600,
-                        ),
-                        UIHelper.verticalSpace(7.h),
-                        Text(
-                          description,
-                          style: TextFontStyle.textStyle13c101820NunitoW400,
-                        ),
-                        UIHelper.verticalSpace(5.h),
-                        Text(
-                          time,
-                          style: TextFontStyle.textStyle13c101820NunitoW400
-                              .copyWith(
-                                color: AppColors.c8F9098,
-                                fontSize: 10.sp,
-                              ),
-                        ),
-                      ],
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            name,
+                            style: TextFontStyle.textStyle15c101820NunitoW700,
+                          ),
+                          UIHelper.verticalSpace(3.h),
+                          Text(
+                            desigination,
+                            style:
+                                TextFontStyle.textStyle13c101820NunitoSansW600,
+                          ),
+                          UIHelper.verticalSpace(7.h),
+                          Text(
+                            description,
+                            style: TextFontStyle.textStyle13c101820NunitoW400,
+                          ),
+                          UIHelper.verticalSpace(5.h),
+                          Text(
+                            time,
+                            style: TextFontStyle.textStyle13c101820NunitoW400
+                                .copyWith(
+                                  color: AppColors.c8F9098,
+                                  fontSize: 10.sp,
+                                ),
+                          ),
+                        ],
+                      ),
                     ),
                   ],
                 ),
@@ -164,14 +167,15 @@ class CommentScreen extends StatelessWidget {
                 color: AppColors.cF1C400,
                 padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 15.h),
                 buttonName: 'Enviar',
-                onPressed: () {},
+                onPressed: () {
+                  
+                },
               ),
             ),
             fillColor: AppColors.cFFFFFF,
             filled: true,
             hintText: 'Escreva um comentário...',
             hintStyle: TextFontStyle.textStyle15cB4B6B4NunitoSansW400,
-
             border: OutlineInputBorder(borderSide: BorderSide.none),
           ),
         ],

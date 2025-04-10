@@ -1,12 +1,9 @@
 import 'dart:io';
-
 import 'package:flutter/cupertino.dart';
 import 'package:pafcosta/features/auth/presentation/log_in/log_in_screen.dart';
 import 'package:pafcosta/features/auth/presentation/sign_in/sign_in_screen.dart';
 import 'package:pafcosta/features/home/presentation/home_screen.dart';
-
 import '../features/anual_vote/presentation/anual_voting_screen.dart';
-import '../features/comments/presentation/comment_screen.dart';
 import '../features/my_profile/presentation/my_profile_screen.dart';
 import '../features/record_evidance/presentation/record_evidance_screen.dart';
 import '../features/task_history/presentation/task_history_screen.dart';
