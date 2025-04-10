@@ -7,6 +7,7 @@ import 'package:pafcosta/gen/colors.gen.dart';
 import 'package:provider/provider.dart';
 
 import 'constants/custome_theme.dart';
+import 'features/task_history/presentation/task_history_screen.dart';
 import 'helpers/all_routes.dart';
 import 'helpers/di.dart';
 import 'helpers/helper_methods.dart';

@@ -39,6 +39,7 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      
       endDrawer: const CustomDrawerWidget(),
       appBar: CustomAppBar(
         leading: BackButton(
@@ -115,7 +116,7 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
             CustomTextFormField(
               hintText: 'Breve descrição da situação que ocorreu',
               hintStyle: TextFontStyle.textStyle15cB4B6B4NunitoSansw400,
-              readOnly: true,
+           
               onTap: () {},
               controller: breveController,
             ),
@@ -128,7 +129,7 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
             CustomTextFormField(
               hintText: 'Equipa a que pretence',
               hintStyle: TextFontStyle.textStyle15cB4B6B4NunitoSansw400,
-              readOnly: true,
+             
               onTap: () {},
               controller: nomeController,
               maxLines: 4,
@@ -253,7 +254,7 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
                   button1Text: 'Tarefas',
                   button2Text: 'Início',
                   titleTextStyle: TextFontStyle.textStyle24cF1C400NunitoW700
-                      .copyWith(color: AppColors.c28A745),
+                      .copyWith(color: AppColors.c28A745, fontSize: 20.sp),
 
                   subTitle:
                       'A sua evidência foi enviada para validação. Após aprovação, ganhará os respetivos pontos conforme a tarefa registada. Obrigado por contribuir para a segurança!',
