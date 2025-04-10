@@ -4,7 +4,6 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
 import 'package:pafcosta/gen/assets.gen.dart';
 import 'package:pafcosta/helpers/ui_helpers.dart';
-import '../../../gen/colors.gen.dart';
 
 class PendingTaskWidget extends StatelessWidget {
   final String isStatus;
@@ -35,7 +34,7 @@ class PendingTaskWidget extends StatelessWidget {
           width: 1.sw,
           padding: EdgeInsets.symmetric(vertical: 5.h),
           decoration: ShapeDecoration(
-            color: color,// AppColors.cFFA500,//
+            color: color,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.only(
                 topLeft: Radius.circular(15.r),
