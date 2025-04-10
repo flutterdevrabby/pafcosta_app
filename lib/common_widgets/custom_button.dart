@@ -41,7 +41,7 @@ class CustomButton extends StatelessWidget {
       height: height ?? 50.h,
       child: Text(
         buttonName,
-        style: textStyle ?? TextFontStyle.textStyle16cffffffNunitoSansw400,
+        style: textStyle ?? TextFontStyle.textStyle16c101820Nunitow800,
       ),
     );
   }

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:pafcosta/common_widgets/custom_button.dart';
+import 'package:pafcosta/helpers/navigation_service.dart';
+
 import '../../../common_widgets/custom_appbar.dart';
 import '../../../constants/text_font_style.dart';
 import '../../../gen/assets.gen.dart';
@@ -31,7 +33,9 @@ class _TaskHistoryScreenState extends State<TaskHistoryScreen> {
         style: TextFontStyle.textStyle18c000000NunitoSansW700.copyWith(
           fontFamily: 'Nunito',
         ),
-        leading: BackButton(color: AppColors.c000000, onPressed: () {}),
+        leading: BackButton(color: AppColors.c000000, onPressed: () {
+          NavigationService.goBack;
+        }),
         actions: [
           NotificationBadge(notificationCount: 3, onTap: () {}),
           UIHelper.horizontalSpace(5.w),
