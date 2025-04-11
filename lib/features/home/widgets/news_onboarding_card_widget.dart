@@ -26,7 +26,7 @@ class NewsOnboardingCardWidget extends StatelessWidget {
     return Container(
       margin: EdgeInsets.symmetric(horizontal: 15.h),
       padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 15.h),
-      //width: 1.sw,
+      width: 1.sw,
       decoration: ShapeDecoration(
         color: AppColors.cFFFFFF,
         shape: RoundedRectangleBorder(
@@ -79,7 +79,6 @@ class NewsOnboardingCardWidget extends StatelessWidget {
 
           UIHelper.verticalSpace(10.h),
           Row(
-          
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: 10.w,
             children: [

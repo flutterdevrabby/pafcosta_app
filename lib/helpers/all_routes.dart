@@ -1,13 +1,15 @@
 import 'dart:io';
+
 import 'package:flutter/cupertino.dart';
 import 'package:pafcosta/features/auth/presentation/log_in/log_in_screen.dart';
 import 'package:pafcosta/features/auth/presentation/sign_in/sign_in_screen.dart';
 import 'package:pafcosta/features/home/presentation/home_screen.dart';
+
 import '../features/anual_vote/presentation/anual_voting_screen.dart';
 import '../features/my_profile/presentation/my_profile_screen.dart';
 import '../features/record_evidance/presentation/record_evidance_screen.dart';
 import '../features/task_history/presentation/task_history_screen.dart';
-import '../navigation_bar.dart';
+import '../navigation_screen.dart';
 
 final class Routes {
   static final Routes _routes = Routes._internal();
@@ -56,12 +58,13 @@ final class RouteGenerator {
             )
             : CupertinoPageRoute(builder: (context) => MyProfileScreen());
       case Routes.navigationBarScreen:
+        //   final args = settings.arguments as Map<String, dynamic>;
         return Platform.isAndroid
             ? _FadedTransitionRoute(
-              widget: NavigationBarScreen(),
+              widget: NavigationScreen(),
               settings: settings,
             )
-            : CupertinoPageRoute(builder: (context) => NavigationBarScreen());
+            : CupertinoPageRoute(builder: (context) => NavigationScreen());
       case Routes.signInScreen:
         return Platform.isAndroid
             ? _FadedTransitionRoute(widget: SignInScreen(), settings: settings)

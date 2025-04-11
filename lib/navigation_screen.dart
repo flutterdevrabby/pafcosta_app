@@ -1,25 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:pafcosta/constants/text_font_style.dart';
-import 'package:pafcosta/gen/assets.gen.dart';
+import 'package:flutter_svg/svg.dart';
 
+import 'constants/text_font_style.dart';
 import 'features/Evolution/presentaion/evolution_screen.dart';
 import 'features/home/presentation/home_screen.dart';
 import 'features/ranking/presentation/ranking_screen.dart';
 import 'features/social/presentation/social_screen.dart';
 import 'features/task/presentation/task_screen.dart';
+import 'gen/assets.gen.dart';
 import 'gen/colors.gen.dart';
 
-class NavigationBarScreen extends StatefulWidget {
-  const NavigationBarScreen({super.key});
+class NavigationScreen extends StatefulWidget {
+  const NavigationScreen({super.key});
 
   @override
-  State<NavigationBarScreen> createState() => _NavigationBarScreenState();
+  State<NavigationScreen> createState() => _NavigationScreenState();
 }
 
-class _NavigationBarScreenState extends State<NavigationBarScreen> {
-  // List of screens
+class _NavigationScreenState extends State<NavigationScreen> {
   final List<Widget> _screen = const [
     TaskScreen(),
     EvolutionScreen(),
@@ -39,27 +38,29 @@ class _NavigationBarScreenState extends State<NavigationBarScreen> {
           _screen[_selectedIndex],
           Align(
             alignment: Alignment.bottomCenter,
-            child: Padding(
-              padding: EdgeInsets.only(bottom: 20.h),
-              child: Container(
-                margin: EdgeInsets.symmetric(horizontal: 20.w),
-                padding: EdgeInsets.symmetric(vertical: 20.h),
-                decoration: ShapeDecoration(
-                  color: AppColors.cFFFFFF,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(15.r),
+            child: Container(
+            
+            margin: EdgeInsets.symmetric(vertical: 20.h, horizontal: 20.w), 
+            padding: EdgeInsets.symmetric(vertical: 20.h, horizontal: 20.w), 
+              decoration: ShapeDecoration(
+                color: AppColors.cFFFFFF,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(15.r),
+                ),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  _buildNavItem(Assets.icons.tarefasBottomIcon, "Tarefas", 0),
+                  _buildNavItem(
+                    Assets.icons.evolucaoBottomIcon,
+                    "Evolução",
+                    1,
                   ),
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
-                  children: [
-                    _buildNavItem(Assets.icons.tarefasBottomIcon, "Tarefas", 0),
-                    _buildNavItem( Assets.icons.evolucaoBottomIcon, "Evolução", 1),
-                    _buildNavItem(Assets.icons.homeBottomIcon, "Início", 2),
-                    _buildNavItem(Assets.icons.rankingBottomIcon, "Ranking", 3),
-                    _buildNavItem(Assets.icons.socialBottomIcon, "Social", 4),
-                  ],
-                ),
+                  _buildNavItem(Assets.icons.homeBottomIcon, "Início", 2),
+                  _buildNavItem(Assets.icons.rankingBottomIcon, "Ranking", 3),
+                  _buildNavItem(Assets.icons.socialBottomIcon, "Social", 4),
+                ],
               ),
             ),
           ),
@@ -76,29 +77,32 @@ class _NavigationBarScreenState extends State<NavigationBarScreen> {
         });
       },
       child: Column(
-        spacing: 5.h,
+        spacing: 4.h,
         mainAxisSize: MainAxisSize.min,
         children: [
           SvgPicture.asset(
             icon,
+            width: 20.w,
+            height: 20.h,
             fit: BoxFit.contain,
             colorFilter: ColorFilter.mode(
               _selectedIndex == index ? AppColors.cF1C400 : AppColors.c101820,
               BlendMode.srcIn,
             ),
           ),
+
           Text(
             label,
-            style:
-                _selectedIndex == index
-                    ? TextFontStyle.textStyle10c101820NunitoSansW600
-                    : TextFontStyle.textStyle10c101820NunitoSansW600,
+            style: TextFontStyle.textStyle10c101820NunitoSansW600.copyWith(
+              color:
+                  _selectedIndex == index
+                      ? AppColors.cF1C400
+                      : AppColors.c101820,
+            ),
           ),
+
           SvgPicture.asset(
             Assets.icons.dotIcon,
-            fit: BoxFit.none,
-            width: 5.w,
-            height: 5.h,
             colorFilter: ColorFilter.mode(
               _selectedIndex == index ? AppColors.cF1C400 : Colors.transparent,
               BlendMode.srcIn,

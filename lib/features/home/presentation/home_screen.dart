@@ -152,10 +152,8 @@ class _HomeScreenState extends State<HomeScreen> {
               },
               options: CarouselOptions(
                 height: 280.h,
-                autoPlay: true,
                 viewportFraction: 1,
                 autoPlayInterval: Duration(seconds: 3),
-                enlargeCenterPage: true,
                 onPageChanged: (index, reason) {
                   setState(() {
                     _currentIndex = index;

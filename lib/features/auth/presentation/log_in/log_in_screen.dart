@@ -9,7 +9,6 @@ import 'package:pafcosta/gen/colors.gen.dart';
 import 'package:pafcosta/provider/login_provider.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../common_widgets/custom_alert_dialog.dart';
 import '../../../../common_widgets/custom_text_form_field.dart';
 import '../../../../constants/text_font_style.dart';
 import '../../../../constants/validator.dart';
@@ -175,10 +174,11 @@ class _LogInScreenState extends State<LogInScreen> {
                         buttonName: 'Iniciar sessão',
                         onPressed: () {
                           // if (_formKey.currentState!.validate()) {}
-                          NavigationService.navigateToReplacement(
+                          NavigationService.navigateToWithArgs(
                             Routes.navigationBarScreen,
+                            {"index": 2},
                           );
-                          showCustomDialog(
+                          /* showCustomDialog(
                             subTitleAlign: TextAlign.justify,
                             context: context,
 
@@ -198,7 +198,7 @@ class _LogInScreenState extends State<LogInScreen> {
                             titleTextStyle: TextFontStyle
                                 .textStyle24cF1C400NunitoW700
                                 .copyWith(color: AppColors.cF1C400),
-                          );
+                          ); */
                         },
                         color: AppColors.cF1C400,
                         side: BorderSide.none,
