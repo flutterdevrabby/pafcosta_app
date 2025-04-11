@@ -47,6 +47,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
       body: SingleChildScrollView(
         physics: ClampingScrollPhysics(),
+        padding: EdgeInsets.only(bottom: 130.h),
         child: Column(
           children: [
             SizedBox(
@@ -138,18 +139,21 @@ class _HomeScreenState extends State<HomeScreen> {
 
             CarouselSlider.builder(
               itemCount: 3,
-
               carouselController: _carouselController,
               itemBuilder: (_, itemIndex, pageViewIndex) {
-                return NewsOnboardingCardWidget();
+                return NewsOnboardingCardWidget(
+                  userProfileImage: Assets.images.userProfile.path,
+                  name: 'Manuel Martins',
+                  desination: 'Responsável de segurança',
+                  description:
+                      'A segurança começa com pequenos gestos! Vamos juntos criar um local de trabalho mais protegido. Venham participar no treino básico...',
+                  image: Assets.images.userImage.path,
+                );
               },
               options: CarouselOptions(
-                height: 270.h,
-                autoPlay: true,
-
+                height: 280.h,
                 viewportFraction: 1,
                 autoPlayInterval: Duration(seconds: 3),
-                enlargeCenterPage: true,
                 onPageChanged: (index, reason) {
                   setState(() {
                     _currentIndex = index;
