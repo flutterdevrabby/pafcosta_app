@@ -23,7 +23,7 @@ class _TaskHistoryScreenState extends State<TaskHistoryScreen> {
       endDrawer: const CustomDrawerWidget(),
       appBar: CustomAppBar(
         title: 'Histórico de tarefas',
-        automaticallyImplyLeading: false,
+        automaticallyImplyLeading: true,
       ),
 
       body: SingleChildScrollView(
