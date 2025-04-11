@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/svg.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
 import 'package:pafcosta/gen/assets.gen.dart';
 import 'features/Evolution/presentaion/evolution_screen.dart';
@@ -33,34 +33,39 @@ class _NavigationBarScreenState extends State<NavigationBarScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: _screen[_selectedIndex],
-      bottomNavigationBar: Container(
-        margin: EdgeInsets.symmetric(vertical: 20.h, horizontal: 30.w),
-        padding: EdgeInsets.symmetric(vertical: 20.h),
-        decoration: ShapeDecoration(
-          color: AppColors.cFFFFFF,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14.r),
-          ),
-          shadows: [
-            BoxShadow(
-              color: Color(0x0C000000),
-              blurRadius: 13.r,
-              offset: Offset(-3.w, 7.h),
-            ),
-          ],
-        ),
+      backgroundColor: Colors.transparent, // Optional: keep it clean
+      body: Stack(
+        children: [
+          _screen[_selectedIndex], // Your main screen content
 
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
-          children: [
-            _buildNavItem(Assets.icons.tarefasBottomIcon, "Tarefas", 0),
-            _buildNavItem(Assets.icons.evolucaoBottomIcon, "Evolução", 1),
-            _buildNavItem(Assets.icons.homeBottomIcon, "Início", 2),
-            _buildNavItem(Assets.icons.rankingBottomIcon, "Ranking", 3),
-            _buildNavItem(Assets.icons.socialBottomIcon, "Social", 4),
-          ],
-        ),
+          Align(
+            alignment: Alignment.bottomCenter,
+            child: Padding(
+              padding: EdgeInsets.only(bottom: 20.h),
+              child: Container(
+                margin: EdgeInsets.symmetric(horizontal: 30.w),
+                padding: EdgeInsets.symmetric(vertical: 20.h),
+                decoration: ShapeDecoration(
+                  color: AppColors.cFFFFFF,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14.r),
+                  ),
+                  shadows: [], // Optional: add shadow if needed
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    _buildNavItem(Assets.icons.tarefasBottomIcon, "Tarefas", 0),
+                    _buildNavItem(Assets.icons.evolucaoBottomIcon, "Evolução", 1),
+                    _buildNavItem(Assets.icons.homeBottomIcon, "Início", 2),
+                    _buildNavItem(Assets.icons.rankingBottomIcon, "Ranking", 3),
+                    _buildNavItem(Assets.icons.socialBottomIcon, "Social", 4),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -85,29 +90,25 @@ class _NavigationBarScreenState extends State<NavigationBarScreen> {
               BlendMode.srcIn,
             ),
           ),
-
           UIHelper.verticalSpace(5.h),
-
           Text(
             label,
-            style:
-                _selectedIndex == index
-                    ? TextFontStyle.textStyle10c101820NunitoSansW600.copyWith(
-                      color: AppColors.cF1C400,
-                    )
-                    : TextFontStyle.textStyle10c101820NunitoSansW600,
+            style: _selectedIndex == index
+                ? TextFontStyle.textStyle10c101820NunitoSansW600.copyWith(
+                    color: AppColors.cF1C400,
+                  )
+                : TextFontStyle.textStyle10c101820NunitoSansW600,
           ),
-
           UIHelper.verticalSpace(5.h),
           SvgPicture.asset(
-            colorFilter: ColorFilter.mode(
-              _selectedIndex == index ? AppColors.cF1C400 : Colors.transparent,
-              BlendMode.srcIn,
-            ),
             Assets.icons.dotIcon,
             fit: BoxFit.none,
             width: 4.w,
             height: 4.h,
+            colorFilter: ColorFilter.mode(
+              _selectedIndex == index ? AppColors.cF1C400 : Colors.transparent,
+              BlendMode.srcIn,
+            ),
           ),
         ],
       ),
