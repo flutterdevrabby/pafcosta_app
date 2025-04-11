@@ -2,14 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:pafcosta/common_widgets/custom_button.dart';
+import 'package:provider/provider.dart';
 
 import '../../../common_widgets/custom_alert_dialog.dart';
 import '../../../common_widgets/custom_appbar.dart';
+import '../../../common_widgets/media_picker_widget.dart';
 import '../../../constants/text_font_style.dart';
 import '../../../gen/assets.gen.dart';
 import '../../../gen/colors.gen.dart';
 import '../../../helpers/navigation_service.dart';
 import '../../../helpers/ui_helpers.dart';
+import '../../../provider/media_picker_provider.dart';
 import '../../home/widgets/custom_drawer_widget.dart';
 import '../widgets/social_news_tab_bar_widget.dart';
 import '../widgets/social_news_view_widget.dart';
@@ -24,6 +27,7 @@ class SocialScreen extends StatefulWidget {
 class _SocialScreenState extends State<SocialScreen> {
   @override
   Widget build(BuildContext context) {
+    final provider = Provider.of<MediaPickerProvider>(context);
     return Scaffold(
       endDrawer: const CustomDrawerWidget(),
       appBar: CustomAppBar(
@@ -71,22 +75,57 @@ class _SocialScreenState extends State<SocialScreen> {
                   ),
                   UIHelper.verticalSpace(10.h),
 
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      SvgPicture.asset(
-                        Assets.icons.fileImage,
-                        width: 30.w,
-                        height: 30.h,
-                        fit: BoxFit.none,
+                  if (provider.selectedMediaFile != null)
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(15.r),
+                      child: SizedBox(
+                        child: Image.file(
+                          provider.selectedMediaFile!,
+                          fit: BoxFit.cover,
+                          width: 180.w,
+                          height: 150.h,
+                        ),
                       ),
-                      UIHelper.horizontalSpace(10.h),
-                      Text(
-                        'Adicione uma fotografia ou vídeo',
-                        style: TextFontStyle.textStyle13c101820NunitoSansW600
-                            .copyWith(decoration: TextDecoration.underline),
-                      ),
-                    ],
+                    ),
+
+                  UIHelper.verticalSpace(10.h),
+
+                  InkWell(
+                    onTap: () async {
+                      await showModalBottomSheet(
+                        context: context,
+                        builder: (_) {
+                          return MediaPickerWidget(
+                            onTap: (int index) {
+                              if (index == 0) {
+                                provider.openCamera();
+                              } else if (index == 1) {
+                                provider.openGallery();
+                              } else if (index == 2) {
+                                provider.openGalleryVideo();
+                              }
+                            },
+                          );
+                        },
+                      );
+                    },
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
+                        SvgPicture.asset(
+                          Assets.icons.fileImage,
+                          width: 30.w,
+                          height: 30.h,
+                          fit: BoxFit.none,
+                        ),
+                        UIHelper.horizontalSpace(10.h),
+                        Text(
+                          'Adicione uma fotografia ou vídeo',
+                          style: TextFontStyle.textStyle13c101820NunitoSansW600
+                              .copyWith(decoration: TextDecoration.underline),
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),

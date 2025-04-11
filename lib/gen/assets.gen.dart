@@ -72,6 +72,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/home_bottom_icon.svg
   String get homeBottomIcon => 'assets/icons/home_bottom_icon.svg';
 
+  /// File path: assets/icons/image_file.svg
+  String get imageFile => 'assets/icons/image_file.svg';
+
   /// File path: assets/icons/logo.svg
   String get logo => 'assets/icons/logo.svg';
 
@@ -105,6 +108,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/unchecked_heart.svg
   String get uncheckedHeart => 'assets/icons/unchecked_heart.svg';
 
+  /// File path: assets/icons/video_file.svg
+  String get videoFile => 'assets/icons/video_file.svg';
+
   /// List of all assets
   List<String> get values => [
     about,
@@ -127,6 +133,7 @@ class $AssetsIconsGen {
     eyeOff,
     fileImage,
     homeBottomIcon,
+    imageFile,
     logo,
     menuBar,
     notification,
@@ -138,6 +145,7 @@ class $AssetsIconsGen {
     tarefasBottomIcon,
     uncheckedBookmark,
     uncheckedHeart,
+    videoFile,
   ];
 }
 

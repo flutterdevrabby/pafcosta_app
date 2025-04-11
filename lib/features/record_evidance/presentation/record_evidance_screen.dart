@@ -8,11 +8,15 @@ import 'package:pafcosta/gen/assets.gen.dart';
 import 'package:pafcosta/helpers/all_routes.dart';
 import 'package:pafcosta/helpers/navigation_service.dart';
 import 'package:pafcosta/helpers/ui_helpers.dart';
+import 'package:provider/provider.dart';
 
 import '../../../common_widgets/custom_alert_dialog.dart';
 import '../../../common_widgets/custom_appbar.dart';
 import '../../../common_widgets/custom_button.dart';
+import '../../../common_widgets/media_picker_widget.dart';
+import '../../../common_widgets/media_progress.dart';
 import '../../../gen/colors.gen.dart';
+import '../../../provider/media_picker_provider.dart';
 import '../../home/widgets/custom_drawer_widget.dart';
 
 class RecordEvidanceScreen extends StatefulWidget {
@@ -37,15 +41,11 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final provider = Provider.of<MediaPickerProvider>(context);
     return Scaffold(
       endDrawer: const CustomDrawerWidget(),
       appBar: CustomAppBar(
-        leading: BackButton(
-          color: AppColors.c000000,
-          onPressed: () {
-            NavigationService.goBack;
-          },
-        ),
+        automaticallyImplyLeading: true,
         title: 'Registar Evidência',
       ),
       body: SingleChildScrollView(
@@ -113,7 +113,6 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
             DottedBorder(
               borderType: BorderType.RRect,
               color: AppColors.c8F9098,
-
               radius: Radius.circular(14.r),
               //   padding: EdgeInsets.all(6),
               child: ClipRRect(
@@ -122,25 +121,64 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
                   height: 100.h,
                   width: 1.sw,
                   child: Center(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        SvgPicture.asset(
-                          Assets.icons.cloudUpload,
-                          width: 30.w,
-                          height: 30.h,
-                          fit: BoxFit.none,
-                        ),
-                        Text(
-                          'Adicione fotos/vídeos',
-                          style: TextFontStyle.textStyle15cB4B6B4NunitoSansw400,
-                        ),
-                      ],
+                    child: InkWell(
+                      onTap: () async {
+                        await showModalBottomSheet(
+                          context: context,
+                          builder: (_) {
+                            return MediaPickerWidget(
+                              onTap: (int index) {
+                                if (index == 0) {
+                                  provider.openCamera();
+                                } else if (index == 1) {
+                                  provider.openGallery();
+                                } else if (index == 2) {
+                                  provider.openGalleryVideo();
+                                }
+                              },
+                            );
+                          },
+                        );
+                      },
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          SvgPicture.asset(
+                            Assets.icons.cloudUpload,
+                            width: 30.w,
+                            height: 30.h,
+                            fit: BoxFit.none,
+                          ),
+                          Text(
+                            'Adicione fotos/vídeos',
+                            style:
+                                TextFontStyle.textStyle15cB4B6B4NunitoSansw400,
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
               ),
+            ),
+            UIHelper.verticalSpace(20.h),
+
+            Consumer<MediaPickerProvider>(
+              builder: (context, mediaProvider, child) {
+                if (mediaProvider.selectedMediaFile == null) {
+                  return SizedBox();
+                }
+                final file = mediaProvider.selectedMediaFile!;
+                final fileSize = (file.lengthSync() / (1024 * 1024))
+                    .toStringAsFixed(1); // MB
+                return MediaProgressWidget(
+                  icon: Assets.icons.imageFile,
+                  fileName: file.path.split('/').last,
+                  fileSize: '$fileSize MB',
+                  progressPercentage: 100,
+                );
+              },
             ),
 
             UIHelper.verticalSpace(20.h),
@@ -217,7 +255,7 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
                     NavigationService.goBack;
                   },
                   button2Action: () {
-                    NavigationService.navigateTo(Routes.homeScreen);
+                    NavigationService.navigateTo(Routes.navigationBarScreen);
                   },
                   context: context,
                   titleAlign: TextAlign.center,
