@@ -11,4 +11,5 @@ var providers = [
   ChangeNotifierProvider<SocialNewsViewProvider>(
     create: ((context) => SocialNewsViewProvider()),
   ),
+  
 ];
