@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
 
-import '../../gen/colors.gen.dart';
+import '../../../gen/colors.gen.dart';
 
 class NotificationWidget extends StatelessWidget {
   final String title;

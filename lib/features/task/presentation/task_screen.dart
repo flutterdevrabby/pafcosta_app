@@ -5,12 +5,13 @@ import 'package:pafcosta/constants/text_font_style.dart';
 import 'package:pafcosta/features/home/widgets/custom_drawer_widget.dart';
 import 'package:pafcosta/helpers/navigation_service.dart';
 import 'package:pafcosta/helpers/ui_helpers.dart';
+
 import '../../../common_widgets/custom_button.dart';
+import '../../../common_widgets/custom_expandsion_tile_widget.dart';
 import '../../../gen/colors.gen.dart';
 import '../../../helpers/all_routes.dart';
 import '../widgets/earn_point_registration_widget.dart';
 import '../widgets/pending_task_widget.dart';
-import '../widgets/task_outer_widget.dart';
 
 class TaskScreen extends StatefulWidget {
   const TaskScreen({super.key});
@@ -20,40 +21,14 @@ class TaskScreen extends StatefulWidget {
 }
 
 class _TaskScreenState extends State<TaskScreen> {
-  final int currentStep = 3;
-  final int totalSteps = 6;
-
-  bool isPendingTask = false;
-
-  void tooglePendingTask() {
-    setState(() {
-      isPendingTask = !isPendingTask;
-    });
-  }
-
-  bool isApproveTask = false;
-
-  void toogleApproveTask() {
-    setState(() {
-      isApproveTask = !isApproveTask;
-    });
-  }
-
-  bool isNoApproveTask = false;
-
-  void toogleNoApproveTask() {
-    setState(() {
-      isNoApproveTask = !isNoApproveTask;
-    });
-  }
-
+ 
+  double progress = 0.4; // From 0.0 to 1.0 (60% progress)
   @override
   Widget build(BuildContext context) {
-    double progress = currentStep / totalSteps;
+   
     return Scaffold(
       endDrawer: const CustomDrawerWidget(),
       appBar: CustomAppBar(title: 'Tarefas'),
-
       body: SingleChildScrollView(
         physics: BouncingScrollPhysics(),
         padding: EdgeInsets.symmetric(horizontal: 15.w),
@@ -132,7 +107,6 @@ class _TaskScreenState extends State<TaskScreen> {
             Text(
               'Tarefas da última semana.',
               style: TextFontStyle.textStyle13c101820NunitoSansW600.copyWith(
-                decoration: TextDecoration.underline,
                 fontSize: 15.sp,
               ),
             ),
@@ -148,91 +122,96 @@ class _TaskScreenState extends State<TaskScreen> {
                 ),
               ),
             ),
-            UIHelper.verticalSpace(20.h),
+            UIHelper.verticalSpace(10.h),
+
             // Progress Bar
-            LinearProgressIndicator(
-              value: progress,
-              borderRadius: BorderRadius.circular(50.r),
-              backgroundColor: AppColors.cFFFFFF,
-              valueColor: AlwaysStoppedAnimation<Color>(Colors.yellow.shade700),
-              minHeight: 15.h,
+            Stack(
+              children: [
+                // Background Bar
+                Container(
+                  width: 1.sw,
+                  height: 14.h,
+                  decoration: ShapeDecoration(
+                    color: AppColors.cFFFFFF,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(50.r),
+                    ),
+                  ),
+                ),
+
+                // Progress Bar
+                Container(
+                  width: 1.sw * progress,
+                  height: 14.h,
+                  decoration: ShapeDecoration(
+                    gradient: LinearGradient(
+                      colors: [
+                        // ignore: deprecated_member_use
+                        AppColors.cF1C400.withOpacity(0.40),
+                        AppColors.cF1C400,
+                      ],
+                    ),
+
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(50.r),
+                    ),
+                  ),
+                ),
+              ],
             ),
+
             UIHelper.verticalSpace(20.h),
 
-            // Pending task Card
-            TaskOuterWidget(
+            // Pending task
+            CustomExpandsionTileWidget(
               title: 'Tarefas Pendentes',
-              onTap: () {
-                tooglePendingTask();
-              },
-              isShow: isPendingTask,
-              child: ListView.builder(
-                itemCount: isPendingTask ? 10 : 0,
-                physics: NeverScrollableScrollPhysics(),
-                shrinkWrap: true,
-                itemBuilder: (_, index) {
-                  return PendingTaskWidget(
-                    color: AppColors.cFFA500,
-                    isStatus: 'Pendente',
-                    title: 'Reportar quase acidentes',
-                    points: '5 pontos pendentes',
-                    subtitle: 'Quase acidente na obra de Viseu.',
-                    date: '13 de fevereiro 2025',
-                  );
-                },
-              ),
+              children: [
+                PendingTaskWidget(
+                  color: AppColors.cFFA500,
+                  isStatus: 'Pendente',
+                  title: 'Reportar quase acidentes',
+                  points: '5 pontos pendentes',
+                  subtitle: 'Quase acidente na obra de Viseu.',
+                  date: '13 de fevereiro 2025',
+                ),
+              ],
             ),
 
             UIHelper.verticalSpace(20.h),
-            // Approved Tasks Card
-            TaskOuterWidget(
+
+            // Approved task
+            CustomExpandsionTileWidget(
               title: 'Tarefas Aprovadas',
-              onTap: () {
-                toogleApproveTask();
-              },
-              isShow: isApproveTask,
-              child: ListView.builder(
-                itemCount: isApproveTask ? 10 : 0,
-                physics: NeverScrollableScrollPhysics(),
-                shrinkWrap: true,
-                itemBuilder: (_, index) {
-                  return PendingTaskWidget(
-                    color: AppColors.c28A745,
-                    isStatus: 'Pendente',
-                    title: 'Reportar quase acidentes',
-                    points: '5 pontos pendentes',
-                    subtitle: 'Quase acidente na obra de Viseu.',
-                    date: '13 de fevereiro 2025',
-                  );
-                },
-              ),
+              children: [
+                PendingTaskWidget(
+                  color: AppColors.c28A745,
+                  isStatus: 'Pendente',
+                  title: 'Reportar quase acidentes',
+                  points: '5 pontos pendentes',
+                  subtitle: 'Quase acidente na obra de Viseu.',
+                  date: '13 de fevereiro 2025',
+                ),
+              ],
             ),
 
             UIHelper.verticalSpace(20.h),
-            // Unapproved Tasks Card
-            TaskOuterWidget(
-              title: 'Tarefas Não Aprovadas',
-              onTap: () {
-                toogleNoApproveTask();
-              },
-              isShow: isNoApproveTask,
-              child: ListView.builder(
-                itemCount: isNoApproveTask ? 10 : 0,
-                physics: NeverScrollableScrollPhysics(),
-                shrinkWrap: true,
-                itemBuilder: (_, index) {
-                  return PendingTaskWidget(
-                    color: AppColors.cDC3545,
 
-                    isStatus: 'Pendente',
-                    title: 'Reportar quase acidentes',
-                    points: '5 pontos pendentes',
-                    subtitle: 'Quase acidente na obra de Viseu.',
-                    date: '13 de fevereiro 2025',
-                  );
-                },
-              ),
+            // Unapproved task
+            CustomExpandsionTileWidget(
+              title: 'Tarefas Não Aprovadas',
+              children: [
+                PendingTaskWidget(
+                  color: AppColors.cDC3545,
+                  isStatus: 'Pendente',
+                  title: 'Reportar quase acidentes',
+                  points: '5 pontos pendentes',
+                  subtitle: 'Quase acidente na obra de Viseu.',
+                  date: '13 de fevereiro 2025',
+                ),
+              ],
             ),
+
+             UIHelper.verticalSpace(200.h),
           ],
         ),
       ),

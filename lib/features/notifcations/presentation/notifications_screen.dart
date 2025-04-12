@@ -1,17 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:pafcosta/common_widgets/custom_appbar.dart';
-import 'package:pafcosta/notifcation/widgets/notification_widget.dart';
+import 'package:pafcosta/features/notifcations/widgets/notification_widget.dart';
 
-class NotificationScreen extends StatelessWidget {
-  const NotificationScreen({super.key});
+import '../../../gen/colors.gen.dart';
+import '../../../helpers/all_routes.dart';
+import '../../../helpers/navigation_service.dart';
+
+class NotificationsScreen extends StatelessWidget {
+  const NotificationsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(
         title: 'Notifications',
-        automaticallyImplyLeading: true,
+         leading: BackButton(
+          color: AppColors.c000000,
+          onPressed: () {
+            NavigationService.navigateToWithArgs(Routes.navigationBarScreen, {"index" : 2});
+          },
+        ),
         actions: [],
       ),
 

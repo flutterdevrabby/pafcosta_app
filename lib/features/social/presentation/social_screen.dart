@@ -160,14 +160,11 @@ class _SocialScreenState extends State<SocialScreen> {
                   titleAlign: TextAlign.center,
                   subTitleAlign: TextAlign.justify,
                   context: context,
-
                   icon: Assets.icons.checkCircleGreenBg,
                   title: 'Publicação enviada com sucesso!',
                   subTitle:
                       'A sua publicação ficará disponível assim que for aprovada pelo moderador. Receberá uma notificação assim que for aprovada ou, caso seja rejeitada, com o motivo correspondente.',
-
                   button2Text: 'Voltar',
-
                   button2Action: () {
                     NavigationService.goBack;
                   },
@@ -196,6 +193,7 @@ class _SocialScreenState extends State<SocialScreen> {
                 return Padding(
                   padding: EdgeInsets.symmetric(vertical: 20.h),
                   child: SocialNewsViewWidget(
+                    index : index,
                     image: Assets.images.avatar.path,
                     name: 'Hélder Simões',
                     desination: 'Colaborador',

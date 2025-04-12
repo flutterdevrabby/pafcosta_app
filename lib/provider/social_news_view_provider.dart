@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 
 class SocialNewsViewProvider extends ChangeNotifier {
   //Favorite
-  bool _isFavorite = false;
+   bool _isFavorite = false;
 
   bool get isFavorite => _isFavorite;
 
   void toogleUpdateFavorite() {
     _isFavorite = !_isFavorite;
     notifyListeners();
-  }
+  } 
 
   // Bookmarked
 

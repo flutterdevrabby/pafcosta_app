@@ -35,12 +35,17 @@ class _HomeScreenState extends State<HomeScreen> {
       endDrawer: const CustomDrawerWidget(),
       appBar: CustomAppBar(
         title: 'Início',
-        leading: Padding(
-          padding: EdgeInsets.only(left: 10.w),
-          child: Container(
-            decoration: BoxDecoration(
-              image: DecorationImage(
-                image: AssetImage(Assets.images.avatar.path),
+        leading: InkWell(
+          onTap: (){
+            NavigationService.navigateTo(Routes.myProfileScreen);
+          },
+          child: Padding(
+            padding: EdgeInsets.only(left: 10.w),
+            child: Container(
+              decoration: BoxDecoration(
+                image: DecorationImage(
+                  image: AssetImage(Assets.images.avatar.path),
+                ),
               ),
             ),
           ),

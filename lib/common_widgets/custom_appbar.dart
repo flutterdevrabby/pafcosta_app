@@ -42,7 +42,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
               ? BackButton(
                 color: AppColors.c000000,
                 onPressed: () {
-                  NavigationService.goBack();
+                  NavigationService.goBack;
                 },
               )
               : null),

@@ -25,92 +25,99 @@ class PendingTaskWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        //Text Widget
-        Container(
-          width: 1.sw,
-          padding: EdgeInsets.symmetric(vertical: 5.h),
-          decoration: ShapeDecoration(
-            color: color,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(15.r),
-                topRight: Radius.circular(15.r),
+    return ListView.builder(
+      itemCount: 3,
+      physics: NeverScrollableScrollPhysics(),
+      shrinkWrap: true,
+      itemBuilder: (_, index) {
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            //Text Widget
+            Container(
+              width: 1.sw,
+              padding: EdgeInsets.symmetric(vertical: 5.h),
+              decoration: ShapeDecoration(
+                color: color,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(15.r),
+                    topRight: Radius.circular(15.r),
+                  ),
+                ),
+              ),
+              child: Text(
+                isStatus,
+                style: TextFontStyle.textStyle10cFFFFFFNunitoSansw600,
+
+                textAlign: TextAlign.center,
               ),
             ),
-          ),
-          child: Text(
-            isStatus,
-            style: TextFontStyle.textStyle10cFFFFFFNunitoSansw600,
 
-            textAlign: TextAlign.center,
-          ),
-        ),
+            UIHelper.verticalSpace(15.h),
 
-        UIHelper.verticalSpace(15.h),
-
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: 10.w),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              SvgPicture.asset(
-                Assets.icons.checkbox,
-                width: 18.w,
-                height: 18.h,
-                fit: BoxFit.none,
-              ),
-              UIHelper.horizontalSpace(10.w),
-              Expanded(
-                child: Text(
-                  title,
-                  style: TextFontStyle.textStyle15c101820NunitoW700,
-                ),
-              ),
-              Spacer(),
-              Expanded(
-                child: Container(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 5.w,
-                    vertical: 12.h,
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 10.w),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  SvgPicture.asset(
+                    Assets.icons.checkbox,
+                    width: 18.w,
+                    height: 18.h,
+                    fit: BoxFit.none,
                   ),
-
-                  decoration: ShapeDecoration(
-                    color: Colors.white,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(15.r),
+                  UIHelper.horizontalSpace(10.w),
+                  Expanded(
+                    child: Text(
+                      title,
+                      style: TextFontStyle.textStyle15c101820NunitoW700,
                     ),
                   ),
-                  child: Text(
-                    points,
-                    textAlign: TextAlign.center,
-                    style: TextFontStyle.textStyle13c101820NunitoSansW400,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
+                  Spacer(),
+                  Expanded(
+                    child: Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 5.w,
+                        vertical: 12.h,
+                      ),
 
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: 10.w),
-          child: Text(
-            subtitle,
-            style: TextFontStyle.textStyle15c101820NunitoSansW400,
-          ),
-        ),
-        UIHelper.verticalSpace(10.h),
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: 10.w),
-          child: Text(
-            date,
-            style: TextFontStyle.textStyle10c101820NunitoSansW400,
-          ),
-        ),
-        UIHelper.verticalSpace(10.h),
-      ],
+                      decoration: ShapeDecoration(
+                        color: Colors.white,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(15.r),
+                        ),
+                      ),
+                      child: Text(
+                        points,
+                        textAlign: TextAlign.center,
+                        style: TextFontStyle.textStyle13c101820NunitoSansW400,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 10.w),
+              child: Text(
+                subtitle,
+                style: TextFontStyle.textStyle15c101820NunitoSansW400,
+              ),
+            ),
+            UIHelper.verticalSpace(10.h),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 10.w),
+              child: Text(
+                date,
+                style: TextFontStyle.textStyle10c101820NunitoSansW400,
+              ),
+            ),
+            UIHelper.verticalSpace(10.h),
+          ],
+        );
+      },
     );
   }
 }

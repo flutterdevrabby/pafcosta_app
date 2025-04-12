@@ -3,7 +3,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:pafcosta/common_widgets/custom_appbar.dart';
 import 'package:pafcosta/helpers/ui_helpers.dart';
-
 import '../../../common_widgets/custom_button.dart';
 import '../../../constants/text_font_style.dart';
 import '../../../gen/assets.gen.dart';
@@ -27,9 +26,7 @@ class _EvolutionScreenState extends State<EvolutionScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       endDrawer: const CustomDrawerWidget(),
-      appBar: CustomAppBar(
-        automaticallyImplyLeading: false,
-        title: 'Evolução'),
+      appBar: CustomAppBar(automaticallyImplyLeading: false, title: 'Evolução'),
       body: SingleChildScrollView(
         physics: BouncingScrollPhysics(),
         padding: EdgeInsets.symmetric(horizontal: 15.w),
@@ -99,11 +96,11 @@ class _EvolutionScreenState extends State<EvolutionScreen> {
                     ),
                     UIHelper.verticalSpace(5.h),
                     InkWell(
-                      onTap: (){
-                         NavigationService.navigateToWithArgs(
-                            Routes.navigationBarScreen,
-                            {"index": 3},
-                          );
+                      onTap: () {
+                        NavigationService.navigateToWithArgs(
+                          Routes.navigationBarScreen,
+                          {"index": 3},
+                        );
                       },
                       child: Text(
                         'Ver ranking',
@@ -284,6 +281,8 @@ class _EvolutionScreenState extends State<EvolutionScreen> {
                 ],
               ),
             ),
+
+            UIHelper.verticalSpace(200.h),
           ],
         ),
       ),

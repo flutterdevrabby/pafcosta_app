@@ -22,7 +22,7 @@ class AnualVotingScreen extends StatelessWidget {
         leading: BackButton(
           color: AppColors.c000000,
           onPressed: () {
-            NavigationService.navigateTo(Routes.navigationBarScreen);
+            NavigationService.navigateToWithArgs(Routes.navigationBarScreen, {"index" : 2});
           },
         ),
       ),

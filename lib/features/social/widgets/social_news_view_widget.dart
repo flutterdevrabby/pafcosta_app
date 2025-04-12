@@ -4,12 +4,14 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
 import 'package:pafcosta/gen/assets.gen.dart';
+import 'package:pafcosta/helpers/navigation_service.dart';
 import 'package:pafcosta/helpers/ui_helpers.dart';
 import 'package:provider/provider.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
+
 import '../../../gen/colors.gen.dart';
+import '../../../helpers/all_routes.dart';
 import '../../../provider/social_news_view_provider.dart';
-import '../../comments/presentation/comment_screen.dart';
 
 class SocialNewsViewWidget extends StatefulWidget {
   final String image;
@@ -20,6 +22,7 @@ class SocialNewsViewWidget extends StatefulWidget {
   final String onboardImageList;
   final String favoriteText;
   final String commentsText;
+  final int index;
 
   const SocialNewsViewWidget({
     super.key,
@@ -31,6 +34,7 @@ class SocialNewsViewWidget extends StatefulWidget {
     required this.onboardImageList,
     required this.favoriteText,
     required this.commentsText,
+    required this.index,
   });
 
   @override
@@ -188,18 +192,18 @@ class _SocialNewsViewWidgetState extends State<SocialNewsViewWidget> {
                   UIHelper.horizontalSpace(10.w),
                   InkWell(
                     onTap: () {
-                      Navigator.of(context).push(
-                        MaterialPageRoute(
-                          builder:
-                              (context) => CommentScreen(
-                                userImage: Assets.images.avatar.path,
-                                name: 'Manuel Martins',
-                                desigination: 'Responsável de segurança',
-                                description:
-                                    'Boa iniciativa para promover a segurança de todos.',
-                                time: '13:31',
-                              ),
-                        ),
+                      Map<String, dynamic> userData = {
+                        'userImage': Assets.images.avatar.path,
+                        'name': 'Manuel Martins',
+                        'desigination': 'Responsável de segurança',
+                        'description':
+                            'Boa iniciativa para promover a segurança de todos.',
+                        'time': '13:31',
+                      };
+
+                      NavigationService.navigateToWithArgs(
+                        Routes.commentScreen,
+                        userData,
                       );
                     },
                     child: SvgPicture.asset(
