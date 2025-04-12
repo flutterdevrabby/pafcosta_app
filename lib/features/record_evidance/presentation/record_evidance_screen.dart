@@ -13,6 +13,7 @@ import 'package:provider/provider.dart';
 import '../../../common_widgets/custom_alert_dialog.dart';
 import '../../../common_widgets/custom_appbar.dart';
 import '../../../common_widgets/custom_button.dart';
+import '../../../common_widgets/custom_drop_down_widget.dart';
 import '../../../common_widgets/media_picker_widget.dart';
 import '../../../common_widgets/media_progress.dart';
 import '../../../gen/colors.gen.dart';
@@ -39,6 +40,8 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
     });
   }
 
+  String? selectedItem;
+  final List<String> _dropDownItems = ['Item 1', 'Item 2', 'Item 3', 'Item 4'];
   @override
   Widget build(BuildContext context) {
     final provider = Provider.of<MediaPickerProvider>(context);
@@ -65,19 +68,18 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
               style: TextFontStyle.textStyle15c101820NunitoSansW400,
             ),
             UIHelper.verticalSpace(20.h),
-            Text('Tarefa', style: TextFontStyle.textStyle15c101820NunitoW700),
+            Text('Tarefas', style: TextFontStyle.textStyle15c101820NunitoW700),
             UIHelper.verticalSpace(10.h),
-            CustomTextFormField(
-              readOnly: true,
-              onTap: () {},
-              controller:
-                  tarefaController..text = 'Reportar condições inseguras',
-              suffixIcon: SvgPicture.asset(
-                Assets.icons.arrowDown,
-                width: 20.w,
-                height: 20.h,
-                fit: BoxFit.none,
-              ),
+
+            // Drop Down Button
+            CustomDropdown(
+              items: _dropDownItems,
+              selectedItem: selectedItem,
+              onChanged: (value) {
+                setState(() {
+                  selectedItem = value;
+                });
+              },
             ),
 
             UIHelper.verticalSpace(20.h),
@@ -89,8 +91,6 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
             CustomTextFormField(
               hintText: 'Breve descrição da situação que ocorreu',
               hintStyle: TextFontStyle.textStyle15cB4B6B4NunitoSansw400,
-
-              onTap: () {},
               controller: breveController,
             ),
             UIHelper.verticalSpace(20.h),
@@ -252,19 +252,19 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
               onPressed: () {
                 showCustomDialog(
                   button1Action: () {
-                   NavigationService.navigateToWithArgs(
-                            Routes.navigationBarScreen,
-                            {"index": 0},
-                          );
+                    NavigationService.navigateToWithArgs(
+                      Routes.navigationBarScreen,
+                      {"index": 0},
+                    );
                   },
                   button2Action: () {
                     NavigationService.navigateToWithArgs(
-                            Routes.navigationBarScreen,
-                            {"index": 2},
-                          );
+                      Routes.navigationBarScreen,
+                      {"index": 2},
+                    );
                   },
                   context: context,
-                  
+
                   titleAlign: TextAlign.center,
                   subTitleAlign: TextAlign.justify,
                   icon: Assets.icons.checkCircleGreenBg,
@@ -283,6 +283,7 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
               textStyle: TextFontStyle.textStyle16c101820Nunitow800,
               borderRadius: 14.r,
             ),
+            UIHelper.verticalSpaceMedium,
           ],
         ),
       ),

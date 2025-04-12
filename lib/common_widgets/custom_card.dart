@@ -26,6 +26,7 @@ class CustomCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       elevation: 8.0,
+      // ignore: deprecated_member_use
       shadowColor: AppColors.c000000.withOpacity(0.1), // Customize shadow color
       borderRadius: BorderRadius.circular(borderRadius ?? 16.r),
       color: color ?? AppColors.cF2F2F2,

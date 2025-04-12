@@ -49,6 +49,7 @@ final class UIHelper {
 
   static Widget customDivider() => Container(
     height: .6.h,
+    // ignore: deprecated_member_use
     color: AppColors.c000000.withOpacity(.3),
     width: double.infinity,
   );
