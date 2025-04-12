@@ -5,6 +5,7 @@ import 'package:pafcosta/constants/text_font_style.dart';
 import '../features/task/widgets/notification_badges.dart';
 import '../gen/assets.gen.dart';
 import '../gen/colors.gen.dart';
+import '../helpers/all_routes.dart';
 import '../helpers/navigation_service.dart';
 import '../helpers/ui_helpers.dart';
 
@@ -41,7 +42,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
               ? BackButton(
                 color: AppColors.c000000,
                 onPressed: () {
-                  NavigationService.goBack();
+                  NavigationService.goBack;
                 },
               )
               : null),
@@ -56,7 +57,12 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       actions:
           actions ??
           [
-            NotificationBadge(notificationCount: 3, onTap: () {}),
+            NotificationBadge(
+              notificationCount: 3,
+              onTap: () {
+                NavigationService.navigateTo(Routes.notificationScreen);
+              },
+            ),
             UIHelper.horizontalSpace(5.w),
             Builder(
               builder:

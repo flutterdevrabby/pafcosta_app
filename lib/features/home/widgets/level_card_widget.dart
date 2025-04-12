@@ -6,6 +6,8 @@ import 'package:pafcosta/helpers/ui_helpers.dart';
 import 'package:percent_indicator/percent_indicator.dart';
 
 import '../../../constants/text_font_style.dart';
+import '../../../helpers/all_routes.dart';
+import '../../../helpers/navigation_service.dart';
 
 class LevelCardWidget extends StatelessWidget {
   const LevelCardWidget({super.key});
@@ -31,7 +33,7 @@ class LevelCardWidget extends StatelessWidget {
           child: Column(
             children: [
               Row(
-                // mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   SizedBox(
                     width: MediaQuery.of(context).size.width * 0.35,
@@ -42,14 +44,22 @@ class LevelCardWidget extends StatelessWidget {
                   ),
                   SizedBox(
                     width: MediaQuery.of(context).size.width * 0.37,
-                    child: Text(
-                      'Ver mais',
-                      style: TextFontStyle.textStyle13c101820NunitoSansW600
-                          .copyWith(
-                            decoration: TextDecoration.underline,
-                            decorationThickness: 1.5.w,
-                          ),
-                      textAlign: TextAlign.end,
+                    child: InkWell(
+                      onTap: (){
+                         NavigationService.navigateToWithArgs(
+                          Routes.navigationBarScreen,
+                          {"index": 1},
+                        );
+                      },
+                      child: Text(
+                        'Ver mais',
+                        style: TextFontStyle.textStyle13c101820NunitoSansW600
+                            .copyWith(
+                              decoration: TextDecoration.underline,
+                              decorationThickness: 1.5.w,
+                            ),
+                        textAlign: TextAlign.end,
+                      ),
                     ),
                   ),
                 ],

@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
+import 'package:pafcosta/helpers/all_routes.dart';
 import 'package:pafcosta/helpers/ui_helpers.dart';
 
 import '../../../gen/colors.gen.dart';
+import '../../../helpers/navigation_service.dart';
 import 'task_tile_list_widget.dart';
 
 class TaskCardWidget extends StatelessWidget {
@@ -32,23 +34,30 @@ class TaskCardWidget extends StatelessWidget {
         children: [
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-
+    
             children: [
               Text(
                 'Tarefas',
                 style: TextFontStyle.textStyle16c101820NunitoW700,
               ),
-              Text(
-                'Ver mais',
-                style: TextFontStyle.textStyle13c101820NunitoSansW600.copyWith(
-                  decoration: TextDecoration.underline,
+              InkWell(
+                onTap: (){
+                  NavigationService.navigateToWithArgs(
+                          Routes.navigationBarScreen,
+                          {"index": 0},
+                        );
+                },
+                child: Text(
+                  'Ver mais',
+                  style: TextFontStyle.textStyle13c101820NunitoSansW600
+                      .copyWith(decoration: TextDecoration.underline),
                 ),
               ),
             ],
           ),
-
+    
           UIHelper.verticalSpace(10.h),
-
+    
           ListView.builder(
             itemCount: 3,
             shrinkWrap: true,

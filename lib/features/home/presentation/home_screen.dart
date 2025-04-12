@@ -3,10 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:pafcosta/common_widgets/custom_appbar.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
+import 'package:pafcosta/helpers/all_routes.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 import '../../../gen/assets.gen.dart';
 import '../../../gen/colors.gen.dart';
+import '../../../helpers/navigation_service.dart';
 import '../../../helpers/ui_helpers.dart';
 import '../widgets/custom_drawer_widget.dart';
 import '../widgets/level_card_widget.dart';
@@ -33,12 +35,17 @@ class _HomeScreenState extends State<HomeScreen> {
       endDrawer: const CustomDrawerWidget(),
       appBar: CustomAppBar(
         title: 'Início',
-        leading: Padding(
-          padding: EdgeInsets.only(left: 10.w),
-          child: Container(
-            decoration: BoxDecoration(
-              image: DecorationImage(
-                image: AssetImage(Assets.images.avatar.path),
+        leading: InkWell(
+          onTap: (){
+            NavigationService.navigateTo(Routes.myProfileScreen);
+          },
+          child: Padding(
+            padding: EdgeInsets.only(left: 10.w),
+            child: Container(
+              decoration: BoxDecoration(
+                image: DecorationImage(
+                  image: AssetImage(Assets.images.avatar.path),
+                ),
               ),
             ),
           ),
@@ -110,7 +117,10 @@ class _HomeScreenState extends State<HomeScreen> {
               child: FittedBox(
                 child: Row(
                   spacing: 10.w,
-                  children: [TaskCardWidget(), RankingCardWidget()],
+                  children: [
+                    TaskCardWidget(),
+                    RankingCardWidget(),
+                  ],
                 ),
               ),
             ),
@@ -126,10 +136,18 @@ class _HomeScreenState extends State<HomeScreen> {
                     'Novidades',
                     style: TextFontStyle.textStyle15c101820NunitoW700,
                   ),
-                  Text(
-                    'Ver mais',
-                    style: TextFontStyle.textStyle13c101820NunitoSansW600
-                        .copyWith(decoration: TextDecoration.underline),
+                  InkWell(
+                    onTap: (){
+                       NavigationService.navigateToWithArgs(
+                          Routes.navigationBarScreen,
+                          {"index": 4},
+                        );
+                    },
+                    child: Text(
+                      'Ver mais',
+                      style: TextFontStyle.textStyle13c101820NunitoSansW600
+                          .copyWith(decoration: TextDecoration.underline),
+                    ),
                   ),
                 ],
               ),

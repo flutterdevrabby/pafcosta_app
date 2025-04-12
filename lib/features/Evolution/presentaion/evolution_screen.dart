@@ -3,11 +3,12 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:pafcosta/common_widgets/custom_appbar.dart';
 import 'package:pafcosta/helpers/ui_helpers.dart';
-
 import '../../../common_widgets/custom_button.dart';
 import '../../../constants/text_font_style.dart';
 import '../../../gen/assets.gen.dart';
 import '../../../gen/colors.gen.dart';
+import '../../../helpers/all_routes.dart';
+import '../../../helpers/navigation_service.dart';
 import '../../home/widgets/custom_drawer_widget.dart';
 import '../widgets/cicular_percentage_widget.dart';
 import '../widgets/evolution_earn_point_registration_widget.dart';
@@ -25,9 +26,7 @@ class _EvolutionScreenState extends State<EvolutionScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       endDrawer: const CustomDrawerWidget(),
-      appBar: CustomAppBar(
-        automaticallyImplyLeading: false,
-        title: 'Evolução'),
+      appBar: CustomAppBar(automaticallyImplyLeading: false, title: 'Evolução'),
       body: SingleChildScrollView(
         physics: BouncingScrollPhysics(),
         padding: EdgeInsets.symmetric(horizontal: 15.w),
@@ -96,10 +95,18 @@ class _EvolutionScreenState extends State<EvolutionScreen> {
                       style: TextFontStyle.textStyle15c101820NunitoW400,
                     ),
                     UIHelper.verticalSpace(5.h),
-                    Text(
-                      'Ver ranking',
-                      style: TextFontStyle.textStyle15c101820NunitoW400
-                          .copyWith(decoration: TextDecoration.underline),
+                    InkWell(
+                      onTap: () {
+                        NavigationService.navigateToWithArgs(
+                          Routes.navigationBarScreen,
+                          {"index": 3},
+                        );
+                      },
+                      child: Text(
+                        'Ver ranking',
+                        style: TextFontStyle.textStyle15c101820NunitoW400
+                            .copyWith(decoration: TextDecoration.underline),
+                      ),
                     ),
                   ],
                 ),
@@ -274,6 +281,8 @@ class _EvolutionScreenState extends State<EvolutionScreen> {
                 ],
               ),
             ),
+
+            UIHelper.verticalSpace(200.h),
           ],
         ),
       ),

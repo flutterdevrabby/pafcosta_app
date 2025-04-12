@@ -91,10 +91,6 @@ class UtillScreenMobile extends StatelessWidget {
             onGenerateRoute: RouteGenerator.generateRoute,
 
             home: Loading(),
-            /* CommentScreen(
-              userImage: Assets.images.avatar.path,
-               name: 'Manuel Martins', desigination: 'Responsável de segurança', 
-               description: 'Boa iniciativa para promover a segurança de todos.', time: '13:31',), */
           ),
         );
       },

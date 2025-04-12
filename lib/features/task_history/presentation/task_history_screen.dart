@@ -5,6 +5,8 @@ import 'package:pafcosta/common_widgets/custom_button.dart';
 import '../../../common_widgets/custom_appbar.dart';
 import '../../../constants/text_font_style.dart';
 import '../../../gen/colors.gen.dart';
+import '../../../helpers/all_routes.dart';
+import '../../../helpers/navigation_service.dart';
 import '../../../helpers/ui_helpers.dart';
 import '../../home/widgets/custom_drawer_widget.dart';
 import '../widgets/task_history_tile_widget.dart';
@@ -23,7 +25,12 @@ class _TaskHistoryScreenState extends State<TaskHistoryScreen> {
       endDrawer: const CustomDrawerWidget(),
       appBar: CustomAppBar(
         title: 'Histórico de tarefas',
-        automaticallyImplyLeading: true,
+        leading: BackButton(
+          color: AppColors.c000000,
+          onPressed: () {
+            NavigationService.navigateToWithArgs(Routes.navigationBarScreen, {"index" : 0});
+          },
+        ),
       ),
 
       body: SingleChildScrollView(
@@ -104,6 +111,8 @@ class _TaskHistoryScreenState extends State<TaskHistoryScreen> {
               buttonName: 'Ver todo o histórico',
               onPressed: () {},
             ),
+
+            UIHelper.verticalSpaceMediumLarge,
           ],
         ),
       ),

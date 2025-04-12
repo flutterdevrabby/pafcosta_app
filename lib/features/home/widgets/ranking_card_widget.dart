@@ -6,6 +6,8 @@ import 'package:pafcosta/gen/colors.gen.dart';
 import 'package:pafcosta/helpers/ui_helpers.dart';
 
 import '../../../constants/text_font_style.dart';
+import '../../../helpers/all_routes.dart';
+import '../../../helpers/navigation_service.dart';
 
 class RankingCardWidget extends StatelessWidget {
   const RankingCardWidget({super.key});
@@ -40,10 +42,18 @@ class RankingCardWidget extends StatelessWidget {
                 'Ranking',
                 style: TextFontStyle.textStyle16c101820NunitoW700,
               ),
-              Text(
-                'Ver mais',
-                style: TextFontStyle.textStyle13c101820NunitoSansW600.copyWith(
-                  decoration: TextDecoration.underline,
+              InkWell(
+                onTap: (){
+                   NavigationService.navigateToWithArgs(
+                          Routes.navigationBarScreen,
+                          {"index": 3},
+                        );
+                },
+                child: Text(
+                  'Ver mais',
+                  style: TextFontStyle.textStyle13c101820NunitoSansW600.copyWith(
+                    decoration: TextDecoration.underline,
+                  ),
                 ),
               ),
             ],

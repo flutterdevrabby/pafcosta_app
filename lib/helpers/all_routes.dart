@@ -6,7 +6,9 @@ import 'package:pafcosta/features/auth/presentation/sign_in/sign_in_screen.dart'
 import 'package:pafcosta/features/home/presentation/home_screen.dart';
 
 import '../features/anual_vote/presentation/anual_voting_screen.dart';
+import '../features/comments/presentation/comment_screen.dart';
 import '../features/my_profile/presentation/my_profile_screen.dart';
+import '../features/notifcations/presentation/notifications_screen.dart';
 import '../features/record_evidance/presentation/record_evidance_screen.dart';
 import '../features/task_history/presentation/task_history_screen.dart';
 import '../navigation_screen.dart';
@@ -27,6 +29,8 @@ final class Routes {
   static const String myProfileScreen = '/myProfileScreen';
   static const String anualVotingScreen = '/anualVotingScreen';
   static const String taskHistoryScreen = '/taskHistoryScreen';
+  static const String notificationScreen = '/notificationScreen';
+  static const String commentScreen = '/commentScreen';
 }
 
 final class RouteGenerator {
@@ -36,6 +40,36 @@ final class RouteGenerator {
 
   static Route<dynamic>? generateRoute(RouteSettings settings) {
     switch (settings.name) {
+      case Routes.commentScreen:
+        final args = settings.arguments as Map<String, dynamic>;
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+              widget: CommentScreen(
+                userImage: args['userImage'],
+                name: args['name'],
+                desigination: args['desigination'],
+                description: args['description'],
+                time: args['time'],
+              ),
+              settings: settings,
+            )
+            : CupertinoPageRoute(
+              builder:
+                  (context) => CommentScreen(
+                    userImage: args['userImage'],
+                    name: args['name'],
+                    desigination: args['desigination'],
+                    description: args['description'],
+                    time: args['time'],
+                  ),
+            );
+      case Routes.notificationScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+              widget: NotificationsScreen(),
+              settings: settings,
+            )
+            : CupertinoPageRoute(builder: (context) => NotificationsScreen());
       case Routes.taskHistoryScreen:
         return Platform.isAndroid
             ? _FadedTransitionRoute(
@@ -58,13 +92,16 @@ final class RouteGenerator {
             )
             : CupertinoPageRoute(builder: (context) => MyProfileScreen());
       case Routes.navigationBarScreen:
-        //   final args = settings.arguments as Map<String, dynamic>;
+        final args = settings.arguments as Map<String, dynamic>;
         return Platform.isAndroid
             ? _FadedTransitionRoute(
-              widget: NavigationScreen(),
+              widget: NavigationScreen(initialIndex: args['index']),
               settings: settings,
             )
-            : CupertinoPageRoute(builder: (context) => NavigationScreen());
+            : CupertinoPageRoute(
+              builder:
+                  (context) => NavigationScreen(initialIndex: args['index']),
+            );
       case Routes.signInScreen:
         return Platform.isAndroid
             ? _FadedTransitionRoute(widget: SignInScreen(), settings: settings)
