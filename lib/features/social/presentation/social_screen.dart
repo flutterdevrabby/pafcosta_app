@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:pafcosta/common_widgets/custom_button.dart';
+import 'package:pafcosta/common_widgets/custom_text_form_field.dart';
 import 'package:provider/provider.dart';
 
 import '../../../common_widgets/custom_alert_dialog.dart';
@@ -25,6 +26,7 @@ class SocialScreen extends StatefulWidget {
 }
 
 class _SocialScreenState extends State<SocialScreen> {
+  final TextEditingController _inputController = TextEditingController();
   @override
   Widget build(BuildContext context) {
     final provider = Provider.of<MediaPickerProvider>(context);
@@ -58,7 +60,7 @@ class _SocialScreenState extends State<SocialScreen> {
             UIHelper.verticalSpace(10.h),
 
             Container(
-              padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 15.h),
+              //  padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 15.h),
               decoration: ShapeDecoration(
                 shape: RoundedRectangleBorder(
                   side: BorderSide(width: 1.w, color: AppColors.c8F9098),
@@ -68,17 +70,29 @@ class _SocialScreenState extends State<SocialScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    'Escreva algo para partilhar com os seus colegas...',
-                    style: TextFontStyle.textStyle15c101820NunitoSansW400
-                        .copyWith(color: AppColors.cB4B6B4),
+                  CustomTextFormField(
+                    hintText:
+                        'Escreva algo para partilhar com os seus colegas...',
+                    focusedBorder: OutlineInputBorder(
+                      borderSide: BorderSide.none,
+                    ),
+                    controller: _inputController,
+                    keyboardType: TextInputType.text,
+                    textInputAction: TextInputAction.done,
+                    border: OutlineInputBorder(borderSide: BorderSide.none),
+                    enabledBorder: OutlineInputBorder(
+                      borderSide: BorderSide.none,
+                    ),
+                    maxLines: 3,
                   ),
-                  UIHelper.verticalSpace(10.h),
 
+                  ///
+                  UIHelper.verticalSpace(10.h),
                   if (provider.selectedMediaFile != null)
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(15.r),
-                      child: SizedBox(
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 15.w),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(15.r),
                         child: Image.file(
                           provider.selectedMediaFile!,
                           fit: BoxFit.cover,
@@ -109,27 +123,34 @@ class _SocialScreenState extends State<SocialScreen> {
                         },
                       );
                     },
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [
-                        SvgPicture.asset(
-                          Assets.icons.fileImage,
-                          width: 30.w,
-                          height: 30.h,
-                          fit: BoxFit.none,
-                        ),
-                        UIHelper.horizontalSpace(10.h),
-                        Text(
-                          'Adicione uma fotografia ou vídeo',
-                          style: TextFontStyle.textStyle13c101820NunitoSansW600
-                              .copyWith(decoration: TextDecoration.underline),
-                        ),
-                      ],
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 15.w),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: [
+                          SvgPicture.asset(
+                            Assets.icons.fileImage,
+                            width: 30.w,
+                            height: 30.h,
+                            fit: BoxFit.none,
+                          ),
+                          UIHelper.horizontalSpace(10.h),
+                          Text(
+                            'Adicione uma fotografia ou vídeo',
+                            style: TextFontStyle
+                                .textStyle13c101820NunitoSansW600
+                                .copyWith(decoration: TextDecoration.underline),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
+
+                  UIHelper.verticalSpace(10.h),
                 ],
               ),
             ),
+
             UIHelper.verticalSpace(10.h),
 
             CustomButton(
