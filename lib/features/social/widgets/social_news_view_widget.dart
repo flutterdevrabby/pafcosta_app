@@ -170,10 +170,10 @@ class _SocialNewsViewWidgetState extends State<SocialNewsViewWidget> {
                 children: [
                   InkWell(
                     onTap: () {
-                      provider.toogleUpdateFavorite();
+                      provider.toogleUpdateFavorite(widget.index);
                     },
                     child: SvgPicture.asset(
-                      provider.isFavorite
+                      provider.isFavorite.contains(widget.index)
                           ? Assets.icons.checkHeart
                           : Assets.icons.uncheckedHeart,
                       width: 30.w,
@@ -193,12 +193,11 @@ class _SocialNewsViewWidgetState extends State<SocialNewsViewWidget> {
                   InkWell(
                     onTap: () {
                       Map<String, dynamic> userData = {
-                        'userImage': Assets.images.avatar.path,
-                        'name': 'Manuel Martins',
-                        'desigination': 'Responsável de segurança',
-                        'description':
-                            'Boa iniciativa para promover a segurança de todos.',
-                        'time': '13:31',
+                        'userImage': widget.image,
+                        'name': widget.name,
+                        'desigination': widget.desination,
+                        'description': widget.description,
+                        'time': widget.time,
                       };
 
                       NavigationService.navigateToWithArgs(
@@ -222,10 +221,10 @@ class _SocialNewsViewWidgetState extends State<SocialNewsViewWidget> {
                   Spacer(),
                   InkWell(
                     onTap: () {
-                      provider.toogleUpdateBookmark();
+                      provider.toogleUpdateBookmark(widget.index);
                     },
                     child: SvgPicture.asset(
-                      provider.isBookmark
+                      provider.isBookmark.contains(widget.index)
                           ? Assets.icons.checkedBookmark
                           : Assets.icons.uncheckedBookmark,
                       width: 30.w,

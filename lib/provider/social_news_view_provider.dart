@@ -2,23 +2,26 @@ import 'package:flutter/material.dart';
 
 class SocialNewsViewProvider extends ChangeNotifier {
   //Favorite
-   bool _isFavorite = false;
+  Set<int> isFavorite = {};
 
-  bool get isFavorite => _isFavorite;
-
-  void toogleUpdateFavorite() {
-    _isFavorite = !_isFavorite;
+  void toogleUpdateFavorite(int index) {
+    if (isFavorite.contains(index)) {
+      isFavorite.remove(index);
+    } else {
+      isFavorite.add(index);
+    }
     notifyListeners();
-  } 
+  }
 
   // Bookmarked
+  Set<int> isBookmark = {};
 
-  bool _isBookmark = false;
-
-  bool get isBookmark => _isBookmark;
-
-  void toogleUpdateBookmark() {
-    _isBookmark = !_isBookmark;
+  void toogleUpdateBookmark(int index) {
+    if (isBookmark.contains(index)) {
+      isBookmark.remove(index);
+    } else {
+      isBookmark.add(index);
+    }
     notifyListeners();
   }
 }
