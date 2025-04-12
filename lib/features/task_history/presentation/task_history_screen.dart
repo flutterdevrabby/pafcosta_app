@@ -104,6 +104,8 @@ class _TaskHistoryScreenState extends State<TaskHistoryScreen> {
               buttonName: 'Ver todo o histórico',
               onPressed: () {},
             ),
+
+            UIHelper.verticalSpaceMediumLarge,
           ],
         ),
       ),

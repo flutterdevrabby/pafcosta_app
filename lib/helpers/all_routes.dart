@@ -10,6 +10,7 @@ import '../features/my_profile/presentation/my_profile_screen.dart';
 import '../features/record_evidance/presentation/record_evidance_screen.dart';
 import '../features/task_history/presentation/task_history_screen.dart';
 import '../navigation_screen.dart';
+import '../notifcation/presentation/notification_screen.dart';
 
 final class Routes {
   static final Routes _routes = Routes._internal();
@@ -27,6 +28,7 @@ final class Routes {
   static const String myProfileScreen = '/myProfileScreen';
   static const String anualVotingScreen = '/anualVotingScreen';
   static const String taskHistoryScreen = '/taskHistoryScreen';
+  static const String notificationScreen = '/notificationScreen';
 }
 
 final class RouteGenerator {
@@ -36,6 +38,13 @@ final class RouteGenerator {
 
   static Route<dynamic>? generateRoute(RouteSettings settings) {
     switch (settings.name) {
+      case Routes.notificationScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+              widget: NotificationScreen(),
+              settings: settings,
+            )
+            : CupertinoPageRoute(builder: (context) => NotificationScreen());
       case Routes.taskHistoryScreen:
         return Platform.isAndroid
             ? _FadedTransitionRoute(
@@ -58,13 +67,16 @@ final class RouteGenerator {
             )
             : CupertinoPageRoute(builder: (context) => MyProfileScreen());
       case Routes.navigationBarScreen:
-           final args = settings.arguments as Map<String, dynamic>;
+        final args = settings.arguments as Map<String, dynamic>;
         return Platform.isAndroid
             ? _FadedTransitionRoute(
-              widget: NavigationScreen(initialIndex: args['index'] ,),
+              widget: NavigationScreen(initialIndex: args['index']),
               settings: settings,
             )
-            : CupertinoPageRoute(builder: (context) => NavigationScreen(initialIndex: args['index'] ,));
+            : CupertinoPageRoute(
+              builder:
+                  (context) => NavigationScreen(initialIndex: args['index']),
+            );
       case Routes.signInScreen:
         return Platform.isAndroid
             ? _FadedTransitionRoute(widget: SignInScreen(), settings: settings)

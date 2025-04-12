@@ -7,7 +7,6 @@ import 'package:pafcosta/gen/assets.gen.dart';
 import 'package:pafcosta/helpers/ui_helpers.dart';
 import 'package:provider/provider.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
-
 import '../../../gen/colors.gen.dart';
 import '../../../provider/social_news_view_provider.dart';
 import '../../comments/presentation/comment_screen.dart';
@@ -21,6 +20,7 @@ class SocialNewsViewWidget extends StatefulWidget {
   final String onboardImageList;
   final String favoriteText;
   final String commentsText;
+
   const SocialNewsViewWidget({
     super.key,
     required this.image,

@@ -170,7 +170,7 @@ class _SocialScreenState extends State<SocialScreen> {
             ListView.builder(
               shrinkWrap: true,
               physics: NeverScrollableScrollPhysics(),
-              itemCount: 10,
+              itemCount: 2,
               itemBuilder: (_, index) {
                 return Padding(
                   padding: EdgeInsets.symmetric(vertical: 20.h),
@@ -189,7 +189,7 @@ class _SocialScreenState extends State<SocialScreen> {
               },
             ),
 
-            UIHelper.verticalSpace(15.h),
+            UIHelper.verticalSpaceExtraLarge,
           ],
         ),
       ),
