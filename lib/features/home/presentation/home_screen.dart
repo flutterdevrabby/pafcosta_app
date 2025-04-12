@@ -3,10 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:pafcosta/common_widgets/custom_appbar.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
+import 'package:pafcosta/helpers/all_routes.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 import '../../../gen/assets.gen.dart';
 import '../../../gen/colors.gen.dart';
+import '../../../helpers/navigation_service.dart';
 import '../../../helpers/ui_helpers.dart';
 import '../widgets/custom_drawer_widget.dart';
 import '../widgets/level_card_widget.dart';
@@ -110,7 +112,10 @@ class _HomeScreenState extends State<HomeScreen> {
               child: FittedBox(
                 child: Row(
                   spacing: 10.w,
-                  children: [TaskCardWidget(), RankingCardWidget()],
+                  children: [
+                    TaskCardWidget(),
+                    RankingCardWidget(),
+                  ],
                 ),
               ),
             ),
@@ -126,10 +131,18 @@ class _HomeScreenState extends State<HomeScreen> {
                     'Novidades',
                     style: TextFontStyle.textStyle15c101820NunitoW700,
                   ),
-                  Text(
-                    'Ver mais',
-                    style: TextFontStyle.textStyle13c101820NunitoSansW600
-                        .copyWith(decoration: TextDecoration.underline),
+                  InkWell(
+                    onTap: (){
+                       NavigationService.navigateToWithArgs(
+                          Routes.navigationBarScreen,
+                          {"index": 4},
+                        );
+                    },
+                    child: Text(
+                      'Ver mais',
+                      style: TextFontStyle.textStyle13c101820NunitoSansW600
+                          .copyWith(decoration: TextDecoration.underline),
+                    ),
                   ),
                 ],
               ),

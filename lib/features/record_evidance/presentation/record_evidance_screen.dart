@@ -252,12 +252,19 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
               onPressed: () {
                 showCustomDialog(
                   button1Action: () {
-                    NavigationService.goBack;
+                   NavigationService.navigateToWithArgs(
+                            Routes.navigationBarScreen,
+                            {"index": 0},
+                          );
                   },
                   button2Action: () {
-                    NavigationService.navigateTo(Routes.navigationBarScreen);
+                    NavigationService.navigateToWithArgs(
+                            Routes.navigationBarScreen,
+                            {"index": 2},
+                          );
                   },
                   context: context,
+                  
                   titleAlign: TextAlign.center,
                   subTitleAlign: TextAlign.justify,
                   icon: Assets.icons.checkCircleGreenBg,

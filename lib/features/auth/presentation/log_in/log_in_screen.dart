@@ -9,6 +9,7 @@ import 'package:pafcosta/gen/colors.gen.dart';
 import 'package:pafcosta/provider/login_provider.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../common_widgets/custom_alert_dialog.dart';
 import '../../../../common_widgets/custom_text_form_field.dart';
 import '../../../../constants/text_font_style.dart';
 import '../../../../constants/validator.dart';
@@ -178,7 +179,7 @@ class _LogInScreenState extends State<LogInScreen> {
                             Routes.navigationBarScreen,
                             {"index": 2},
                           );
-                          /* showCustomDialog(
+                           showCustomDialog(
                             subTitleAlign: TextAlign.justify,
                             context: context,
 
@@ -190,7 +191,11 @@ class _LogInScreenState extends State<LogInScreen> {
                             button1Text: 'Ver tarefas',
                             button2Text: 'Início',
                             button1Action: () {
-                              NavigationService.goBack;
+                            //  NavigationService.goBack;
+                             NavigationService.navigateToWithArgs(
+                            Routes.navigationBarScreen,
+                            {"index": 0},
+                          );
                             },
                             button2Action: () {
                               NavigationService.goBack;
@@ -198,7 +203,7 @@ class _LogInScreenState extends State<LogInScreen> {
                             titleTextStyle: TextFontStyle
                                 .textStyle24cF1C400NunitoW700
                                 .copyWith(color: AppColors.cF1C400),
-                          ); */
+                          ); 
                         },
                         color: AppColors.cF1C400,
                         side: BorderSide.none,

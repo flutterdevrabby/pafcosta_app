@@ -58,13 +58,13 @@ final class RouteGenerator {
             )
             : CupertinoPageRoute(builder: (context) => MyProfileScreen());
       case Routes.navigationBarScreen:
-        //   final args = settings.arguments as Map<String, dynamic>;
+           final args = settings.arguments as Map<String, dynamic>;
         return Platform.isAndroid
             ? _FadedTransitionRoute(
-              widget: NavigationScreen(),
+              widget: NavigationScreen(initialIndex: args['index'] ,),
               settings: settings,
             )
-            : CupertinoPageRoute(builder: (context) => NavigationScreen());
+            : CupertinoPageRoute(builder: (context) => NavigationScreen(initialIndex: args['index'] ,));
       case Routes.signInScreen:
         return Platform.isAndroid
             ? _FadedTransitionRoute(widget: SignInScreen(), settings: settings)
