@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:pafcosta/common_widgets/custom_snakbar.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
 import 'package:pafcosta/features/home/widgets/drawer_list_tile_widget.dart';
 import 'package:pafcosta/gen/assets.gen.dart';
@@ -66,7 +65,7 @@ class CustomDrawerWidget extends StatelessWidget {
               title: 'Definições',
               icon: Assets.icons.arrowRight,
               onTap: () {
-                CustomAwesomeSnackBar();
+              //  CustomAwesomeSnackBar();
               },
             ),
             UIHelper.verticalSpaceMedium,
@@ -74,7 +73,7 @@ class CustomDrawerWidget extends StatelessWidget {
               title: 'Terminar Sessão',
               icon: Assets.icons.arrowRight,
               onTap: () {
-                CustomAwesomeSnackBar();
+              //  CustomAwesomeSnackBar();
               },
             ),
           ],

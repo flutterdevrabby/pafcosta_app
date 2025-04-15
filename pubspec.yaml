@@ -29,7 +29,7 @@ environment:
 # versions available, run `flutter pub outdated`.
 dependencies:
   auto_animated: ^3.2.0
-  awesome_snackbar_content: ^0.1.5
+  video_player: ^2.9.5
   badges: ^3.1.2
   cached_network_image: ^3.4.1
   carousel_slider: ^5.0.0
@@ -58,6 +58,7 @@ dependencies:
   smooth_page_indicator: ^1.2.1
   syncfusion_flutter_gauges: ^29.1.37
   url_launcher: ^6.3.1
+  awesome_snackbar_content: ^0.1.5
 
 dev_dependencies:
   build_runner: null

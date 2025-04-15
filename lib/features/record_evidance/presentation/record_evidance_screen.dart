@@ -129,12 +129,10 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
                             return MediaPickerWidget(
                               onTap: (int index) {
                                 if (index == 0) {
-                                  provider.openCamera();
+                                  provider.openCamera(context);
                                 } else if (index == 1) {
                                   provider.openGallery();
-                                } else if (index == 2) {
-                                  provider.openGalleryVideo();
-                                }
+                                } 
                               },
                             );
                           },
