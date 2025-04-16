@@ -2,6 +2,18 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+<!-- Required to access the photo library -->
+<key>NSPhotoLibraryUsageDescription</key>
+<string>We need access to your photo library to select media.</string>
+
+<!-- Required to access the camera -->
+<key>NSCameraUsageDescription</key>
+<string>We need access to your camera to take photos or videos.</string>
+
+<!-- Required if recording videos with audio -->
+<key>NSMicrophoneUsageDescription</key>
+<string>We need microphone access to record video with sound.</string>
+
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
