@@ -18,6 +18,7 @@ import '../../../../gen/colors.gen.dart';
 import '../../../../provider/sign_in_provider.dart';
 
 class SignInScreen extends StatefulWidget {
+  
   const SignInScreen({super.key});
 
   @override
@@ -172,6 +173,7 @@ class _SignInScreenState extends State<SignInScreen> {
               ),
               UIHelper.verticalSpace(10.h),
               CustomTextFormField(
+                
                 validator: (value) {
                   if (value == null || value.isEmpty) {
                     return 'This field is required';
@@ -182,9 +184,9 @@ class _SignInScreenState extends State<SignInScreen> {
                 keyboardType: TextInputType.name,
                 textInputAction: TextInputAction.next,
                 controller: _cargoController,
-                hintText: 'Portuguese VAT number',
+                hintText: 'Número de identificação fiscal',
                 prefixIcon:  Assets.icons.address,
-                prefixIconColorFilter: ColorFilter.mode(Colors.red, BlendMode.srcIn)
+                prefixIconColorFilter: ColorFilter.mode(AppColors.c8F9098, BlendMode.srcIn)
               ),
               //Anos na empresa
               UIHelper.verticalSpace(20.h),
@@ -240,7 +242,7 @@ class _SignInScreenState extends State<SignInScreen> {
                               ),
                     ),
 
-                    prefixIcon: Assets.icons.calendarOutline,
+                    prefixIcon: Assets.icons.primeLock,
                   );
                 },
               ),
@@ -274,7 +276,7 @@ class _SignInScreenState extends State<SignInScreen> {
                                 fit: BoxFit.none,
                               ),
                     ),
-                    prefixIcon: Assets.icons.calendarOutline,
+                    prefixIcon: Assets.icons.primeLock,
                   );
                 },
               ),

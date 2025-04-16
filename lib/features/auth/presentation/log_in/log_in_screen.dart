@@ -153,7 +153,7 @@ class _LogInScreenState extends State<LogInScreen> {
                                         fit: BoxFit.none,
                                       ),
                             ),
-                            prefixIcon:  Assets.icons.email,
+                            prefixIcon:  Assets.icons.primeLock,
                           );
                         },
                       ),
