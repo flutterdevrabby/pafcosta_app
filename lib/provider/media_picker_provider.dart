@@ -1,13 +1,7 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
-import 'package:image_picker/image_picker.dart';
-import 'package:pafcosta/helpers/navigation_service.dart';
-import 'package:awesome_snackbar_content/awesome_snackbar_content.dart';
-import '../common_widgets/custom_snakbar.dart';
 
 class MediaPickerProvider extends ChangeNotifier {
-  File? _selectedMediaFile;
+  /* File? _selectedMediaFile;
 
   File? get selectedMediaFile => _selectedMediaFile;
 
@@ -42,5 +36,5 @@ class MediaPickerProvider extends ChangeNotifier {
     } else {}
 
     notifyListeners();
-  }
+  } */
 }

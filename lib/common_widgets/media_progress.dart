@@ -5,10 +5,8 @@ import 'package:linear_progress_bar/linear_progress_bar.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
 import 'package:pafcosta/gen/assets.gen.dart';
 import 'package:pafcosta/helpers/ui_helpers.dart';
-import 'package:provider/provider.dart';
 
 import '../gen/colors.gen.dart';
-import '../provider/media_picker_provider.dart';
 
 class MediaProgressWidget extends StatelessWidget {
   final String icon;
@@ -62,12 +60,12 @@ class MediaProgressWidget extends StatelessWidget {
                     UIHelper.horizontalSpace(8.w),
                     InkWell(
                       onTap: () {
-                        final mediaProvider = Provider.of<MediaPickerProvider>(
+                        /* final mediaProvider = Provider.of<MediaPickerProvider>(
                           context,
                           listen: false,
-                        );
+                        ); */
 
-                        mediaProvider.selectedMediaFile == null;
+                      //  mediaProvider.selectedMediaFile == null;
                       },
                       child: SvgPicture.asset(
                         Assets.icons.close,

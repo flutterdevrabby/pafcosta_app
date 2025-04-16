@@ -88,7 +88,7 @@ class _SocialScreenState extends State<SocialScreen> {
 
                   ///
                   UIHelper.verticalSpace(10.h),
-                  if (provider.selectedMediaFile != null)
+                 /*  if (provider.selectedMediaFile != null)
                     Padding(
                       padding: EdgeInsets.symmetric(horizontal: 15.w),
                       child: ClipRRect(
@@ -100,7 +100,7 @@ class _SocialScreenState extends State<SocialScreen> {
                           height: 150.h,
                         ),
                       ),
-                    ),
+                    ), */
 
                   UIHelper.verticalSpace(10.h),
 
@@ -112,9 +112,9 @@ class _SocialScreenState extends State<SocialScreen> {
                           return MediaPickerWidget(
                             onTap: (int index) {
                               if (index == 0) {
-                                provider.openCamera(context);
+                                //provider.openCamera(context);
                               } else if (index == 1) {
-                                provider.openGallery();
+                               // provider.openGallery();
                               } 
                             },
                           );
