@@ -99,12 +99,9 @@ class _SignInScreenState extends State<SignInScreen> {
                 textInputAction: TextInputAction.next,
                 controller: _nameController,
                 hintText: 'Nome Apelido',
-                prefixIcon: SvgPicture.asset(
-                  Assets.icons.profile,
-                  width: 24.w,
-                  height: 24.h,
-                  fit: BoxFit.none,
-                ),
+                prefixIcon: Assets.icons.profile
+                
+             
               ),
 
               //Email Field
@@ -120,12 +117,7 @@ class _SignInScreenState extends State<SignInScreen> {
                 textInputAction: TextInputAction.next,
                 controller: _emailController,
                 hintText: 'Email profissional',
-                prefixIcon: SvgPicture.asset(
-                  Assets.icons.email,
-                  width: 24.w,
-                  height: 24.h,
-                  fit: BoxFit.none,
-                ),
+                prefixIcon:  Assets.icons.email,
               ),
 
               //Cargo na empresa
@@ -191,12 +183,8 @@ class _SignInScreenState extends State<SignInScreen> {
                 textInputAction: TextInputAction.next,
                 controller: _cargoController,
                 hintText: 'Portuguese VAT number',
-                prefixIcon: SvgPicture.asset(
-                  Assets.icons.pencilLabel,
-                  width: 24.w,
-                  height: 24.h,
-                  fit: BoxFit.none,
-                ),
+                prefixIcon:  Assets.icons.address,
+                prefixIconColorFilter: ColorFilter.mode(Colors.red, BlendMode.srcIn)
               ),
               //Anos na empresa
               UIHelper.verticalSpace(20.h),
@@ -217,12 +205,7 @@ class _SignInScreenState extends State<SignInScreen> {
                 textInputAction: TextInputAction.next,
                 controller: _anosController,
                 hintText: '2 anos',
-                prefixIcon: SvgPicture.asset(
-                  Assets.icons.calendarOutline,
-                  width: 24.w,
-                  height: 24.h,
-                  fit: BoxFit.none,
-                ),
+                prefixIcon: Assets.icons.calendarOutline,
               ),
               //Palavra
               UIHelper.verticalSpace(20.h),
@@ -257,12 +240,7 @@ class _SignInScreenState extends State<SignInScreen> {
                               ),
                     ),
 
-                    prefixIcon: SvgPicture.asset(
-                      Assets.icons.primeLock,
-                      width: 24.w,
-                      height: 24.h,
-                      fit: BoxFit.none,
-                    ),
+                    prefixIcon: Assets.icons.calendarOutline,
                   );
                 },
               ),
@@ -296,12 +274,7 @@ class _SignInScreenState extends State<SignInScreen> {
                                 fit: BoxFit.none,
                               ),
                     ),
-                    prefixIcon: SvgPicture.asset(
-                      Assets.icons.primeLock,
-                      width: 24.w,
-                      height: 24.h,
-                      fit: BoxFit.none,
-                    ),
+                    prefixIcon: Assets.icons.calendarOutline,
                   );
                 },
               ),

@@ -116,12 +116,7 @@ class _LogInScreenState extends State<LogInScreen> {
                         textInputAction: TextInputAction.next,
                         controller: _emailController,
                         hintText: 'Email profissional',
-                        prefixIcon: SvgPicture.asset(
-                          Assets.icons.email,
-                          width: 24.w,
-                          height: 24.h,
-                          fit: BoxFit.none,
-                        ),
+                        prefixIcon:  Assets.icons.email,
                       ),
 
                       UIHelper.verticalSpace(20.h),
@@ -158,12 +153,7 @@ class _LogInScreenState extends State<LogInScreen> {
                                         fit: BoxFit.none,
                                       ),
                             ),
-                            prefixIcon: SvgPicture.asset(
-                              Assets.icons.primeLock,
-                              width: 24.w,
-                              height: 24.h,
-                              fit: BoxFit.none,
-                            ),
+                            prefixIcon:  Assets.icons.email,
                           );
                         },
                       ),
