@@ -135,12 +135,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                                         fit: BoxFit.none,
                                       ),
                             ),
-                            prefixIcon: SvgPicture.asset(
-                              Assets.icons.primeLock,
-                              width: 24.w,
-                              height: 24.h,
-                              fit: BoxFit.none,
-                            ),
+                            prefixIcon: Assets.icons.primeLock,
                           );
                         },
                       ),
@@ -187,12 +182,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                                         fit: BoxFit.none,
                                       ),
                             ),
-                            prefixIcon: SvgPicture.asset(
-                              Assets.icons.primeLock,
-                              width: 24.w,
-                              height: 24.h,
-                              fit: BoxFit.none,
-                            ),
+                            prefixIcon: Assets.icons.primeLock,
                           );
                         },
                       ),

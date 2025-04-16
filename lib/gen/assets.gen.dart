@@ -15,6 +15,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/about.svg
   String get about => 'assets/icons/about.svg';
 
+  /// File path: assets/icons/address.svg
+  String get address => 'assets/icons/address.svg';
+
   /// File path: assets/icons/arrow-right.svg
   String get arrowRight => 'assets/icons/arrow-right.svg';
 
@@ -114,6 +117,7 @@ class $AssetsIconsGen {
   /// List of all assets
   List<String> get values => [
     about,
+    address,
     arrowRight,
     arrowDown,
     arrowLeft,
@@ -290,12 +294,23 @@ class $AssetsLottieGen {
   ];
 }
 
+class $AssetsVideosGen {
+  const $AssetsVideosGen();
+
+  /// File path: assets/videos/bee.mp4
+  String get bee => 'assets/videos/bee.mp4';
+
+  /// List of all assets
+  List<String> get values => [bee];
+}
+
 class Assets {
   const Assets._();
 
   static const $AssetsIconsGen icons = $AssetsIconsGen();
   static const $AssetsImagesGen images = $AssetsImagesGen();
   static const $AssetsLottieGen lottie = $AssetsLottieGen();
+  static const $AssetsVideosGen videos = $AssetsVideosGen();
 }
 
 class AssetGenImage {

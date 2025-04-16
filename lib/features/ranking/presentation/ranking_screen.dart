@@ -22,9 +22,7 @@ class _RankingScreenState extends State<RankingScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       endDrawer: const CustomDrawerWidget(),
-      appBar: CustomAppBar(
-      
-        title: 'Ranking', automaticallyImplyLeading: false,),
+      appBar: CustomAppBar(title: 'Ranking', automaticallyImplyLeading: false),
 
       body: SingleChildScrollView(
         physics: BouncingScrollPhysics(),

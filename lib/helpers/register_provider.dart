@@ -19,5 +19,4 @@ var providers = [
   ChangeNotifierProvider<ResetPasswordProvider>(
     create: ((context) => ResetPasswordProvider()),
   ),
-  
 ];

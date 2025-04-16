@@ -28,7 +28,9 @@ class _TaskHistoryScreenState extends State<TaskHistoryScreen> {
         leading: BackButton(
           color: AppColors.c000000,
           onPressed: () {
-            NavigationService.navigateToWithArgs(Routes.navigationBarScreen, {"index" : 0});
+            NavigationService.navigateToWithArgs(Routes.navigationBarScreen, {
+              "index": 0,
+            });
           },
         ),
       ),

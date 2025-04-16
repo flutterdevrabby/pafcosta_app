@@ -15,8 +15,10 @@ class CustomExpandsionTileWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ClipRRect(  borderRadius: BorderRadius.circular(15.r),
-      child: ExpansionTile(childrenPadding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 15.h),
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(15.r),
+      child: ExpansionTile(
+        childrenPadding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 15.h),
         collapsedBackgroundColor: AppColors.cFFFFFF,
         backgroundColor: AppColors.cFFFFFF,
         collapsedIconColor: AppColors.c000000,

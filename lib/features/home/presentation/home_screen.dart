@@ -36,7 +36,7 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: CustomAppBar(
         title: 'Início',
         leading: InkWell(
-          onTap: (){
+          onTap: () {
             NavigationService.navigateTo(Routes.myProfileScreen);
           },
           child: Padding(
@@ -117,10 +117,7 @@ class _HomeScreenState extends State<HomeScreen> {
               child: FittedBox(
                 child: Row(
                   spacing: 10.w,
-                  children: [
-                    TaskCardWidget(),
-                    RankingCardWidget(),
-                  ],
+                  children: [TaskCardWidget(), RankingCardWidget()],
                 ),
               ),
             ),
@@ -137,11 +134,11 @@ class _HomeScreenState extends State<HomeScreen> {
                     style: TextFontStyle.textStyle15c101820NunitoW700,
                   ),
                   InkWell(
-                    onTap: (){
-                       NavigationService.navigateToWithArgs(
-                          Routes.navigationBarScreen,
-                          {"index": 4},
-                        );
+                    onTap: () {
+                      NavigationService.navigateToWithArgs(
+                        Routes.navigationBarScreen,
+                        {"index": 4},
+                      );
                     },
                     child: Text(
                       'Ver mais',

@@ -17,7 +17,6 @@ class _MediaPickerWidgetState extends State<MediaPickerWidget> {
     {'title': 'Camera', 'icon': Icons.camera},
 
     {'title': 'Gallery', 'icon': Icons.photo},
-
   ];
 
   @override

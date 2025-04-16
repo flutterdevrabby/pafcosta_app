@@ -115,7 +115,7 @@ class _SocialScreenState extends State<SocialScreen> {
                                 provider.openCamera(context);
                               } else if (index == 1) {
                                 provider.openGallery();
-                              } 
+                              }
                             },
                           );
                         },
@@ -191,7 +191,7 @@ class _SocialScreenState extends State<SocialScreen> {
                 return Padding(
                   padding: EdgeInsets.symmetric(vertical: 20.h),
                   child: SocialNewsViewWidget(
-                    index : index,
+                    index: index,
                     image: Assets.images.avatar.path,
                     name: 'Hélder Simões',
                     desination: 'Colaborador',

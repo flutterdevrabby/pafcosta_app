@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
 
 import '../gen/colors.gen.dart';
@@ -11,7 +12,7 @@ class CustomTextFormField extends StatelessWidget {
   final String? hintText;
   final String? helperText;
   final String? errorText;
-  final Widget? prefixIcon;
+  final String? prefixIcon;
   final Widget? suffixIcon;
   final bool obscureText;
   final TextInputType keyboardType;
@@ -32,6 +33,7 @@ class CustomTextFormField extends StatelessWidget {
   final Color? fillColor;
   final bool filled;
   final String obscuringCharacter;
+  final ColorFilter? prefixIconColorFilter;
 
   // Border Customization
   final InputBorder? border;
@@ -73,6 +75,7 @@ class CustomTextFormField extends StatelessWidget {
     this.fillColor,
     this.filled = false,
     this.obscuringCharacter = '*',
+    this.prefixIconColorFilter,
   });
 
   @override
@@ -112,7 +115,19 @@ class CustomTextFormField extends StatelessWidget {
         hintText: hintText,
         helperText: helperText,
         errorText: errorText,
-        prefixIcon: prefixIcon,
+        prefixIcon:
+            prefixIcon != null
+                ? Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 9.w),
+                  child: SvgPicture.asset(
+                    prefixIcon!,
+                    width: 20.w,
+                    height: 20.h,
+                    colorFilter: prefixIconColorFilter,
+                    fit: BoxFit.contain,
+                  ),
+                )
+                : null,
         suffixIcon: suffixIcon,
         contentPadding:
             contentPadding ??

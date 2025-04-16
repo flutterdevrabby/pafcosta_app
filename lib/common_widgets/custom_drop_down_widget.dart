@@ -26,12 +26,10 @@ class CustomDropdown extends StatelessWidget {
         isExpanded: true,
         underline: SizedBox(),
         value: selectedItem ?? items.first,
-        items: items
-            .map((item) => DropdownMenuItem(
-                  value: item,
-                  child: Text(item),
-                ))
-            .toList(),
+        items:
+            items
+                .map((item) => DropdownMenuItem(value: item, child: Text(item)))
+                .toList(),
         onChanged: onChanged,
       ),
     );

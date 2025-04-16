@@ -43,17 +43,16 @@ class RankingCardWidget extends StatelessWidget {
                 style: TextFontStyle.textStyle16c101820NunitoW700,
               ),
               InkWell(
-                onTap: (){
-                   NavigationService.navigateToWithArgs(
-                          Routes.navigationBarScreen,
-                          {"index": 3},
-                        );
+                onTap: () {
+                  NavigationService.navigateToWithArgs(
+                    Routes.navigationBarScreen,
+                    {"index": 3},
+                  );
                 },
                 child: Text(
                   'Ver mais',
-                  style: TextFontStyle.textStyle13c101820NunitoSansW600.copyWith(
-                    decoration: TextDecoration.underline,
-                  ),
+                  style: TextFontStyle.textStyle13c101820NunitoSansW600
+                      .copyWith(decoration: TextDecoration.underline),
                 ),
               ),
             ],

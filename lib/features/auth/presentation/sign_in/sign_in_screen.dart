@@ -50,11 +50,13 @@ class _SignInScreenState extends State<SignInScreen> {
 
   @override
   Widget build(BuildContext context) {
-    SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
-      statusBarColor: Colors.transparent,
-      statusBarIconBrightness: Brightness.light,
-      statusBarBrightness: Brightness.light,
-    ));
+    SystemChrome.setSystemUIOverlayStyle(
+      const SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: Brightness.light,
+        statusBarBrightness: Brightness.light,
+      ),
+    );
     return Scaffold(
       backgroundColor: AppColors.scaffoldBackgroundColor,
       appBar: CustomAppBar(
@@ -99,12 +101,7 @@ class _SignInScreenState extends State<SignInScreen> {
                 textInputAction: TextInputAction.next,
                 controller: _nameController,
                 hintText: 'Nome Apelido',
-                prefixIcon: SvgPicture.asset(
-                  Assets.icons.profile,
-                  width: 24.w,
-                  height: 24.h,
-                  fit: BoxFit.none,
-                ),
+                prefixIcon: Assets.icons.profile,
               ),
 
               //Email Field
@@ -120,12 +117,7 @@ class _SignInScreenState extends State<SignInScreen> {
                 textInputAction: TextInputAction.next,
                 controller: _emailController,
                 hintText: 'Email profissional',
-                prefixIcon: SvgPicture.asset(
-                  Assets.icons.email,
-                  width: 24.w,
-                  height: 24.h,
-                  fit: BoxFit.none,
-                ),
+                prefixIcon: Assets.icons.email,
               ),
 
               //Cargo na empresa
@@ -190,12 +182,11 @@ class _SignInScreenState extends State<SignInScreen> {
                 keyboardType: TextInputType.name,
                 textInputAction: TextInputAction.next,
                 controller: _cargoController,
-                hintText: 'Portuguese VAT number',
-                prefixIcon: SvgPicture.asset(
-                  Assets.icons.pencilLabel,
-                  width: 24.w,
-                  height: 24.h,
-                  fit: BoxFit.none,
+                hintText: 'Número de identificação fiscal',
+                prefixIcon: Assets.icons.address,
+                prefixIconColorFilter: ColorFilter.mode(
+                  AppColors.c8F9098,
+                  BlendMode.srcIn,
                 ),
               ),
               //Anos na empresa
@@ -217,12 +208,7 @@ class _SignInScreenState extends State<SignInScreen> {
                 textInputAction: TextInputAction.next,
                 controller: _anosController,
                 hintText: '2 anos',
-                prefixIcon: SvgPicture.asset(
-                  Assets.icons.calendarOutline,
-                  width: 24.w,
-                  height: 24.h,
-                  fit: BoxFit.none,
-                ),
+                prefixIcon: Assets.icons.calendarOutline,
               ),
               //Palavra
               UIHelper.verticalSpace(20.h),
@@ -257,12 +243,7 @@ class _SignInScreenState extends State<SignInScreen> {
                               ),
                     ),
 
-                    prefixIcon: SvgPicture.asset(
-                      Assets.icons.primeLock,
-                      width: 24.w,
-                      height: 24.h,
-                      fit: BoxFit.none,
-                    ),
+                    prefixIcon: Assets.icons.primeLock,
                   );
                 },
               ),
@@ -296,12 +277,7 @@ class _SignInScreenState extends State<SignInScreen> {
                                 fit: BoxFit.none,
                               ),
                     ),
-                    prefixIcon: SvgPicture.asset(
-                      Assets.icons.primeLock,
-                      width: 24.w,
-                      height: 24.h,
-                      fit: BoxFit.none,
-                    ),
+                    prefixIcon: Assets.icons.primeLock,
                   );
                 },
               ),

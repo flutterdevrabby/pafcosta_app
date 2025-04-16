@@ -28,7 +28,6 @@ class RecordEvidanceScreen extends StatefulWidget {
 }
 
 class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
-  final TextEditingController tarefaController = TextEditingController();
   final TextEditingController breveController = TextEditingController();
   final TextEditingController nomeController = TextEditingController();
 
@@ -83,6 +82,8 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
             ),
 
             UIHelper.verticalSpace(20.h),
+
+            //Brief description
             Text(
               'Breve descrição',
               style: TextFontStyle.textStyle15c101820NunitoW700,
@@ -94,6 +95,8 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
               controller: breveController,
             ),
             UIHelper.verticalSpace(20.h),
+
+            //Team name
             Text(
               'Nome da equipa',
               style: TextFontStyle.textStyle15c101820NunitoW700,
@@ -108,6 +111,8 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
               maxLines: 4,
             ),
             UIHelper.verticalSpace(20.h),
+
+            //Attachments
             Text('Anexos', style: TextFontStyle.textStyle15c101820NunitoW700),
             UIHelper.verticalSpace(10.h),
             DottedBorder(
@@ -132,7 +137,7 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
                                   provider.openCamera(context);
                                 } else if (index == 1) {
                                   provider.openGallery();
-                                } 
+                                }
                               },
                             );
                           },
@@ -177,6 +182,13 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
                   progressPercentage: 100,
                 );
               },
+            ),
+
+            MediaProgressWidget(
+              icon: Assets.icons.imageFile,
+              fileName: 'image 1', // file.path.split('/').last,
+              fileSize: '2 MB', //'$fileSize MB',
+              progressPercentage: 100,
             ),
 
             UIHelper.verticalSpace(20.h),

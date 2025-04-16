@@ -34,18 +34,18 @@ class TaskCardWidget extends StatelessWidget {
         children: [
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-    
+
             children: [
               Text(
                 'Tarefas',
                 style: TextFontStyle.textStyle16c101820NunitoW700,
               ),
               InkWell(
-                onTap: (){
+                onTap: () {
                   NavigationService.navigateToWithArgs(
-                          Routes.navigationBarScreen,
-                          {"index": 0},
-                        );
+                    Routes.navigationBarScreen,
+                    {"index": 0},
+                  );
                 },
                 child: Text(
                   'Ver mais',
@@ -55,9 +55,9 @@ class TaskCardWidget extends StatelessWidget {
               ),
             ],
           ),
-    
+
           UIHelper.verticalSpace(10.h),
-    
+
           ListView.builder(
             itemCount: 3,
             shrinkWrap: true,
