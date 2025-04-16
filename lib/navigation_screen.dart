@@ -58,11 +58,7 @@ class _NavigationScreenState extends State<NavigationScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
                   _buildNavItem(Assets.icons.tarefasBottomIcon, "Tarefas", 0),
-                  _buildNavItem(
-                    Assets.icons.evolucaoBottomIcon,
-                    "Evolução",
-                    1,
-                  ),
+                  _buildNavItem(Assets.icons.evolucaoBottomIcon, "Evolução", 1),
                   _buildNavItem(Assets.icons.homeBottomIcon, "Início", 2),
                   _buildNavItem(Assets.icons.rankingBottomIcon, "Ranking", 3),
                   _buildNavItem(Assets.icons.socialBottomIcon, "Social", 4),
@@ -99,9 +95,10 @@ class _NavigationScreenState extends State<NavigationScreen> {
           Text(
             label,
             style: TextFontStyle.textStyle10c101820NunitoSansW600.copyWith(
-              color: _selectedIndex == index
-                  ? AppColors.cF1C400
-                  : AppColors.c101820,
+              color:
+                  _selectedIndex == index
+                      ? AppColors.cF1C400
+                      : AppColors.c101820,
             ),
           ),
           SvgPicture.asset(

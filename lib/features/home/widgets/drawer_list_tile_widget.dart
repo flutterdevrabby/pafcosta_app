@@ -30,7 +30,12 @@ class DrawerListTileWidget extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(title, style: TextFontStyle.textStyle15c101820NunitoW700),
-            SvgPicture.asset(icon, width: 20.w, height: 20.h, fit: BoxFit.cover),
+            SvgPicture.asset(
+              icon,
+              width: 20.w,
+              height: 20.h,
+              fit: BoxFit.cover,
+            ),
           ],
         ),
       ),

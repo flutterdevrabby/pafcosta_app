@@ -28,10 +28,15 @@ class NotificationWidget extends StatelessWidget {
         ],
       ),
       child: ListTile(
-        leading: CircleAvatar(radius: 20.r,child: Icon(Icons.notification_add_rounded),
+        leading: CircleAvatar(
+          radius: 20.r,
+          child: Icon(Icons.notification_add_rounded),
         ),
-        title: Text(title, style: TextFontStyle.textStyle16c101820NunitoW700,),
-        subtitle: Text(subTitle, style: TextFontStyle.textStyle16c101820NunitoW400,),
+        title: Text(title, style: TextFontStyle.textStyle16c101820NunitoW700),
+        subtitle: Text(
+          subTitle,
+          style: TextFontStyle.textStyle16c101820NunitoW400,
+        ),
       ),
     );
   }

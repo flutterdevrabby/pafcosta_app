@@ -24,7 +24,9 @@ class MyProfileScreen extends StatelessWidget {
         leading: BackButton(
           color: AppColors.c000000,
           onPressed: () {
-            NavigationService.navigateToWithArgs(Routes.navigationBarScreen, {"index" : 2});
+            NavigationService.navigateToWithArgs(Routes.navigationBarScreen, {
+              "index": 2,
+            });
           },
         ),
       ),

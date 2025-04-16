@@ -28,7 +28,6 @@ class RecordEvidanceScreen extends StatefulWidget {
 }
 
 class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
-
   final TextEditingController breveController = TextEditingController();
   final TextEditingController nomeController = TextEditingController();
 
@@ -135,10 +134,10 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
                             return MediaPickerWidget(
                               onTap: (int index) {
                                 if (index == 0) {
-                                 // provider.openCamera(context);
+                                  provider.openCamera(context);
                                 } else if (index == 1) {
-                                 // provider.openGallery();
-                                } 
+                                  provider.openGallery();
+                                }
                               },
                             );
                           },
@@ -167,7 +166,7 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
               ),
             ),
             UIHelper.verticalSpace(20.h),
-/* 
+
             Consumer<MediaPickerProvider>(
               builder: (context, mediaProvider, child) {
                 if (mediaProvider.selectedMediaFile == null) {
@@ -183,14 +182,14 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
                   progressPercentage: 100,
                 );
               },
-            ), */
+            ),
 
             MediaProgressWidget(
-                  icon: Assets.icons.imageFile,
-                  fileName:  'image 1', // file.path.split('/').last,
-                  fileSize: '2 MB', //'$fileSize MB',
-                  progressPercentage: 100,
-                ),
+              icon: Assets.icons.imageFile,
+              fileName: 'image 1', // file.path.split('/').last,
+              fileSize: '2 MB', //'$fileSize MB',
+              progressPercentage: 100,
+            ),
 
             UIHelper.verticalSpace(20.h),
             Row(

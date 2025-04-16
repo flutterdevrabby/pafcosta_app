@@ -21,11 +21,9 @@ class TaskScreen extends StatefulWidget {
 }
 
 class _TaskScreenState extends State<TaskScreen> {
- 
   double progress = 0.4; // From 0.0 to 1.0 (60% progress)
   @override
   Widget build(BuildContext context) {
-   
     return Scaffold(
       endDrawer: const CustomDrawerWidget(),
       appBar: CustomAppBar(title: 'Tarefas'),
@@ -211,7 +209,7 @@ class _TaskScreenState extends State<TaskScreen> {
               ],
             ),
 
-             UIHelper.verticalSpace(200.h),
+            UIHelper.verticalSpace(200.h),
           ],
         ),
       ),

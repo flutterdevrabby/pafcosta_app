@@ -33,7 +33,7 @@ class LevelCardWidget extends StatelessWidget {
           child: Column(
             children: [
               Row(
-                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   SizedBox(
                     width: MediaQuery.of(context).size.width * 0.35,
@@ -45,8 +45,8 @@ class LevelCardWidget extends StatelessWidget {
                   SizedBox(
                     width: MediaQuery.of(context).size.width * 0.37,
                     child: InkWell(
-                      onTap: (){
-                         NavigationService.navigateToWithArgs(
+                      onTap: () {
+                        NavigationService.navigateToWithArgs(
                           Routes.navigationBarScreen,
                           {"index": 1},
                         );

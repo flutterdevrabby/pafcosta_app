@@ -10,8 +10,7 @@ class ResetPasswordProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-
-// confirm Password
+  // confirm Password
   bool _confirmPasswordVisible = false;
 
   bool get confirmPasswordVisible => _confirmPasswordVisible;

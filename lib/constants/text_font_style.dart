@@ -602,6 +602,12 @@ class TextFontStyle {
     color: AppColors.cFFFFFF,
     fontWeight: FontWeight.w700,
   );
+  static final textStyle10cFF0000DmSans400 = TextStyle(
+    fontFamily: 'DmSans',
+    fontSize: 10.sp,
+    color: AppColors.cFFFFFF,
+    fontWeight: FontWeight.w400,
+  );
 
   static final textStyle12c6E678CInter400 = TextStyle(
     fontFamily: 'Inter',

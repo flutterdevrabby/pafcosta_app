@@ -65,7 +65,7 @@ class CustomDrawerWidget extends StatelessWidget {
               title: 'Definições',
               icon: Assets.icons.arrowRight,
               onTap: () {
-              //  CustomAwesomeSnackBar();
+                //  CustomAwesomeSnackBar();
               },
             ),
             UIHelper.verticalSpaceMedium,
@@ -73,7 +73,7 @@ class CustomDrawerWidget extends StatelessWidget {
               title: 'Terminar Sessão',
               icon: Assets.icons.arrowRight,
               onTap: () {
-              //  CustomAwesomeSnackBar();
+                //  CustomAwesomeSnackBar();
               },
             ),
           ],

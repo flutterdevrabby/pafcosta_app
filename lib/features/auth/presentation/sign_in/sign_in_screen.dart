@@ -18,7 +18,6 @@ import '../../../../gen/colors.gen.dart';
 import '../../../../provider/sign_in_provider.dart';
 
 class SignInScreen extends StatefulWidget {
-  
   const SignInScreen({super.key});
 
   @override
@@ -51,11 +50,13 @@ class _SignInScreenState extends State<SignInScreen> {
 
   @override
   Widget build(BuildContext context) {
-    SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
-      statusBarColor: Colors.transparent,
-      statusBarIconBrightness: Brightness.light,
-      statusBarBrightness: Brightness.light,
-    ));
+    SystemChrome.setSystemUIOverlayStyle(
+      const SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: Brightness.light,
+        statusBarBrightness: Brightness.light,
+      ),
+    );
     return Scaffold(
       backgroundColor: AppColors.scaffoldBackgroundColor,
       appBar: CustomAppBar(
@@ -100,9 +101,7 @@ class _SignInScreenState extends State<SignInScreen> {
                 textInputAction: TextInputAction.next,
                 controller: _nameController,
                 hintText: 'Nome Apelido',
-                prefixIcon: Assets.icons.profile
-                
-             
+                prefixIcon: Assets.icons.profile,
               ),
 
               //Email Field
@@ -118,7 +117,7 @@ class _SignInScreenState extends State<SignInScreen> {
                 textInputAction: TextInputAction.next,
                 controller: _emailController,
                 hintText: 'Email profissional',
-                prefixIcon:  Assets.icons.email,
+                prefixIcon: Assets.icons.email,
               ),
 
               //Cargo na empresa
@@ -173,7 +172,6 @@ class _SignInScreenState extends State<SignInScreen> {
               ),
               UIHelper.verticalSpace(10.h),
               CustomTextFormField(
-                
                 validator: (value) {
                   if (value == null || value.isEmpty) {
                     return 'This field is required';
@@ -185,8 +183,11 @@ class _SignInScreenState extends State<SignInScreen> {
                 textInputAction: TextInputAction.next,
                 controller: _cargoController,
                 hintText: 'Número de identificação fiscal',
-                prefixIcon:  Assets.icons.address,
-                prefixIconColorFilter: ColorFilter.mode(AppColors.c8F9098, BlendMode.srcIn)
+                prefixIcon: Assets.icons.address,
+                prefixIconColorFilter: ColorFilter.mode(
+                  AppColors.c8F9098,
+                  BlendMode.srcIn,
+                ),
               ),
               //Anos na empresa
               UIHelper.verticalSpace(20.h),

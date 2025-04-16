@@ -65,7 +65,7 @@ class MediaProgressWidget extends StatelessWidget {
                           listen: false,
                         ); */
 
-                      //  mediaProvider.selectedMediaFile == null;
+                        //  mediaProvider.selectedMediaFile == null;
                       },
                       child: SvgPicture.asset(
                         Assets.icons.close,

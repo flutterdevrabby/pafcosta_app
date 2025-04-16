@@ -30,7 +30,6 @@ class CommentScreen extends StatelessWidget {
       appBar: CustomAppBar(
         automaticallyImplyLeading: true,
         title: 'Comentários',
-        
       ),
 
       body: Column(

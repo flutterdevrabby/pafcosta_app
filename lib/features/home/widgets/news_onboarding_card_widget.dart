@@ -94,7 +94,7 @@ class NewsOnboardingCardWidget extends StatelessWidget {
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(15.r),
                   child: Image.asset(image, fit: BoxFit.contain),
-                ), 
+                ),
               ),
             ],
           ),

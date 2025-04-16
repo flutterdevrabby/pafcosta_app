@@ -116,7 +116,7 @@ class _LogInScreenState extends State<LogInScreen> {
                         textInputAction: TextInputAction.next,
                         controller: _emailController,
                         hintText: 'Email profissional',
-                        prefixIcon:  Assets.icons.email,
+                        prefixIcon: Assets.icons.email,
                       ),
 
                       UIHelper.verticalSpace(20.h),
@@ -153,7 +153,7 @@ class _LogInScreenState extends State<LogInScreen> {
                                         fit: BoxFit.none,
                                       ),
                             ),
-                            prefixIcon:  Assets.icons.primeLock,
+                            prefixIcon: Assets.icons.primeLock,
                           );
                         },
                       ),
@@ -169,7 +169,7 @@ class _LogInScreenState extends State<LogInScreen> {
                             Routes.navigationBarScreen,
                             {"index": 2},
                           );
-                           showCustomDialog(
+                          showCustomDialog(
                             subTitleAlign: TextAlign.justify,
                             context: context,
 
@@ -181,11 +181,11 @@ class _LogInScreenState extends State<LogInScreen> {
                             button1Text: 'Ver tarefas',
                             button2Text: 'Início',
                             button1Action: () {
-                            //  NavigationService.goBack;
-                             NavigationService.navigateToWithArgs(
-                            Routes.navigationBarScreen,
-                            {"index": 0},
-                          );
+                              //  NavigationService.goBack;
+                              NavigationService.navigateToWithArgs(
+                                Routes.navigationBarScreen,
+                                {"index": 0},
+                              );
                             },
                             button2Action: () {
                               NavigationService.goBack;
@@ -193,7 +193,7 @@ class _LogInScreenState extends State<LogInScreen> {
                             titleTextStyle: TextFontStyle
                                 .textStyle24cF1C400NunitoW700
                                 .copyWith(color: AppColors.cF1C400),
-                          ); 
+                          );
                         },
                         color: AppColors.cF1C400,
                         side: BorderSide.none,
