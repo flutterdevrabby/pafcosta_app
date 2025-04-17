@@ -8,7 +8,6 @@ import 'package:pafcosta/gen/assets.gen.dart';
 import 'package:pafcosta/helpers/all_routes.dart';
 import 'package:pafcosta/helpers/navigation_service.dart';
 import 'package:pafcosta/helpers/ui_helpers.dart';
-import 'package:provider/provider.dart';
 
 import '../../../common_widgets/custom_alert_dialog.dart';
 import '../../../common_widgets/custom_appbar.dart';
@@ -17,7 +16,6 @@ import '../../../common_widgets/custom_drop_down_widget.dart';
 import '../../../common_widgets/media_picker_widget.dart';
 import '../../../common_widgets/media_progress.dart';
 import '../../../gen/colors.gen.dart';
-import '../../../provider/media_picker_provider.dart';
 import '../../home/widgets/custom_drawer_widget.dart';
 
 class RecordEvidanceScreen extends StatefulWidget {
@@ -43,7 +41,7 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
   final List<String> _dropDownItems = ['Item 1', 'Item 2', 'Item 3', 'Item 4'];
   @override
   Widget build(BuildContext context) {
-    final provider = Provider.of<MediaPickerProvider>(context);
+  //  final provider = Provider.of<MediaPickerProvider>(context);
     return Scaffold(
       endDrawer: const CustomDrawerWidget(),
       appBar: CustomAppBar(
@@ -134,9 +132,9 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
                             return MediaPickerWidget(
                               onTap: (int index) {
                                 if (index == 0) {
-                                  provider.openCamera(context);
+                                //  provider.openCamera(context);
                                 } else if (index == 1) {
-                                  provider.openGallery();
+                                //  provider.openGallery();
                                 }
                               },
                             );
@@ -167,7 +165,7 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
             ),
             UIHelper.verticalSpace(20.h),
 
-            Consumer<MediaPickerProvider>(
+        /*     Consumer<MediaPickerProvider>(
               builder: (context, mediaProvider, child) {
                 if (mediaProvider.selectedMediaFile == null) {
                   return SizedBox();
@@ -182,7 +180,7 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
                   progressPercentage: 100,
                 );
               },
-            ),
+            ), */
 
             MediaProgressWidget(
               icon: Assets.icons.imageFile,

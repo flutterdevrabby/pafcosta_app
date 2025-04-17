@@ -1,3 +1,6 @@
+import 'dart:developer';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
@@ -17,6 +20,7 @@ import '../../../provider/media_picker_provider.dart';
 import '../../home/widgets/custom_drawer_widget.dart';
 import '../widgets/social_news_tab_bar_widget.dart';
 import '../widgets/social_news_view_widget.dart';
+import '../widgets/video_player_widget.dart';
 
 class SocialScreen extends StatefulWidget {
   const SocialScreen({super.key});
@@ -29,7 +33,10 @@ class _SocialScreenState extends State<SocialScreen> {
   final TextEditingController _inputController = TextEditingController();
   @override
   Widget build(BuildContext context) {
-    final provider = Provider.of<MediaPickerProvider>(context);
+    final mediaProvider = Provider.of<MediaPickerProvider>(
+      context,
+      listen: false,
+    );
     return Scaffold(
       endDrawer: const CustomDrawerWidget(),
       appBar: CustomAppBar(
@@ -88,33 +95,99 @@ class _SocialScreenState extends State<SocialScreen> {
 
                   ///
                   UIHelper.verticalSpace(10.h),
-                  if (provider.selectedMediaFile != null)
-                    Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 15.w),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(15.r),
-                        child: Image.file(
-                          provider.selectedMediaFile!,
-                          fit: BoxFit.cover,
-                          width: 180.w,
-                          height: 150.h,
+
+                  Consumer<MediaPickerProvider>(
+                    builder: (context, provider, child) {
+                      double screenWidth = 1.sw;
+                      double itemWidth = 180.w;
+                      int crossAxisCount = screenWidth ~/ itemWidth;
+                      //  Minimum show 1 item
+                      if (crossAxisCount == 0) crossAxisCount = 1;
+                      return Padding(
+                        padding: EdgeInsets.symmetric(horizontal: 15.w),
+                        child: GridView.builder(
+                          shrinkWrap: true,
+                          physics: NeverScrollableScrollPhysics(),
+                          itemCount: provider.mediaList.length,
+                          gridDelegate:
+                              SliverGridDelegateWithFixedCrossAxisCount(
+                                crossAxisCount: crossAxisCount,
+                                crossAxisSpacing: 10.w,
+                                mainAxisSpacing: 20.h,
+                                childAspectRatio: itemWidth / 100.h,
+                              ),
+                          itemBuilder: (_, index) {
+                            var data = provider.mediaList[index];
+                           /*  if (mediaProvider.fileExtension == 'mp4') {
+                              return VideoPlayerWidget(
+                                fileVideoIndex: File(data.path),
+                              );
+                            } */
+                            return Stack(
+                              clipBehavior: Clip.none,
+                              children: [
+                                mediaProvider.fileExtension == 'mp4'
+                                    ? ClipRRect(
+                                      borderRadius: BorderRadius.circular(15.r),
+                                      child: VideoPlayerWidget(
+                                        fileVideoIndex: File(data.path),
+                                      ),
+                                    )
+                                    : ClipRRect(
+                                      borderRadius: BorderRadius.circular(15.r),
+                                      child: Image.file(
+                                        File(data.path),
+                                        fit: BoxFit.cover,
+                                        width: itemWidth,
+                                        height: 100.h,
+                                      ),
+                                    ),
+
+                                Positioned(
+                                  right: -20.w,
+                                  top: -30.h,
+                                  child: IconButton(
+                                    iconSize: 25.sp,
+                                    color: Colors.red,
+                                    onPressed: () {
+                                      log('tapped me $index');
+                                      provider.cleanMedia(index);
+                                    },
+                                    icon: Icon(Icons.cancel),
+                                  ),
+                                ),
+                              ],
+                            );
+                          },
                         ),
-                      ),
-                    ),
+                      );
+                    },
+                  ),
 
                   UIHelper.verticalSpace(10.h),
 
                   InkWell(
                     onTap: () async {
                       await showModalBottomSheet(
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.only(
+                            topLeft: Radius.circular(15.r),
+                            topRight: Radius.circular(15.r),
+                          ),
+                        ),
                         context: context,
                         builder: (_) {
                           return MediaPickerWidget(
                             onTap: (int index) {
                               if (index == 0) {
-                                provider.openCamera(context);
+                                final provider =
+                                    Provider.of<MediaPickerProvider>(
+                                      context,
+                                      listen: false,
+                                    );
+                                provider.captureImage();
                               } else if (index == 1) {
-                                provider.openGallery();
+                                mediaProvider.galleryImage();
                               }
                             },
                           );
