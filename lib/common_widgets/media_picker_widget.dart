@@ -24,12 +24,15 @@ class _MediaPickerWidgetState extends State<MediaPickerWidget> {
     return Container(
       decoration: BoxDecoration(
         color: AppColors.cF6F6F6,
-        borderRadius: BorderRadius.circular(15.r),
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(15.r),
+          topRight: Radius.circular(15.r),
+        ),
       ),
       padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 20.h),
       child: ListView.separated(
         separatorBuilder: (_, index) {
-          return Divider(thickness: 1, color: AppColors.c000000);
+          return Divider(thickness: 0.5.w, color: AppColors.c000000);
         },
         padding: EdgeInsets.zero,
         itemCount: _items.length,

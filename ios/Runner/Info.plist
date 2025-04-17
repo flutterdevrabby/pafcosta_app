@@ -3,8 +3,12 @@
 <plist version="1.0">
 <dict>
 <!-- Required to access the photo library -->
+<!-- <key>NSPhotoLibraryUsageDescription</key> -->
+<!-- <string>We need access to your photo library to select media.</string> -->
+
 <key>NSPhotoLibraryUsageDescription</key>
-<string>We need access to your photo library to select media.</string>
+<string>We need access to your gallery to select images and videos.</string>
+
 
 <!-- Required to access the camera -->
 <key>NSCameraUsageDescription</key>
