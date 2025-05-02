@@ -39,6 +39,7 @@ final class PostLoginRx extends RxResponseInt<PostLoginModel> {
     appData.write(kKeyUserNiceName, data.userNicename!);
     appData.write(kEmail, data.userEmail!);
     appData.write(kKeyUserDisplayName, data.userDisplayName!);
+    appData.write(kKeyUserId, data.userId!);
 
     var token = data.token!;
     appData.write(kKeyAccessToken, token);

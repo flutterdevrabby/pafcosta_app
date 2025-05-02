@@ -1,6 +1,6 @@
-import 'package:dotlottie_loader/dotlottie_loader.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:loading_indicator/loading_indicator.dart';
 import 'package:lottie/lottie.dart';
 
 import '../gen/assets.gen.dart';
@@ -10,7 +10,24 @@ Widget loadingIndicatorCircle({
   Color? color,
   double? size,
 }) {
-  double loaderSize = 100.sp;
+  const List<Color> rainbowColors = [
+    Colors.red,
+    Colors.orange,
+    Colors.yellow,
+    Colors.green,
+    Colors.blue,
+    Colors.indigo,
+    Colors.purple,
+  ];
+
+  return LoadingIndicator(
+    indicatorType: Indicator.ballRotateChase,
+    colors: rainbowColors,
+    strokeWidth: 2.w,
+  //  backgroundColor: Colors.black,
+  ///  pathBackgroundColor: Colors.black,
+  );
+  /*
   return DotLottieLoader.fromAsset(Assets.lottie.waiting,
       frameBuilder: (BuildContext ctx, DotLottie? dotlottie) {
     if (dotlottie != null) {
@@ -23,7 +40,7 @@ Widget loadingIndicatorCircle({
     } else {
       return Container();
     }
-  });
+  }); */
 }
 
 Widget shimmer({
@@ -34,9 +51,11 @@ Widget shimmer({
 }) {
   return Center(
     child: Container(
-      child: Lottie.asset(name ?? Assets.lottie.hamburger,
-          width: size, height: size),
+      child: Lottie.asset(
+        name ?? Assets.lottie.hamburger,
+        width: size,
+        height: size,
+      ),
     ),
   );
 }
-
