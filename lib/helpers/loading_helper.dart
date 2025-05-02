@@ -1,9 +1,9 @@
-/* import 'dart:developer';
+import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:georgerazouki/gen/assets.gen.dart';
-import 'package:georgerazouki/gen/colors.gen.dart';
 import '../common_widgets/loading_indicators.dart';
+import '../gen/assets.gen.dart';
+import '../gen/colors.gen.dart';
 import 'navigation_service.dart';
 
 extension Loader on Future {
@@ -11,7 +11,7 @@ extension Loader on Future {
     showDialog(
       context: NavigationService.context,
       barrierColor: AppColors.cF4F4F4,
-      builder: (context) => loadingIndicatorCircle(context: context),
+      builder: (context) => loadingIndicatorCircle(),
     );
 
     try {
@@ -68,7 +68,7 @@ extension Loader on Future {
   Future<dynamic> waitingForFutureWithoutBg() async {
     showDialog(
       context: NavigationService.context,
-      builder: (context) => loadingIndicatorCircle(context: context),
+      builder: (context) => loadingIndicatorCircle(),
     );
 
     try {
@@ -86,7 +86,7 @@ extension Loader on Future {
       showDialog(
         context: NavigationService.context,
         barrierColor: AppColors.cF4F4F4,
-        builder: (context) => loadingIndicatorCircle(context: context),
+        builder: (context) => loadingIndicatorCircle(),
       );
       bool result = await this;
       NavigationService.goBack;
@@ -165,4 +165,4 @@ extension Loader on Future {
     return retunValue;
   }
 }
- */
+

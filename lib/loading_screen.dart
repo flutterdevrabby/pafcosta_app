@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:pafcosta/navigation_screen.dart';
 import 'package:pafcosta/splash_screen.dart';
 import 'constants/app_constants.dart';
 import 'features/auth/presentation/sign_in/sign_in_screen.dart';
 import 'helpers/di.dart';
 import 'helpers/helper_methods.dart';
-import 'helpers/post_login.dart';
 import 'networks/dio/dio.dart';
 
 final class Loading extends StatefulWidget {
@@ -20,20 +20,17 @@ class _LoadingState extends State<Loading> {
   @override
   void initState() {
     loadInitialData();
-
     super.initState();
   }
 
   loadInitialData() async {
-    //AutoAppUpdateUtil.instance.checkAppUpdate();
     await setInitValue();
 
-    if (appData.read(kKeyIsLoggedIn)) {
+    bool isLoggedIn = appData.read(kKeyIsLoggedIn) ?? false;
+
+    if (isLoggedIn) {
       String token = appData.read(kKeyAccessToken);
       DioSingleton.instance.update(token);
-      performPostLoginActions();
-    } else {
-      //  NotificationService().cancelAllNotifications();
     }
     setState(() {
       _isLoading = false;
@@ -45,7 +42,8 @@ class _LoadingState extends State<Loading> {
     if (_isLoading) {
       return const SplashScreen();
     } else {
-      return const SignInScreen();
+      bool isLoggedIn = appData.read(kKeyIsLoggedIn) ?? false;
+      return isLoggedIn ? NavigationScreen(initialIndex: 2) : SignInScreen();
     }
   }
 }

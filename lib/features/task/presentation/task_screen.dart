@@ -1,6 +1,9 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:pafcosta/common_widgets/custom_appbar.dart';
+import 'package:pafcosta/constants/app_constants.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
 import 'package:pafcosta/features/home/widgets/custom_drawer_widget.dart';
 import 'package:pafcosta/helpers/navigation_service.dart';
@@ -10,6 +13,7 @@ import '../../../common_widgets/custom_button.dart';
 import '../../../common_widgets/custom_expandsion_tile_widget.dart';
 import '../../../gen/colors.gen.dart';
 import '../../../helpers/all_routes.dart';
+import '../../../helpers/di.dart';
 import '../widgets/earn_point_registration_widget.dart';
 import '../widgets/pending_task_widget.dart';
 
@@ -24,6 +28,7 @@ class _TaskScreenState extends State<TaskScreen> {
   double progress = 0.4; // From 0.0 to 1.0 (60% progress)
   @override
   Widget build(BuildContext context) {
+    log('mytoken : ${appData.read(kKeyToken)} ');
     return Scaffold(
       endDrawer: const CustomDrawerWidget(),
       appBar: CustomAppBar(title: 'Tarefas'),

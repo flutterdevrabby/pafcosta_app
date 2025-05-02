@@ -6,18 +6,21 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:pafcosta/common_widgets/custom_button.dart';
 import 'package:pafcosta/common_widgets/custom_text_form_field.dart';
+import 'package:pafcosta/common_widgets/loading_indicators.dart';
+import 'package:pafcosta/constants/app_constants.dart';
+import 'package:pafcosta/helpers/di.dart';
 import 'package:provider/provider.dart';
 
-import '../../../common_widgets/custom_alert_dialog.dart';
 import '../../../common_widgets/custom_appbar.dart';
 import '../../../common_widgets/media_picker_widget.dart';
 import '../../../constants/text_font_style.dart';
 import '../../../gen/assets.gen.dart';
 import '../../../gen/colors.gen.dart';
-import '../../../helpers/navigation_service.dart';
 import '../../../helpers/ui_helpers.dart';
+import '../../../networks/api_acess.dart';
 import '../../../provider/media_picker_provider.dart';
 import '../../home/widgets/custom_drawer_widget.dart';
+import '../data/model/get_social_post_model.dart';
 import '../widgets/social_news_tab_bar_widget.dart';
 import '../widgets/social_news_view_widget.dart';
 import '../widgets/video_player_widget.dart';
@@ -31,12 +34,21 @@ class SocialScreen extends StatefulWidget {
 
 class _SocialScreenState extends State<SocialScreen> {
   final TextEditingController _inputController = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    getSocailPostRxObj.getSocialPostRx();
+  }
+
   @override
   Widget build(BuildContext context) {
     final mediaProvider = Provider.of<MediaPickerProvider>(
       context,
       listen: false,
     );
+
+    log("Token : ${appData.read(kKeyAccessToken)}");
     return Scaffold(
       endDrawer: const CustomDrawerWidget(),
       appBar: CustomAppBar(
@@ -67,7 +79,6 @@ class _SocialScreenState extends State<SocialScreen> {
             UIHelper.verticalSpace(10.h),
 
             Container(
-              //  padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 15.h),
               decoration: ShapeDecoration(
                 shape: RoundedRectangleBorder(
                   side: BorderSide(width: 1.w, color: AppColors.c8F9098),
@@ -118,7 +129,7 @@ class _SocialScreenState extends State<SocialScreen> {
                               ),
                           itemBuilder: (_, index) {
                             var data = provider.mediaList[index];
-                           /*  if (mediaProvider.fileExtension == 'mp4') {
+                            /*  if (mediaProvider.fileExtension == 'mp4') {
                               return VideoPlayerWidget(
                                 fileVideoIndex: File(data.path),
                               );
@@ -227,7 +238,12 @@ class _SocialScreenState extends State<SocialScreen> {
             CustomButton(
               buttonName: 'Publicar',
               onPressed: () {
-                showCustomDialog(
+                //  log(mediaProvider.mediaList.map((e) => Text(e)).toList());
+
+                for (var e in mediaProvider.mediaList) {
+                  log(e.toString());
+                }
+                /*  showCustomDialog(
                   titleAlign: TextAlign.center,
                   subTitleAlign: TextAlign.justify,
                   context: context,
@@ -241,7 +257,7 @@ class _SocialScreenState extends State<SocialScreen> {
                   },
                   titleTextStyle: TextFontStyle.textStyle24cF1C400NunitoW700
                       .copyWith(color: AppColors.c28A745),
-                );
+                ); */
               },
               borderRadius: 15.r,
               side: BorderSide.none,
@@ -256,26 +272,37 @@ class _SocialScreenState extends State<SocialScreen> {
 
             UIHelper.verticalSpace(10.h),
 
-            ListView.builder(
-              shrinkWrap: true,
-              physics: NeverScrollableScrollPhysics(),
-              itemCount: 2,
-              itemBuilder: (_, index) {
-                return Padding(
-                  padding: EdgeInsets.symmetric(vertical: 20.h),
-                  child: SocialNewsViewWidget(
-                    index: index,
-                    image: Assets.images.avatar.path,
-                    name: 'Hélder Simões',
-                    desination: 'Colaborador',
-                    time: '09:35',
-                    description:
-                        'Mais uma formação concluída! Aprender e aplicar para um ambiente de trabalho mais seguro.',
-                    onboardImageList: Assets.images.userImage.path,
-                    favoriteText: '30',
-                    commentsText: '1',
-                  ),
-                );
+            StreamBuilder<GetSocialPostModel>(
+              stream: getSocailPostRxObj.getSocialPostRxStream,
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                  return loadingIndicatorCircle();
+                } else if (snapshot.hasData) {
+                  GetSocialPostModel models = snapshot.data!;
+                  return ListView.builder(
+                    shrinkWrap: true,
+                    physics: NeverScrollableScrollPhysics(),
+                    itemCount: 10,
+                    itemBuilder: (_, index) {
+                      return Padding(
+                        padding: EdgeInsets.symmetric(vertical: 20.h),
+                        child: SocialNewsViewWidget(
+                          index: index,
+                          authorPhoto: models.author?.avatar ?? '',
+                          name: models.author?.name ?? '',
+                          desination: 'Colaborador',
+                          time: '09:35',
+                          description: models.content ?? '',
+                          onboardImageList: models.images ?? [],
+                          likeCount: models.likes!,
+                          commentsCount: models.commentsCount!,
+                        ),
+                      );
+                    },
+                  );
+                } else {
+                  return const SizedBox.shrink();
+                }
               },
             ),
 

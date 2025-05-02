@@ -68,7 +68,7 @@ const String kEmail = 'email';
 const String kPassword = 'password';
 const String kMediaFile = 'media_files';
 const String kIsFav = 'IsFav';
-const String kKeyId = 'id';
+const String kKeyUserId = 'user_id';
 const String kKeyOtp = 'otp';
 const String kKeyAvatar = 'avatar';
 
@@ -121,6 +121,9 @@ const String kKeyproductID = 'productId';
 const String kKeyShopSlug = 'shop_slug';
 const String kKeyRestaurantID = 'productId';
 const String kKeyIsExploring = 'exploring';
+const String kKeyUserNiceName = 'user_nicename';
+const String kKeyUserDisplayName = 'user_display_name'; 
+
 //order statuses
 
 const List<String> kLanguagesKey = [
