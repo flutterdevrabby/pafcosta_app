@@ -1,9 +1,9 @@
-/* import 'dart:developer';
+import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:georgerazouki/gen/assets.gen.dart';
-import 'package:georgerazouki/gen/colors.gen.dart';
 import '../common_widgets/loading_indicators.dart';
+import '../gen/assets.gen.dart';
+import '../gen/colors.gen.dart';
 import 'navigation_service.dart';
 
 extension Loader on Future {
@@ -165,4 +165,4 @@ extension Loader on Future {
     return retunValue;
   }
 }
- */
+

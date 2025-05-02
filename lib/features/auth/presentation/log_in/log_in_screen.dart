@@ -6,6 +6,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:pafcosta/common_widgets/custom_button.dart';
 import 'package:pafcosta/gen/assets.gen.dart';
 import 'package:pafcosta/gen/colors.gen.dart';
+import 'package:pafcosta/helpers/loading_helper.dart';
 import 'package:pafcosta/provider/login_provider.dart';
 import 'package:provider/provider.dart';
 
@@ -16,6 +17,7 @@ import '../../../../constants/validator.dart';
 import '../../../../helpers/all_routes.dart';
 import '../../../../helpers/navigation_service.dart';
 import '../../../../helpers/ui_helpers.dart';
+import '../../../../networks/api_acess.dart';
 
 class LogInScreen extends StatefulWidget {
   const LogInScreen({super.key});
@@ -164,36 +166,50 @@ class _LogInScreenState extends State<LogInScreen> {
                       CustomButton(
                         buttonName: 'Iniciar sessão',
                         onPressed: () {
-                          // if (_formKey.currentState!.validate()) {}
-                          NavigationService.navigateToWithArgs(
-                            Routes.navigationBarScreen,
-                            {"index": 2},
-                          );
-                          showCustomDialog(
-                            subTitleAlign: TextAlign.justify,
-                            context: context,
-
-                            icon: Assets.icons.about,
-                            title: 'Tarefa Bónus do Dia!',
-                            subTitle:
-                                'Se hoje, completar a tarefa “Verificação diária dos Equipamentos de Proteção Individual (EPIs)” vale 2 pontos extra! Não perca a oportunidade de ganhar mais pontuação! ',
-
-                            button1Text: 'Ver tarefas',
-                            button2Text: 'Início',
-                            button1Action: () {
-                              //  NavigationService.goBack;
-                              NavigationService.navigateToWithArgs(
-                                Routes.navigationBarScreen,
-                                {"index": 0},
-                              );
-                            },
-                            button2Action: () {
-                              NavigationService.goBack;
-                            },
-                            titleTextStyle: TextFontStyle
-                                .textStyle24cF1C400NunitoW700
-                                .copyWith(color: AppColors.cF1C400),
-                          );
+                          if (_formKey.currentState!.validate()) {
+                            postLoginRxObj
+                                .postLoginRx(
+                                  username:
+                                      _emailController.text.trim().toString(),
+                                  password:
+                                      _passwordController.text
+                                          .trim()
+                                          .toString(),
+                                )
+                                .waitingForFutureWithoutBg()
+                                .then((success) {
+                                  if (success) {
+                                    NavigationService.navigateToWithArgs(
+                                      Routes.navigationBarScreen,
+                                      {"index": 2},
+                                    );
+                                    showCustomDialog(
+                                      subTitleAlign: TextAlign.justify,
+                                      // ignore: use_build_context_synchronously
+                                      context: context,
+                                      icon: Assets.icons.about,
+                                      title: 'Tarefa Bónus do Dia!',
+                                      subTitle:
+                                          'Se hoje, completar a tarefa “Verificação diária dos Equipamentos de Proteção Individual (EPIs)” vale 2 pontos extra! Não perca a oportunidade de ganhar mais pontuação! ',
+                                      button1Text: 'Ver tarefas',
+                                      button2Text: 'Início',
+                                      button1Action: () {
+                                        NavigationService.navigateToWithArgs(
+                                          Routes.navigationBarScreen,
+                                          {"index": 0},
+                                        );
+                                      },
+                                      button2Action: () {
+                                        //Home Screen back
+                                        NavigationService.goBack;
+                                      },
+                                      titleTextStyle: TextFontStyle
+                                          .textStyle24cF1C400NunitoW700
+                                          .copyWith(color: AppColors.cF1C400),
+                                    );
+                                  }
+                                });
+                          }
                         },
                         color: AppColors.cF1C400,
                         side: BorderSide.none,

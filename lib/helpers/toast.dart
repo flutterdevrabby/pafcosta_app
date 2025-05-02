@@ -30,3 +30,23 @@ final class ToastUtil {
    }
  }
  */
+
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+final class ToastUtil {
+  ToastUtil._();
+  static SnackbarController showShortToast({
+    required String title,
+    required String message,
+  }) {
+    return Get.snackbar(
+      title,
+      message,
+      duration: Duration(seconds: 2),
+      forwardAnimationCurve: Curves.ease,
+      snackPosition: SnackPosition.TOP,
+      snackStyle: SnackStyle.FLOATING,
+    );
+  }
+}
