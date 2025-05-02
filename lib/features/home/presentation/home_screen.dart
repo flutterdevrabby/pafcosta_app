@@ -6,8 +6,10 @@ import 'package:pafcosta/constants/text_font_style.dart';
 import 'package:pafcosta/helpers/all_routes.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
+import '../../../constants/app_constants.dart';
 import '../../../gen/assets.gen.dart';
 import '../../../gen/colors.gen.dart';
+import '../../../helpers/di.dart';
 import '../../../helpers/navigation_service.dart';
 import '../../../helpers/ui_helpers.dart';
 import '../widgets/custom_drawer_widget.dart';
@@ -74,18 +76,23 @@ class _HomeScreenState extends State<HomeScreen> {
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: 15.w),
                     child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-
+                      crossAxisAlignment: CrossAxisAlignment.start,         
                       spacing: 5.h,
                       children: [
                         Text(
-                          'Olá, João',
+                       // 'Olá, João',
+                          appData.read(kKeyUserDisplayName),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                           style: TextFontStyle.textStyle32c101820Nunitow700
                               .copyWith(color: AppColors.c000000),
                         ),
                         Text(
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                           ' Venha acumular mais pontos',
-                          style: TextFontStyle.textStyle18c000000NunitoSansW700
+                          style: TextFontStyle
+                              .textStyle18c000000NunitoSansW700
                               .copyWith(
                                 color: AppColors.c000000,
                                 fontWeight: FontWeight.w400,

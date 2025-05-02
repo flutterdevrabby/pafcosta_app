@@ -5,6 +5,7 @@ import '../common_widgets/custom_snakbar.dart';
 import '../helpers/navigation_service.dart';
 
 class MediaPickerProvider extends ChangeNotifier {
+
   List<XFile> mediaList = [];
 
   final ImagePicker picker = ImagePicker();
@@ -21,7 +22,7 @@ class MediaPickerProvider extends ChangeNotifier {
           fileExtension == 'jpeg' ||
           fileExtension == 'png') {
         mediaList.add(photo);
-        notifyListeners();
+       
       } else {
         showSnakBar(
           title: 'Invalid File',
@@ -31,7 +32,7 @@ class MediaPickerProvider extends ChangeNotifier {
     } else {
       showSnakBar(title: 'Oops', message: 'You did not capture an image.');
     }
-
+      notifyListeners();
     NavigationService.goBack();
   }
 

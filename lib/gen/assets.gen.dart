@@ -166,6 +166,10 @@ class $AssetsImagesGen {
   AssetGenImage get loginBackgroundImage =>
       const AssetGenImage('assets/images/login_background_image.png');
 
+  /// File path: assets/images/no_image_available.png
+  AssetGenImage get noImageAvailable =>
+      const AssetGenImage('assets/images/no_image_available.png');
+
   /// File path: assets/images/userImage.png
   AssetGenImage get userImage =>
       const AssetGenImage('assets/images/userImage.png');
@@ -183,6 +187,7 @@ class $AssetsImagesGen {
     avatar,
     bronze,
     loginBackgroundImage,
+    noImageAvailable,
     userImage,
     userImage2,
     userProfile,
@@ -294,23 +299,12 @@ class $AssetsLottieGen {
   ];
 }
 
-class $AssetsVideosGen {
-  const $AssetsVideosGen();
-
-  /// File path: assets/videos/bee.mp4
-  String get bee => 'assets/videos/bee.mp4';
-
-  /// List of all assets
-  List<String> get values => [bee];
-}
-
 class Assets {
   const Assets._();
 
   static const $AssetsIconsGen icons = $AssetsIconsGen();
   static const $AssetsImagesGen images = $AssetsImagesGen();
   static const $AssetsLottieGen lottie = $AssetsLottieGen();
-  static const $AssetsVideosGen videos = $AssetsVideosGen();
 }
 
 class AssetGenImage {

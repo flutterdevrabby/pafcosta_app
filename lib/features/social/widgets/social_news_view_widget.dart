@@ -2,6 +2,7 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:pafcosta/common_widgets/custom_cached_network_image.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
 import 'package:pafcosta/gen/assets.gen.dart';
 import 'package:pafcosta/helpers/navigation_service.dart';
@@ -14,26 +15,26 @@ import '../../../helpers/all_routes.dart';
 import '../../../provider/social_news_view_provider.dart';
 
 class SocialNewsViewWidget extends StatefulWidget {
-  final String image;
+  final String authorPhoto;
   final String name;
   final String time;
   final String desination;
   final String description;
-  final String onboardImageList;
-  final String favoriteText;
-  final String commentsText;
+  final List<String>? onboardImageList;
+  final int likeCount;
+  final int commentsCount;
   final int index;
 
   const SocialNewsViewWidget({
     super.key,
-    required this.image,
+    required this.authorPhoto,
     required this.name,
     required this.time,
     required this.desination,
     required this.description,
     required this.onboardImageList,
-    required this.favoriteText,
-    required this.commentsText,
+    required this.likeCount,
+    required this.commentsCount,
     required this.index,
   });
 
@@ -68,18 +69,24 @@ class _SocialNewsViewWidgetState extends State<SocialNewsViewWidget> {
           Row(
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
-              //User Image
-              Container(
+              //Author Image
+
+              CustomCachedNetworkImage(
+                imageUrl: widget.authorPhoto,
+               width: 35.w,
+                height: 35.h,
+                 ),
+             /*  Container(
                 width: 35.w,
                 height: 35.h,
                 decoration: ShapeDecoration(
                   image: DecorationImage(
-                    image: AssetImage(widget.image),
+                    image: AssetImage(widget.authorPhoto),
                     fit: BoxFit.cover,
                   ),
                   shape: OvalBorder(),
                 ),
-              ),
+              ), */
 
               UIHelper.horizontalSpace(10.w),
 
@@ -116,15 +123,16 @@ class _SocialNewsViewWidgetState extends State<SocialNewsViewWidget> {
           ),
           UIHelper.verticalSpace(10.h),
           CarouselSlider.builder(
-            itemCount: 3,
+            itemCount: widget.onboardImageList?.length,
             carouselController: _carouselController,
             itemBuilder: (_, itemIndex, pageViewIndex) {
+              final onboardImageItem =  widget.onboardImageList?[itemIndex];
               return Container(
                 width: 1.sw,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(20.r),
                   image: DecorationImage(
-                    image: AssetImage(widget.onboardImageList),
+                    image: AssetImage(onboardImageItem.toString()),
                     fit: BoxFit.cover,
                   ),
                 ),
@@ -184,7 +192,7 @@ class _SocialNewsViewWidgetState extends State<SocialNewsViewWidget> {
 
                   UIHelper.horizontalSpace(2.w),
                   Text(
-                    widget.favoriteText,
+                    widget.likeCount.toString(),
                     style: TextFontStyle.textStyle15c000000NunitoW400,
                   ),
 
@@ -193,7 +201,7 @@ class _SocialNewsViewWidgetState extends State<SocialNewsViewWidget> {
                   InkWell(
                     onTap: () {
                       Map<String, dynamic> userData = {
-                        'userImage': widget.image,
+                        'userImage': widget.authorPhoto,
                         'name': widget.name,
                         'desigination': widget.desination,
                         'description': widget.description,
@@ -214,7 +222,7 @@ class _SocialNewsViewWidgetState extends State<SocialNewsViewWidget> {
                   ),
                   UIHelper.horizontalSpace(2.w),
                   Text(
-                    widget.commentsText,
+                    widget.commentsCount.toString(),
                     style: TextFontStyle.textStyle15c000000NunitoW400,
                   ),
 

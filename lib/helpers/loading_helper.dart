@@ -11,7 +11,7 @@ extension Loader on Future {
     showDialog(
       context: NavigationService.context,
       barrierColor: AppColors.cF4F4F4,
-      builder: (context) => loadingIndicatorCircle(context: context),
+      builder: (context) => loadingIndicatorCircle(),
     );
 
     try {
@@ -68,7 +68,7 @@ extension Loader on Future {
   Future<dynamic> waitingForFutureWithoutBg() async {
     showDialog(
       context: NavigationService.context,
-      builder: (context) => loadingIndicatorCircle(context: context),
+      builder: (context) => loadingIndicatorCircle(),
     );
 
     try {
@@ -86,7 +86,7 @@ extension Loader on Future {
       showDialog(
         context: NavigationService.context,
         barrierColor: AppColors.cF4F4F4,
-        builder: (context) => loadingIndicatorCircle(context: context),
+        builder: (context) => loadingIndicatorCircle(),
       );
       bool result = await this;
       NavigationService.goBack;

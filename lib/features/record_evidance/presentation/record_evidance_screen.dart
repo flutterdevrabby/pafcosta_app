@@ -5,11 +5,8 @@ import 'package:flutter_svg/svg.dart';
 import 'package:pafcosta/common_widgets/custom_text_form_field.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
 import 'package:pafcosta/gen/assets.gen.dart';
-import 'package:pafcosta/helpers/all_routes.dart';
-import 'package:pafcosta/helpers/navigation_service.dart';
 import 'package:pafcosta/helpers/ui_helpers.dart';
 
-import '../../../common_widgets/custom_alert_dialog.dart';
 import '../../../common_widgets/custom_appbar.dart';
 import '../../../common_widgets/custom_button.dart';
 import '../../../common_widgets/custom_drop_down_widget.dart';
@@ -26,8 +23,8 @@ class RecordEvidanceScreen extends StatefulWidget {
 }
 
 class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
-  final TextEditingController breveController = TextEditingController();
-  final TextEditingController nomeController = TextEditingController();
+  final TextEditingController _breveController = TextEditingController();
+  final TextEditingController _nomeController = TextEditingController();
 
   bool isChecked = false;
 
@@ -41,7 +38,7 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
   final List<String> _dropDownItems = ['Item 1', 'Item 2', 'Item 3', 'Item 4'];
   @override
   Widget build(BuildContext context) {
-  //  final provider = Provider.of<MediaPickerProvider>(context);
+    //  final provider = Provider.of<MediaPickerProvider>(context);
     return Scaffold(
       endDrawer: const CustomDrawerWidget(),
       appBar: CustomAppBar(
@@ -90,7 +87,7 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
             CustomTextFormField(
               hintText: 'Breve descrição da situação que ocorreu',
               hintStyle: TextFontStyle.textStyle15cB4B6B4NunitoSansw400,
-              controller: breveController,
+              controller: _breveController,
             ),
             UIHelper.verticalSpace(20.h),
 
@@ -103,9 +100,8 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
             CustomTextFormField(
               hintText: 'Equipa a que pretence',
               hintStyle: TextFontStyle.textStyle15cB4B6B4NunitoSansw400,
-
               onTap: () {},
-              controller: nomeController,
+              controller: _nomeController,
               maxLines: 4,
             ),
             UIHelper.verticalSpace(20.h),
@@ -132,9 +128,9 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
                             return MediaPickerWidget(
                               onTap: (int index) {
                                 if (index == 0) {
-                                //  provider.openCamera(context);
+                                  // provider.openCamera(context);
                                 } else if (index == 1) {
-                                //  provider.openGallery();
+                                  // provider.openGallery();
                                 }
                               },
                             );
@@ -165,7 +161,7 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
             ),
             UIHelper.verticalSpace(20.h),
 
-        /*     Consumer<MediaPickerProvider>(
+            /*     Consumer<MediaPickerProvider>(
               builder: (context, mediaProvider, child) {
                 if (mediaProvider.selectedMediaFile == null) {
                   return SizedBox();
@@ -181,7 +177,6 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
                 );
               },
             ), */
-
             MediaProgressWidget(
               icon: Assets.icons.imageFile,
               fileName: 'image 1', // file.path.split('/').last,
@@ -258,33 +253,52 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
             CustomButton(
               buttonName: 'Enviar',
               onPressed: () {
-                showCustomDialog(
-                  button1Action: () {
-                    NavigationService.navigateToWithArgs(
-                      Routes.navigationBarScreen,
-                      {"index": 0},
-                    );
-                  },
-                  button2Action: () {
-                    NavigationService.navigateToWithArgs(
-                      Routes.navigationBarScreen,
-                      {"index": 2},
-                    );
-                  },
-                  context: context,
 
-                  titleAlign: TextAlign.center,
-                  subTitleAlign: TextAlign.justify,
-                  icon: Assets.icons.checkCircleGreenBg,
-                  title: 'Evidência registada com sucesso!',
-                  button1Text: 'Tarefas',
-                  button2Text: 'Início',
-                  titleTextStyle: TextFontStyle.textStyle24cF1C400NunitoW700
-                      .copyWith(color: AppColors.c28A745, fontSize: 20.sp),
+          
+              /*   postSubmitTaskModelObj
+                    .postSubmitTaskRx(
+                      taskId: taskId,
+                      teamName: teamName,
+                      description: description,
+                      attachments: attachments,
+                    )
+                    .waitingForFutureWithoutBg()
+                    .then((success) {
+                      if (success) {
+                        showCustomDialog(
+                          button1Action: () {
+                            NavigationService.navigateToWithArgs(
+                              Routes.navigationBarScreen,
+                              {"index": 0},
+                            );
+                          },
+                          button2Action: () {
+                            NavigationService.navigateToWithArgs(
+                              Routes.navigationBarScreen,
+                              {"index": 2},
+                            );
+                          },
+                          // ignore: use_build_context_synchronously
+                          context: context,
 
-                  subTitle:
-                      'A sua evidência foi enviada para validação. Após aprovação, ganhará os respetivos pontos conforme a tarefa registada. Obrigado por contribuir para a segurança!',
-                );
+                          titleAlign: TextAlign.center,
+                          subTitleAlign: TextAlign.justify,
+                          icon: Assets.icons.checkCircleGreenBg,
+                          title: 'Evidência registada com sucesso!',
+                          button1Text: 'Tarefas',
+                          button2Text: 'Início',
+                          titleTextStyle: TextFontStyle
+                              .textStyle24cF1C400NunitoW700
+                              .copyWith(
+                                color: AppColors.c28A745,
+                                fontSize: 20.sp,
+                              ),
+
+                          subTitle:
+                              'A sua evidência foi enviada para validação. Após aprovação, ganhará os respetivos pontos conforme a tarefa registada. Obrigado por contribuir para a segurança!',
+                        );
+                      }
+                    }); */
               },
               color: AppColors.cF1C400,
               side: BorderSide.none,

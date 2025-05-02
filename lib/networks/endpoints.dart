@@ -26,6 +26,15 @@ final class Endpoints {
   //Authentication Section
   static String logIn() => "/wp-json/rdo-jwt-auth/v1/token";
 
+
+
+
+  //Socail Bottom Bar
+  static String socailPost() => "/wp-json/rdo-task-points/v1/social-posts";
+
+
+  static String taskPost() => "/wp-json/rdo-task-points/v1/submit-task";
+
   /* // static String pro({required int categoryId}) => "/api/providers?category_id=$categoryId";
   static String providers({
     int? categoryId,
