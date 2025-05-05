@@ -278,24 +278,26 @@ class _SocialScreenState extends State<SocialScreen> {
                 if (snapshot.connectionState == ConnectionState.waiting) {
                   return loadingIndicatorCircle();
                 } else if (snapshot.hasData) {
-                  GetSocialPostModel models = snapshot.data!;
+                
+                  List<GetSocialPostModel> modelList = [];
                   return ListView.builder(
                     shrinkWrap: true,
                     physics: NeverScrollableScrollPhysics(),
-                    itemCount: 10,
+                    itemCount: modelList.length,
                     itemBuilder: (_, index) {
+                      var dataItem = modelList[index];
                       return Padding(
                         padding: EdgeInsets.symmetric(vertical: 20.h),
                         child: SocialNewsViewWidget(
                           index: index,
-                          authorPhoto: models.author?.avatar ?? '',
-                          name: models.author?.name ?? '',
+                          authorPhoto: dataItem.author?.avatar ?? '',
+                          name: dataItem.author?.name ?? '',
                           desination: 'Colaborador',
                           time: '09:35',
-                          description: models.content ?? '',
-                          onboardImageList: models.images ?? [],
-                          likeCount: models.likes!,
-                          commentsCount: models.commentsCount!,
+                          description: dataItem.content ?? '',
+                          onboardImageList: dataItem.images ?? [],
+                          likeCount: dataItem.likes!,
+                          commentsCount: dataItem.commentsCount!,
                         ),
                       );
                     },
