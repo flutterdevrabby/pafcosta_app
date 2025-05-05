@@ -1,6 +1,10 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:pafcosta/navigation_screen.dart';
+import 'package:pafcosta/networks/api_acess.dart';
 import 'package:pafcosta/splash_screen.dart';
+
 import 'constants/app_constants.dart';
 import 'features/auth/presentation/sign_in/sign_in_screen.dart';
 import 'helpers/di.dart';
@@ -30,6 +34,8 @@ class _LoadingState extends State<Loading> {
 
     if (isLoggedIn) {
       String token = appData.read(kKeyAccessToken);
+      log("Token is =====================> $token");
+       getSocailPostRxObj.getSocialPostRx();
       DioSingleton.instance.update(token);
     }
     setState(() {

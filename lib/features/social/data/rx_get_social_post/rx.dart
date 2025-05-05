@@ -1,6 +1,8 @@
 import 'dart:developer';
+
 import 'package:dio/dio.dart';
 import 'package:rxdart/rxdart.dart';
+
 import '../../../../helpers/toast.dart';
 import '../../../../networks/rx_base.dart';
 import '../model/get_social_post_model.dart';
@@ -24,11 +26,6 @@ final class GetSocailPostRx extends RxResponseInt<GetSocialPostModel> {
     }
   }
 
- @override
-  handleSuccessWithReturn(GetSocialPostModel data) {
-    dataFetcher.sink.add(data);
-    return true;
-  }
   @override
   handleErrorWithReturn(dynamic error) {
     if (error is DioException) {
@@ -40,7 +37,7 @@ final class GetSocailPostRx extends RxResponseInt<GetSocialPostModel> {
       } else {
         ToastUtil.showShortToast(
           title: 'Warning 2',
-          message: error.response!.data["error"],
+          message: error.response!.data["message"],
         );
       }
     }
