@@ -1,9 +1,9 @@
-class MediaFileModel {
+class SocialMediaFileModel {
   final String fileExtension;
   final double sizeInMB;
   final String fileName;
 
-  MediaFileModel({
+  SocialMediaFileModel({
     required this.fileExtension,
     required this.sizeInMB,
     required this.fileName,

@@ -5,7 +5,7 @@ import 'package:linear_progress_bar/linear_progress_bar.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
 import 'package:pafcosta/gen/assets.gen.dart';
 import 'package:pafcosta/helpers/ui_helpers.dart';
-import 'package:pafcosta/provider/media_picker_provider.dart';
+import 'package:pafcosta/provider/record_evidance_media_provider.dart';
 
 import '../gen/colors.gen.dart';
 
@@ -14,7 +14,7 @@ class MediaProgressWidget extends StatelessWidget {
   final String fileName;
   final String fileSize;
   final int progressPercentage;
-  final MediaPickerProvider mediaPickerProvider;
+  final RecordEvidanceMediaProvider mediaPickerProvider;
   final int index;
 
   const MediaProgressWidget({

@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:pafcosta/features/record_evidance/model/media_file_model.dart';
+import 'package:pafcosta/features/record_evidance/model/record_media__model.dart';
 import 'package:pafcosta/helpers/navigation_service.dart';
 
 import '../helpers/toast.dart';
 
-class MediaPickerProvider extends ChangeNotifier {
+class RecordEvidanceMediaProvider extends ChangeNotifier {
   // List of Item
-  final List<MediaFileModel> mediaList = [];
+  final List<RecordEvidanceMediaFileModel> mediaList = [];
 
   final ImagePicker picker = ImagePicker();
 
@@ -50,14 +50,14 @@ class MediaPickerProvider extends ChangeNotifier {
 
       if (_isDuplicate(file.name)) {
         ToastUtil.showShortToast(
-          title: 'Duplicate File',
+          title: 'Already Selected',
           message: '${file.name} has already been selected.',
         );
         return;
       }
 
       mediaList.add(
-        MediaFileModel(
+        RecordEvidanceMediaFileModel(
           fileExtension: fileExtension,
           sizeInMB: fileSizeInMB,
           fileName: file.name,
@@ -121,7 +121,7 @@ class MediaPickerProvider extends ChangeNotifier {
           }
 
           mediaList.add(
-            MediaFileModel(
+            RecordEvidanceMediaFileModel(
               fileExtension: fileExtension,
               sizeInMB: fileSizeInMB,
               fileName: file.name,

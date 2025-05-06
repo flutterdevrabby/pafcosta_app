@@ -3,6 +3,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:pafcosta/common_widgets/custom_appbar.dart';
 import 'package:pafcosta/helpers/ui_helpers.dart';
+
+import '../../../common_widgets/custom_body_text_widget.dart';
 import '../../../common_widgets/custom_button.dart';
 import '../../../constants/text_font_style.dart';
 import '../../../gen/assets.gen.dart';
@@ -33,14 +35,12 @@ class _EvolutionScreenState extends State<EvolutionScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            UIHelper.verticalSpace(10.h),
-            Text('Evolução', style: TextFontStyle.textStyle24c101820NunitoW700),
-            UIHelper.verticalSpace(5.h),
-            Text(
-              'Acompanhe o seu progresso e veja o que falta para alcançar o próximo patamar.',
-              style: TextFontStyle.textStyle15c101820NunitoSansW400,
+            // Body Text
+            CustomBodyTextWidget(
+              titleText: 'Evolução',
+              subTitleText:
+                  'Acompanhe o seu progresso e veja o que falta para alcançar o próximo patamar.',
             ),
-            UIHelper.verticalSpace(20.h),
 
             // Peroid Selected Widget
             EvoluationTabBarWidget(),

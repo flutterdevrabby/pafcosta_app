@@ -1,5 +1,5 @@
 import 'dart:developer';
-
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -9,21 +9,25 @@ import 'package:pafcosta/common_widgets/custom_text_form_field.dart';
 import 'package:pafcosta/common_widgets/loading_indicators.dart';
 import 'package:pafcosta/constants/app_constants.dart';
 import 'package:pafcosta/helpers/di.dart';
+import 'package:pafcosta/provider/social_media_provider.dart';
 import 'package:provider/provider.dart';
 
+import '../../../common_widgets/custom_alert_dialog.dart';
 import '../../../common_widgets/custom_appbar.dart';
+import '../../../common_widgets/custom_body_text_widget.dart';
 import '../../../common_widgets/media_picker_widget.dart';
 import '../../../constants/text_font_style.dart';
 import '../../../gen/assets.gen.dart';
 import '../../../gen/colors.gen.dart';
+import '../../../helpers/navigation_service.dart';
 import '../../../helpers/ui_helpers.dart';
 import '../../../networks/api_acess.dart';
-import '../../../provider/media_picker_provider.dart';
+import '../../../provider/record_evidance_media_provider.dart';
 import '../../home/widgets/custom_drawer_widget.dart';
 import '../data/model/get_social_post_model.dart';
 import '../widgets/social_news_tab_bar_widget.dart';
 import '../widgets/social_news_view_widget.dart';
-
+import '../widgets/video_player_widget.dart';
 
 class SocialScreen extends StatefulWidget {
   const SocialScreen({super.key});
@@ -38,12 +42,12 @@ class _SocialScreenState extends State<SocialScreen> {
   @override
   void initState() {
     super.initState();
-    getSocailPostRxObj.getSocialPostRx();
+    //  getSocailPostRxObj.getSocialPostRx();
   }
 
   @override
   Widget build(BuildContext context) {
-    final mediaProvider = Provider.of<MediaPickerProvider>(
+    final mediaProvider = Provider.of<RecordEvidanceMediaProvider>(
       context,
       listen: false,
     );
@@ -55,22 +59,18 @@ class _SocialScreenState extends State<SocialScreen> {
         title: 'Rede Social R3E',
         automaticallyImplyLeading: false,
       ),
-
       body: SingleChildScrollView(
         padding: EdgeInsets.symmetric(horizontal: 15.w),
         physics: ClampingScrollPhysics(),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-
           children: [
-            UIHelper.verticalSpace(10.h),
-            Text('Social', style: TextFontStyle.textStyle24c101820NunitoW700),
-            UIHelper.verticalSpace(5.h),
-            Text(
-              'Partilhe boas práticas, aprenda com os colegas e fique a par das iniciativas da empresa.',
-              style: TextFontStyle.textStyle15c101820NunitoSansW400,
+            // Body Text 
+            CustomBodyTextWidget(
+              titleText: 'Social',
+              subTitleText:
+                  'Partilhe boas práticas, aprenda com os colegas e fique a par das iniciativas da empresa.',
             ),
-            UIHelper.verticalSpace(20.h),
 
             Text(
               'Criar publicação',
@@ -107,7 +107,7 @@ class _SocialScreenState extends State<SocialScreen> {
                   ///
                   UIHelper.verticalSpace(10.h),
 
-               /*    Consumer<MediaPickerProvider>(
+                  Consumer<SocialMediaProvider>(
                     builder: (context, provider, child) {
                       double screenWidth = 1.sw;
                       double itemWidth = 180.w;
@@ -129,15 +129,13 @@ class _SocialScreenState extends State<SocialScreen> {
                               ),
                           itemBuilder: (_, index) {
                             var data = provider.mediaList[index];
-                            /*  if (mediaProvider.fileExtension == 'mp4') {
-                              return VideoPlayerWidget(
-                                fileVideoIndex: File(data.path),
-                              );
-                            } */
+
+                            var fileExtension =
+                                data.path.split('.').last.toLowerCase();
                             return Stack(
                               clipBehavior: Clip.none,
                               children: [
-                                mediaProvider.fileExtension == 'mp4'
+                                fileExtension == 'mp4'
                                     ? ClipRRect(
                                       borderRadius: BorderRadius.circular(15.r),
                                       child: VideoPlayerWidget(
@@ -173,7 +171,7 @@ class _SocialScreenState extends State<SocialScreen> {
                         ),
                       );
                     },
-                  ), */
+                  ),
 
                   UIHelper.verticalSpace(10.h),
 
@@ -191,8 +189,7 @@ class _SocialScreenState extends State<SocialScreen> {
                           return MediaPickerWidget(
                             onTap: (int index) {
                               if (index == 0) {
-                                
-                                mediaProvider.galleryImage();
+                                mediaProvider.captureImage();
                               } else if (index == 1) {
                                 mediaProvider.galleryImage();
                               }
@@ -233,13 +230,8 @@ class _SocialScreenState extends State<SocialScreen> {
 
             CustomButton(
               buttonName: 'Publicar',
-              onPressed: () {
-                //  log(mediaProvider.mediaList.map((e) => Text(e)).toList());
-
-                for (var e in mediaProvider.mediaList) {
-                  log(e.toString());
-                }
-                /*  showCustomDialog(
+              onPressed: () async {
+                await showCustomDialog(
                   titleAlign: TextAlign.center,
                   subTitleAlign: TextAlign.justify,
                   context: context,
@@ -253,11 +245,10 @@ class _SocialScreenState extends State<SocialScreen> {
                   },
                   titleTextStyle: TextFontStyle.textStyle24cF1C400NunitoW700
                       .copyWith(color: AppColors.c28A745),
-                ); */
+                );
               },
               borderRadius: 15.r,
               side: BorderSide.none,
-
               color: AppColors.cF1C400,
               textStyle: TextFontStyle.textStyle16c101820NunitoW800,
             ),

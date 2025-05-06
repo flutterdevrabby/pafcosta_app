@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:pafcosta/common_widgets/custom_appbar.dart';
 import 'package:pafcosta/common_widgets/custom_button.dart';
 
+import '../../../common_widgets/custom_body_text_widget.dart';
 import '../../../constants/text_font_style.dart';
 import '../../../gen/assets.gen.dart';
 import '../../../gen/colors.gen.dart';
@@ -30,14 +31,14 @@ class _RankingScreenState extends State<RankingScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            UIHelper.verticalSpace(10.h),
-            Text('Ranking', style: TextFontStyle.textStyle24c101820NunitoW700),
-            UIHelper.verticalSpace(5.h),
-            Text(
-              'Veja a sua posição no ranking e continue a acumular pontos.',
-              style: TextFontStyle.textStyle15c101820NunitoSansW400,
+
+             // Body Text
+            CustomBodyTextWidget(
+              titleText: 'Ranking',
+              subTitleText:
+                  'Veja a sua posição no ranking e continue a acumular pontos.',
             ),
-            UIHelper.verticalSpace(20.h),
+         
 
             Container(
               width: 1.sw,

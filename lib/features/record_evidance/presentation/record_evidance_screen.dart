@@ -6,7 +6,7 @@ import 'package:pafcosta/common_widgets/custom_text_form_field.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
 import 'package:pafcosta/gen/assets.gen.dart';
 import 'package:pafcosta/helpers/ui_helpers.dart';
-import 'package:pafcosta/provider/media_picker_provider.dart';
+import 'package:pafcosta/provider/record_evidance_media_provider.dart';
 import 'package:provider/provider.dart';
 
 import '../../../common_widgets/custom_appbar.dart';
@@ -40,7 +40,7 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
   final List<String> _dropDownItems = ['Item 1', 'Item 2', 'Item 3', 'Item 4'];
   @override
   Widget build(BuildContext context) {
-    final provider = Provider.of<MediaPickerProvider>(context);
+    final provider = Provider.of<RecordEvidanceMediaProvider>(context);
     return Scaffold(
       endDrawer: const CustomDrawerWidget(),
       appBar: CustomAppBar(
@@ -165,7 +165,7 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
             UIHelper.verticalSpace(20.h),
 
             // Image view  When User will selected from Gallery or Camera in UI.
-            Consumer<MediaPickerProvider>(
+            Consumer<RecordEvidanceMediaProvider>(
               builder: (context, mediaProvider, child) {
                 return ListView.builder(
                   shrinkWrap: true,

@@ -31,12 +31,12 @@ final class GetSocailPostRx extends RxResponseInt<GetSocialPostModel> {
     if (error is DioException) {
       if (error.response!.statusCode == 400) {
         ToastUtil.showShortToast(
-          title: 'Warning 1',
+          title: 'Warning',
           message: error.response!.data["error"],
         );
       } else {
         ToastUtil.showShortToast(
-          title: 'Warning 2',
+          title: 'Warning',
           message: error.response!.data["message"],
         );
       }

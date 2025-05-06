@@ -5,6 +5,7 @@ import 'package:pafcosta/helpers/all_routes.dart';
 import 'package:pafcosta/helpers/navigation_service.dart';
 
 import '../../../common_widgets/custom_appbar.dart';
+import '../../../common_widgets/custom_body_text_widget.dart';
 import '../../../constants/text_font_style.dart';
 import '../../../gen/assets.gen.dart';
 import '../../../gen/colors.gen.dart';
@@ -37,17 +38,11 @@ class MyProfileScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            UIHelper.verticalSpace(10.h),
-            Text(
-              'Meu perfil',
-              style: TextFontStyle.textStyle24c101820NunitoW700,
+            // Body Text
+            CustomBodyTextWidget(
+              titleText: 'Meu perfil',
+              subTitleText: 'Consulte as suas informações.',
             ),
-            UIHelper.verticalSpace(5.h),
-            Text(
-              'Consulte as suas informações.',
-              style: TextFontStyle.textStyle15c101820NunitoSansW400,
-            ),
-            UIHelper.verticalSpace(20.h),
 
             Row(
               spacing: 15.w,
