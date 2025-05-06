@@ -4,6 +4,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:pafcosta/gen/colors.gen.dart';
+import 'package:pafcosta/loading_screen.dart';
 import 'package:provider/provider.dart';
 
 import 'constants/custome_theme.dart';
@@ -12,7 +13,6 @@ import 'helpers/di.dart';
 import 'helpers/helper_methods.dart';
 import 'helpers/navigation_service.dart';
 import 'helpers/register_provider.dart';
-import 'loading_screen.dart';
 import 'networks/dio/dio.dart';
 
 void main() async {

@@ -9,6 +9,7 @@ import 'package:pafcosta/features/home/widgets/custom_drawer_widget.dart';
 import 'package:pafcosta/helpers/navigation_service.dart';
 import 'package:pafcosta/helpers/ui_helpers.dart';
 
+import '../../../common_widgets/custom_body_text_widget.dart';
 import '../../../common_widgets/custom_button.dart';
 import '../../../common_widgets/custom_expandsion_tile_widget.dart';
 import '../../../gen/colors.gen.dart';
@@ -38,17 +39,11 @@ class _TaskScreenState extends State<TaskScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            UIHelper.verticalSpace(10.h),
-            Text(
-              'Tarefas a realizar',
-              style: TextFontStyle.textStyle24c101820NunitoW700,
+            // Body Text
+            CustomBodyTextWidget(
+              titleText: 'Tarefas a realizar',
+              subTitleText: 'Registe tarefas para ganhar pontos.',
             ),
-            UIHelper.verticalSpace(5.h),
-            Text(
-              'Registe tarefas para ganhar pontos.',
-              style: TextFontStyle.textStyle15c101820NunitoSansW400,
-            ),
-            UIHelper.verticalSpace(20.h),
 
             //
             ListView.builder(

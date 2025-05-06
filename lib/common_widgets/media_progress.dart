@@ -5,6 +5,7 @@ import 'package:linear_progress_bar/linear_progress_bar.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
 import 'package:pafcosta/gen/assets.gen.dart';
 import 'package:pafcosta/helpers/ui_helpers.dart';
+import 'package:pafcosta/provider/record_evidance_media_provider.dart';
 
 import '../gen/colors.gen.dart';
 
@@ -13,6 +14,8 @@ class MediaProgressWidget extends StatelessWidget {
   final String fileName;
   final String fileSize;
   final int progressPercentage;
+  final RecordEvidanceMediaProvider mediaPickerProvider;
+  final int index;
 
   const MediaProgressWidget({
     super.key,
@@ -20,6 +23,8 @@ class MediaProgressWidget extends StatelessWidget {
     required this.fileName,
     required this.fileSize,
     required this.progressPercentage,
+    required this.mediaPickerProvider,
+    required this.index,
   });
 
   @override
@@ -60,12 +65,9 @@ class MediaProgressWidget extends StatelessWidget {
                     UIHelper.horizontalSpace(8.w),
                     InkWell(
                       onTap: () {
-                        /* final mediaProvider = Provider.of<MediaPickerProvider>(
-                          context,
-                          listen: false,
-                        ); */
+                       
 
-                        //  mediaProvider.selectedMediaFile == null;
+                       mediaPickerProvider.cleanMedia(index);
                       },
                       child: SvgPicture.asset(
                         Assets.icons.close,

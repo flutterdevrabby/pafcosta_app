@@ -14,9 +14,9 @@ class MediaPickerWidget extends StatefulWidget {
 
 class _MediaPickerWidgetState extends State<MediaPickerWidget> {
   final List<Map<String, dynamic>> _items = [
-    {'title': 'Camera', 'icon': Icons.camera},
+    {'title': 'Take a Photo', 'icon': Icons.camera},
 
-    {'title': 'Gallery', 'icon': Icons.photo},
+    {'title': 'Choose from Album', 'icon': Icons.photo},
   ];
 
   @override
