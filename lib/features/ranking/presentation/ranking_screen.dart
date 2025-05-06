@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:pafcosta/common_widgets/custom_appbar.dart';
-import 'package:pafcosta/common_widgets/custom_button.dart';
 
 import '../../../common_widgets/custom_body_text_widget.dart';
-import '../../../constants/text_font_style.dart';
 import '../../../gen/assets.gen.dart';
 import '../../../gen/colors.gen.dart';
 import '../../../helpers/ui_helpers.dart';
 import '../../home/widgets/custom_drawer_widget.dart';
 import '../widgets/chart_item_widget.dart';
+import '../widgets/pie_chart_widget.dart';
+import '../widgets/ranking_level_card_widget.dart';
 
 class RankingScreen extends StatefulWidget {
   const RankingScreen({super.key});
@@ -24,81 +24,31 @@ class _RankingScreenState extends State<RankingScreen> {
     return Scaffold(
       endDrawer: const CustomDrawerWidget(),
       appBar: CustomAppBar(title: 'Ranking', automaticallyImplyLeading: false),
-
       body: SingleChildScrollView(
         physics: BouncingScrollPhysics(),
         padding: EdgeInsets.symmetric(horizontal: 15.w),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
+       
 
-             // Body Text
+          children: [
+            // Body Text
             CustomBodyTextWidget(
               titleText: 'Ranking',
               subTitleText:
                   'Veja a sua posição no ranking e continue a acumular pontos.',
             ),
-         
 
-            Container(
-              width: 1.sw,
-              padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 15.h),
-              decoration: ShapeDecoration(
-                color: Colors.white,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(15.r),
-                ),
-                shadows: [
-                  BoxShadow(
-                    color: Color(0x0C000000),
-                    blurRadius: 13.r,
-                    offset: Offset(-3.w, 7.h),
-                  ),
-                ],
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                //    mainAxisSize: MainAxisSize.min,
-                children: [
-                  Image.asset(
-                    Assets.images.avatar.path,
-                    width: 80.w,
-                    height: 80.h,
-                    fit: BoxFit.cover,
-                  ),
-                  UIHelper.horizontalSpace(10.w),
-                  Column(
-                    spacing: 5.h,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'João Silva',
-                        style: TextFontStyle.textStyle15c101820NunitoW700,
-                      ),
-                      Text(
-                        'Patamar Bronze',
-                        style: TextFontStyle.textStyle15c101820NunitoSansW700,
-                      ),
-                      Text(
-                        '45 pontos',
-                        style: TextFontStyle.textStyle15c101820NunitoSansW700,
-                      ),
-                    ],
-                  ),
-                  Spacer(),
-                  CustomButton(
-                    borderRadius: 15.r,
-                    width: 90.w,
-                    height: 80.h,
-                    textStyle: TextFontStyle.textStyle15c101820NunitoW700,
-                    color: AppColors.cFFFFFF,
-                    side: BorderSide(color: AppColors.cF1C400, width: 1.w),
-                    buttonName: '  50º\nlugar',
-                    onPressed: () {},
-                  ),
-                ],
-              ),
+            // Ranking Level Card WIdget
+            RankingLevelCardWidget(
+              imageAvater: Assets.images.avatar.path,
+              name: 'João Silva',
+              level: 'Patamar Bronze',
+              points: '45 pontos',
             ),
+
+            /// Graph
+            PieChartWidget(),
+
             UIHelper.verticalSpace(20.h),
             ChartItemWidget(color: AppColors.cFFFFFF, label: 'Sem patamar'),
             UIHelper.verticalSpace(10.h),
@@ -116,6 +66,8 @@ class _RankingScreenState extends State<RankingScreen> {
               color: AppColors.cBD9B16,
               label: 'Patamar ouro, alcançar pelo menos 100 pontos',
             ),
+
+            UIHelper.verticalSpace(150.h),
           ],
         ),
       ),
