@@ -1,75 +1,141 @@
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:pafcosta/features/record_evidance/model/media_file_model.dart';
+import 'package:pafcosta/helpers/navigation_service.dart';
 
-import '../common_widgets/custom_snakbar.dart';
-import '../helpers/navigation_service.dart';
+import '../helpers/toast.dart';
 
 class MediaPickerProvider extends ChangeNotifier {
-
-  List<XFile> mediaList = [];
+  // List of Item
+  final List<MediaFileModel> mediaList = [];
 
   final ImagePicker picker = ImagePicker();
 
-  String? fileExtension;
-
-  Future<void> captureImage() async {
-    final XFile? photo = await picker.pickImage(source: ImageSource.camera);
-
-    if (photo != null) {
-      fileExtension = photo.path.split('.').last.toLowerCase();
-
-      if (fileExtension == 'jpg' ||
-          fileExtension == 'jpeg' ||
-          fileExtension == 'png') {
-        mediaList.add(photo);
-       
-      } else {
-        showSnakBar(
-          title: 'Invalid File',
-          message: 'Only JPG and PNG formats are allowed.',
-        );
-      }
-    } else {
-      showSnakBar(title: 'Oops', message: 'You did not capture an image.');
-    }
-      notifyListeners();
-    NavigationService.goBack();
+  // Check duplicate Item
+  bool _isDuplicate(String fileName) {
+    return mediaList.any((media) => media.fileName == fileName);
   }
 
+  //Capture a Photo
+  Future<void> captureImage() async {
+    final XFile? file = await picker.pickImage(source: ImageSource.camera);
+    if (file != null) {
+      final fileExtension = file.path.split('.').last.toLowerCase();
+      final fileSizeInBytes = await file.length();
+      final fileSizeInMB = fileSizeInBytes / (1024 * 1024);
+      final isValidFormat = [
+        'jpg',
+        'jpeg',
+        'png',
+        'mp4',
+      ].contains(fileExtension);
 
-  Future<void> galleryImage() async {
-    final List<XFile> medias = await picker.pickMultipleMedia();
-
-    if (medias.isNotEmpty) {
-      for (XFile file in medias) {
-        fileExtension = file.path.split('.').last.toLowerCase();
-        final fileSizeInBytes = await file.length();
-        final fileSizeInMB = fileSizeInBytes / (1024 * 1024);
-
-        if (['jpg', 'jpeg', 'png', 'mp4'].contains(fileExtension)) {
-          if (fileSizeInMB <= 100) {
-            mediaList.add(file);
-          } else {
-            showSnakBar(
-              title: 'File too large',
-              message:
-                  'File "${file.name}" is ${fileSizeInMB.toStringAsFixed(2)} MB. Max size is 100 MB.',
-            );
-          }
-        } else {
-          showSnakBar(
-            title: 'Invalid File',
-            message:
-                'File "${file.name}" is not supported. Only JPG, PNG, and MP4 formats are allowed.',
-          );
-        }
+      if (!isValidFormat) {
+        ToastUtil.showShortToast(
+          title: 'Invalid File',
+          message:
+              '${file.name} is not supported. Only JPG, PNG, and MP4 formats are allowed.',
+        );
+        return;
       }
 
+      if (fileSizeInMB > 100) {
+        ToastUtil.showShortToast(
+          title: 'File too large',
+          message:
+              '${file.name} is ${fileSizeInMB.toStringAsFixed(2)} MB. Max allowed is 100 MB.',
+        );
+        return;
+      }
+
+      if (_isDuplicate(file.name)) {
+        ToastUtil.showShortToast(
+          title: 'Duplicate File',
+          message: '${file.name} has already been selected.',
+        );
+        return;
+      }
+
+      mediaList.add(
+        MediaFileModel(
+          fileExtension: fileExtension,
+          sizeInMB: fileSizeInMB,
+          fileName: file.name,
+        ),
+      );
+
       notifyListeners();
-      NavigationService.goBack();
+      NavigationService.goBack;
     } else {
-      showSnakBar(title: 'Oops', message: 'No media selected from gallery.');
-      NavigationService.goBack();
+      ToastUtil.showShortToast(
+        title: 'No Item Seleted',
+        message: 'You have no capture any Image.',
+      );
+    }
+  }
+
+  // Picked Multiple Image and Videos
+  Future<void> galleryImage() async {
+    try {
+      final List<XFile> listMedia = await picker.pickMultipleMedia();
+
+      if (listMedia.isNotEmpty) {
+        //  bool anyAdded = false;
+
+        for (XFile file in listMedia) {
+          final fileExtension = file.path.split('.').last.toLowerCase();
+          final fileSizeInBytes = await file.length();
+          final fileSizeInMB = fileSizeInBytes / (1024 * 1024);
+
+          final isValidFormat = [
+            'jpg',
+            'jpeg',
+            'png',
+            'mp4',
+          ].contains(fileExtension);
+
+          if (!isValidFormat) {
+            ToastUtil.showShortToast(
+              title: 'Invalid File',
+              message:
+                  '${file.name} is not supported. Only JPG, PNG, and MP4 formats are allowed.',
+            );
+            continue;
+          }
+
+          if (fileSizeInMB > 100) {
+            ToastUtil.showShortToast(
+              title: 'File too large',
+              message:
+                  '${file.name} is ${fileSizeInMB.toStringAsFixed(2)} MB. Max allowed is 100 MB.',
+            );
+            continue;
+          }
+
+          if (_isDuplicate(file.name)) {
+            ToastUtil.showShortToast(
+              title: 'Already Selected',
+              message: '${file.name} has already been selected.',
+            );
+            continue;
+          }
+
+          mediaList.add(
+            MediaFileModel(
+              fileExtension: fileExtension,
+              sizeInMB: fileSizeInMB,
+              fileName: file.name,
+            ),
+          );
+        }
+        notifyListeners();
+        NavigationService.goBack;
+      }
+    } catch (e) {
+      ToastUtil.showShortToast(
+        title: 'Error',
+        message: 'Something went wrong: $e',
+      );
     }
   }
 

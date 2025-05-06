@@ -7,12 +7,13 @@ import 'package:pafcosta/gen/colors.gen.dart';
 import 'package:provider/provider.dart';
 
 import 'constants/custome_theme.dart';
+import 'features/record_evidance/presentation/record_evidance_screen.dart';
 import 'helpers/all_routes.dart';
 import 'helpers/di.dart';
 import 'helpers/helper_methods.dart';
 import 'helpers/navigation_service.dart';
 import 'helpers/register_provider.dart';
-import 'loading_screen.dart';
+
 import 'networks/dio/dio.dart';
 
 void main() async {
@@ -90,7 +91,7 @@ class UtillScreenMobile extends StatelessWidget {
 
             onGenerateRoute: RouteGenerator.generateRoute,
 
-            home: Loading(),
+            home: RecordEvidanceScreen(),
          
           ),
         );

@@ -1,5 +1,5 @@
 import 'dart:developer';
-import 'dart:io';
+
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -23,7 +23,7 @@ import '../../home/widgets/custom_drawer_widget.dart';
 import '../data/model/get_social_post_model.dart';
 import '../widgets/social_news_tab_bar_widget.dart';
 import '../widgets/social_news_view_widget.dart';
-import '../widgets/video_player_widget.dart';
+
 
 class SocialScreen extends StatefulWidget {
   const SocialScreen({super.key});
@@ -107,7 +107,7 @@ class _SocialScreenState extends State<SocialScreen> {
                   ///
                   UIHelper.verticalSpace(10.h),
 
-                  Consumer<MediaPickerProvider>(
+               /*    Consumer<MediaPickerProvider>(
                     builder: (context, provider, child) {
                       double screenWidth = 1.sw;
                       double itemWidth = 180.w;
@@ -173,7 +173,7 @@ class _SocialScreenState extends State<SocialScreen> {
                         ),
                       );
                     },
-                  ),
+                  ), */
 
                   UIHelper.verticalSpace(10.h),
 
@@ -191,12 +191,8 @@ class _SocialScreenState extends State<SocialScreen> {
                           return MediaPickerWidget(
                             onTap: (int index) {
                               if (index == 0) {
-                                final provider =
-                                    Provider.of<MediaPickerProvider>(
-                                      context,
-                                      listen: false,
-                                    );
-                                provider.captureImage();
+                                
+                                mediaProvider.galleryImage();
                               } else if (index == 1) {
                                 mediaProvider.galleryImage();
                               }
@@ -261,6 +257,7 @@ class _SocialScreenState extends State<SocialScreen> {
               },
               borderRadius: 15.r,
               side: BorderSide.none,
+
               color: AppColors.cF1C400,
               textStyle: TextFontStyle.textStyle16c101820NunitoW800,
             ),
@@ -278,26 +275,24 @@ class _SocialScreenState extends State<SocialScreen> {
                 if (snapshot.connectionState == ConnectionState.waiting) {
                   return loadingIndicatorCircle();
                 } else if (snapshot.hasData) {
-                
-                  List<GetSocialPostModel> modelList = [];
+                  GetSocialPostModel models = snapshot.data!;
                   return ListView.builder(
                     shrinkWrap: true,
                     physics: NeverScrollableScrollPhysics(),
-                    itemCount: modelList.length,
+                    itemCount: 10,
                     itemBuilder: (_, index) {
-                      var dataItem = modelList[index];
                       return Padding(
                         padding: EdgeInsets.symmetric(vertical: 20.h),
                         child: SocialNewsViewWidget(
                           index: index,
-                          authorPhoto: dataItem.author?.avatar ?? '',
-                          name: dataItem.author?.name ?? '',
+                          authorPhoto: models.author?.avatar ?? '',
+                          name: models.author?.name ?? '',
                           desination: 'Colaborador',
                           time: '09:35',
-                          description: dataItem.content ?? '',
-                          onboardImageList: dataItem.images ?? [],
-                          likeCount: dataItem.likes!,
-                          commentsCount: dataItem.commentsCount!,
+                          description: models.content ?? '',
+                          onboardImageList: models.images ?? [],
+                          likeCount: models.likes!,
+                          commentsCount: models.commentsCount!,
                         ),
                       );
                     },

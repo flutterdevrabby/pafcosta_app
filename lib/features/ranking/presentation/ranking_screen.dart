@@ -8,7 +8,7 @@ import '../../../gen/assets.gen.dart';
 import '../../../gen/colors.gen.dart';
 import '../../../helpers/ui_helpers.dart';
 import '../../home/widgets/custom_drawer_widget.dart';
-import '../widgets/chart_Item_widget.dart';
+import '../widgets/chart_item_widget.dart';
 
 class RankingScreen extends StatefulWidget {
   const RankingScreen({super.key});

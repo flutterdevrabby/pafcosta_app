@@ -6,6 +6,8 @@ import 'package:pafcosta/common_widgets/custom_text_form_field.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
 import 'package:pafcosta/gen/assets.gen.dart';
 import 'package:pafcosta/helpers/ui_helpers.dart';
+import 'package:pafcosta/provider/media_picker_provider.dart';
+import 'package:provider/provider.dart';
 
 import '../../../common_widgets/custom_appbar.dart';
 import '../../../common_widgets/custom_button.dart';
@@ -38,7 +40,7 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
   final List<String> _dropDownItems = ['Item 1', 'Item 2', 'Item 3', 'Item 4'];
   @override
   Widget build(BuildContext context) {
-    //  final provider = Provider.of<MediaPickerProvider>(context);
+    final provider = Provider.of<MediaPickerProvider>(context);
     return Scaffold(
       endDrawer: const CustomDrawerWidget(),
       appBar: CustomAppBar(
@@ -128,9 +130,10 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
                             return MediaPickerWidget(
                               onTap: (int index) {
                                 if (index == 0) {
-                                  // provider.openCamera(context);
+
+                                 provider.  captureImage();
                                 } else if (index == 1) {
-                                  // provider.openGallery();
+                                  provider.galleryImage();
                                 }
                               },
                             );
@@ -161,27 +164,32 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
             ),
             UIHelper.verticalSpace(20.h),
 
-            /*     Consumer<MediaPickerProvider>(
+            // Image view  When User will selected from Gallery or Camera in UI.
+            Consumer<MediaPickerProvider>(
               builder: (context, mediaProvider, child) {
-                if (mediaProvider.selectedMediaFile == null) {
-                  return SizedBox();
-                }
-                final file = mediaProvider.selectedMediaFile!;
-                final fileSize = (file.lengthSync() / (1024 * 1024))
-                    .toStringAsFixed(1); // MB
-                return MediaProgressWidget(
-                  icon: Assets.icons.imageFile,
-                  fileName: file.path.split('/').last,
-                  fileSize: '$fileSize MB',
-                  progressPercentage: 100,
+                return ListView.builder(
+                  shrinkWrap: true,
+                  physics: NeverScrollableScrollPhysics(),
+                  itemCount: mediaProvider.mediaList.length,
+                  itemBuilder: (_, index) {
+                    final mediaFile = mediaProvider.mediaList[index];
+                    return Padding(
+                      padding: EdgeInsets.symmetric(vertical: 10.h),
+                      child: MediaProgressWidget(
+                        icon:
+                            mediaFile.fileExtension == 'mp4'
+                                ? Assets.icons.videoFile
+                                : Assets.icons.imageFile,
+                        fileName: mediaFile.fileName,
+                        fileSize: '${mediaFile.sizeInMB.toStringAsFixed(1)} MB',
+                        progressPercentage: 100,
+                        mediaPickerProvider: mediaProvider,
+                        index: index,
+                      ),
+                    );
+                  },
                 );
               },
-            ), */
-            MediaProgressWidget(
-              icon: Assets.icons.imageFile,
-              fileName: 'image 1', // file.path.split('/').last,
-              fileSize: '2 MB', //'$fileSize MB',
-              progressPercentage: 100,
             ),
 
             UIHelper.verticalSpace(20.h),
@@ -253,9 +261,7 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
             CustomButton(
               buttonName: 'Enviar',
               onPressed: () {
-
-          
-              /*   postSubmitTaskModelObj
+                /*   postSubmitTaskModelObj
                     .postSubmitTaskRx(
                       taskId: taskId,
                       teamName: teamName,
