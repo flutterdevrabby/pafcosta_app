@@ -36,6 +36,7 @@ class CreatePublicationWidget extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          //
           CustomTextFormField(
             hintText: 'Escreva algo para partilhar com os seus colegas...',
             focusedBorder: OutlineInputBorder(borderSide: BorderSide.none),
@@ -55,7 +56,7 @@ class CreatePublicationWidget extends StatelessWidget {
               double screenWidth = 1.sw;
               double itemWidth = 180.w;
               int crossAxisCount = screenWidth ~/ itemWidth;
-              //  Minimum show 1 item
+
               if (crossAxisCount == 0) crossAxisCount = 1;
               return Padding(
                 padding: EdgeInsets.symmetric(horizontal: 15.w),
@@ -71,7 +72,6 @@ class CreatePublicationWidget extends StatelessWidget {
                   ),
                   itemBuilder: (_, index) {
                     var data = provider.mediaList[index];
-
                     var fileExtension = data.path.split('.').last.toLowerCase();
                     return Stack(
                       clipBehavior: Clip.none,
@@ -93,18 +93,26 @@ class CreatePublicationWidget extends StatelessWidget {
                               ),
                             ),
 
+                        //cros icon
                         Positioned(
-                          right: -20.w,
-                          top: -30.h,
-                          child: IconButton(
+                          right: -8.w,
+                          top: -15.h,
+                          child: InkWell(
+                            child: Icon(Icons.cancel, color: AppColors.cFF0000),
+                            onTap: () {
+                              log('click me');
+                              provider.cleanMedia(index);
+                            },
+                          ),
+
+                          /* IconButton(
                             iconSize: 25.sp,
                             color: Colors.red,
                             onPressed: () {
-                              log('tapped me $index');
                               provider.cleanMedia(index);
                             },
                             icon: Icon(Icons.cancel),
-                          ),
+                          ), */
                         ),
                       ],
                     );

@@ -1,11 +1,8 @@
-import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:pafcosta/common_widgets/custom_button.dart';
 import 'package:pafcosta/common_widgets/loading_indicators.dart';
-import 'package:pafcosta/constants/app_constants.dart';
-import 'package:pafcosta/helpers/di.dart';
-import 'package:provider/provider.dart';
+
 import '../../../common_widgets/custom_alert_dialog.dart';
 import '../../../common_widgets/custom_appbar.dart';
 import '../../../common_widgets/custom_body_text_widget.dart';
@@ -15,7 +12,6 @@ import '../../../gen/colors.gen.dart';
 import '../../../helpers/navigation_service.dart';
 import '../../../helpers/ui_helpers.dart';
 import '../../../networks/api_acess.dart';
-import '../../../provider/record_evidance_media_provider.dart';
 import '../../home/widgets/custom_drawer_widget.dart';
 import '../data/model/get_social_post_model.dart';
 import '../widgets/create_publication_widget.dart';
@@ -40,12 +36,6 @@ class _SocialScreenState extends State<SocialScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final mediaProvider = Provider.of<RecordEvidanceMediaProvider>(
-      context,
-      listen: false,
-    );
-
-    log("Token : ${appData.read(kKeyAccessToken)}");
     return Scaffold(
       endDrawer: const CustomDrawerWidget(),
       appBar: CustomAppBar(
@@ -58,7 +48,7 @@ class _SocialScreenState extends State<SocialScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Body Text 
+            // Body Text
             CustomBodyTextWidget(
               titleText: 'Social',
               subTitleText:
@@ -71,9 +61,7 @@ class _SocialScreenState extends State<SocialScreen> {
             ),
             UIHelper.verticalSpace(10.h),
 
-           ////
-           ///
-           CreatePublicationWidget(inputController: _inputController,),
+            CreatePublicationWidget(inputController: _inputController),
 
             UIHelper.verticalSpace(10.h),
 
