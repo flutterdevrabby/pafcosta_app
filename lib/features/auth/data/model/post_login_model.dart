@@ -6,6 +6,7 @@ class PostLoginModel {
     final String? userNicename;
     final String? userEmail;
     final String? userDisplayName;
+    final List<String>? userRoles;
 
     PostLoginModel({
         this.token,
@@ -13,6 +14,7 @@ class PostLoginModel {
         this.userNicename,
         this.userEmail,
         this.userDisplayName,
+        this.userRoles,
     });
 
     factory PostLoginModel.fromRawJson(String str) => PostLoginModel.fromJson(json.decode(str));
@@ -25,6 +27,7 @@ class PostLoginModel {
         userNicename: json["user_nicename"],
         userEmail: json["user_email"],
         userDisplayName: json["user_display_name"],
+        userRoles: json["user_roles"] == null ? [] : List<String>.from(json["user_roles"]!.map((x) => x)),
     );
 
     Map<String, dynamic> toJson() => {
@@ -33,5 +36,6 @@ class PostLoginModel {
         "user_nicename": userNicename,
         "user_email": userEmail,
         "user_display_name": userDisplayName,
+        "user_roles": userRoles == null ? [] : List<dynamic>.from(userRoles!.map((x) => x)),
     };
 }

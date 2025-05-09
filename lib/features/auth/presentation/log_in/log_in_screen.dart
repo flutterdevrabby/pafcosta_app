@@ -114,7 +114,7 @@ class _LogInScreenState extends State<LogInScreen> {
                       UIHelper.verticalSpace(10.h),
                       CustomTextFormField(
                         keyboardType: TextInputType.name,
-                        validator: emailValidator,
+                       // validator: emailValidator,
                         textInputAction: TextInputAction.next,
                         controller: _emailController,
                         hintText: 'Email profissional',
