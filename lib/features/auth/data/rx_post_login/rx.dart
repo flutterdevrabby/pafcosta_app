@@ -36,12 +36,12 @@ final class PostLoginRx extends RxResponseInt<PostLoginModel> {
 
   @override
   handleSuccessWithReturn(PostLoginModel data) {
-    appData.write(kKeyUserNiceName, data.userNicename!);
-    appData.write(kEmail, data.userEmail!);
-    appData.write(kKeyUserDisplayName, data.userDisplayName!);
-    appData.write(kKeyUserId, data.userId!);
+    appData.write(kKeyUserNiceName, data.data?.userNicename ?? '');
+    appData.write(kEmail, data.data?.userEmail!);
+    appData.write(kKeyUserDisplayName, data.data?.userDisplayName ?? '');
+    appData.write(kKeyUserId, data.data?.userId!);
 
-    var token = data.token!;
+    var token = data.data!.token!;
     appData.write(kKeyAccessToken, token);
     appData.write(kKeyIsLoggedIn, true);
     DioSingleton.instance.update(token);

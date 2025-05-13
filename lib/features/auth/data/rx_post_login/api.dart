@@ -15,7 +15,7 @@ final class PostLoginApi {
     required String password,
   }) async {
     try {
-      Map data = {"username": username, "password": password};
+      Map data = {"identifier": username, "password": password};
       Response response = await postHttp(Endpoints.logIn(), data);
       if (response.statusCode == 200 || response.statusCode == 201) {
         PostLoginModel data = PostLoginModel.fromRawJson(
