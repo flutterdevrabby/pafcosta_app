@@ -2,6 +2,7 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:intl/intl.dart';
 import 'package:pafcosta/common_widgets/custom_cached_network_image.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
 import 'package:pafcosta/gen/assets.gen.dart';
@@ -12,6 +13,7 @@ import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 import '../../../gen/colors.gen.dart';
 import '../../../helpers/all_routes.dart';
+import '../../../networks/api_acess.dart';
 import '../../../provider/social_news_view_provider.dart';
 
 class SocialNewsViewWidget extends StatefulWidget {
@@ -70,23 +72,11 @@ class _SocialNewsViewWidgetState extends State<SocialNewsViewWidget> {
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
               //Author Image
-
               CustomCachedNetworkImage(
                 imageUrl: widget.authorPhoto,
-               width: 35.w,
-                height: 35.h,
-                 ),
-             /*  Container(
                 width: 35.w,
                 height: 35.h,
-                decoration: ShapeDecoration(
-                  image: DecorationImage(
-                    image: AssetImage(widget.authorPhoto),
-                    fit: BoxFit.cover,
-                  ),
-                  shape: OvalBorder(),
-                ),
-              ), */
+              ),
 
               UIHelper.horizontalSpace(10.w),
 
@@ -109,7 +99,7 @@ class _SocialNewsViewWidgetState extends State<SocialNewsViewWidget> {
               Spacer(),
               //Time
               Text(
-                widget.time,
+                DateFormat.Hm().format(DateTime.parse(widget.time)),
                 style: TextFontStyle.textStyle10c8F9098NunitoSansW400,
               ),
             ],
@@ -126,15 +116,12 @@ class _SocialNewsViewWidgetState extends State<SocialNewsViewWidget> {
             itemCount: widget.onboardImageList?.length,
             carouselController: _carouselController,
             itemBuilder: (_, itemIndex, pageViewIndex) {
-              final onboardImageItem =  widget.onboardImageList?[itemIndex];
-              return Container(
-                width: 1.sw,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(20.r),
-                  image: DecorationImage(
-                    image: AssetImage(onboardImageItem.toString()),
-                    fit: BoxFit.cover,
-                  ),
+              final onboardImageItem = widget.onboardImageList?[itemIndex];
+              return ClipRRect(
+                borderRadius: BorderRadius.circular(20.r),
+                child: CustomCachedNetworkImage(
+                  imageUrl: onboardImageItem ?? '',
+                  width: 1.sw,
                 ),
               );
             },
@@ -157,7 +144,7 @@ class _SocialNewsViewWidgetState extends State<SocialNewsViewWidget> {
           Center(
             child: SmoothPageIndicator(
               controller: PageController(initialPage: _currentIndex),
-              count: 3,
+              count: widget.onboardImageList!.length,
               effect: WormEffect(
                 dotHeight: 8.h,
                 dotWidth: 8.w,
@@ -178,12 +165,14 @@ class _SocialNewsViewWidgetState extends State<SocialNewsViewWidget> {
                 children: [
                   InkWell(
                     onTap: () {
-                      provider.toogleUpdateFavorite(widget.index);
+                      //provider.toogleUpdateFavorite(widget.index);
+                     postLikeRxObj.postLikeRx(id: widget. index);
                     },
                     child: SvgPicture.asset(
-                      provider.isFavorite.contains(widget.index)
-                          ? Assets.icons.checkHeart
-                          : Assets.icons.uncheckedHeart,
+                    //  provider.isFavorite.contains(widget.index)
+                       //   ? Assets.icons.checkHeart
+                         // : 
+                          Assets.icons.uncheckedHeart,
                       width: 30.w,
                       height: 30.h,
                       fit: BoxFit.none,

@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:pafcosta/common_widgets/custom_button.dart';
@@ -31,7 +33,7 @@ class _SocialScreenState extends State<SocialScreen> {
   @override
   void initState() {
     super.initState();
-    //  getSocailPostRxObj.getSocialPostRx();
+    getSocailPostRxObj.getSocialPostRx();
   }
 
   @override
@@ -103,24 +105,25 @@ class _SocialScreenState extends State<SocialScreen> {
                 if (snapshot.connectionState == ConnectionState.waiting) {
                   return loadingIndicatorCircle();
                 } else if (snapshot.hasData) {
-                  GetSocialPostModel models = snapshot.data!;
                   return ListView.builder(
                     shrinkWrap: true,
                     physics: NeverScrollableScrollPhysics(),
-                    itemCount: 10,
+                    itemCount: snapshot.data?.data?.length,
                     itemBuilder: (_, index) {
+                      final dataItem = snapshot.data?.data?[index];
+
                       return Padding(
                         padding: EdgeInsets.symmetric(vertical: 20.h),
                         child: SocialNewsViewWidget(
-                          index: index,
-                          authorPhoto: models.author?.avatar ?? '',
-                          name: models.author?.name ?? '',
+                          index: dataItem!.id!,
+                          authorPhoto: dataItem.author?.avatar ?? '',
+                          name: dataItem.author?.name ?? '',
                           desination: 'Colaborador',
-                          time: '09:35',
-                          description: models.content ?? '',
-                          onboardImageList: models.images ?? [],
-                          likeCount: models.likes!,
-                          commentsCount: models.commentsCount!,
+                          time: dataItem.createdAt.toString(),
+                          description: dataItem.content ?? '',
+                          onboardImageList: dataItem.images ?? [],
+                          likeCount: dataItem.likes!,
+                          commentsCount: dataItem.commentsCount!,
                         ),
                       );
                     },

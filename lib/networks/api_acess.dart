@@ -4,7 +4,9 @@ import '../features/auth/data/rx_post_login/rx.dart';
 import '../features/record_evidance/data/model/post_submit_task_model.dart';
 import '../features/record_evidance/data/rx_post/rx.dart';
 import '../features/social/data/model/get_social_post_model.dart';
+import '../features/social/data/model/post_like_model.dart';
 import '../features/social/data/rx_get_social_post/rx.dart';
+import '../features/social/data/rx_post_like/rx.dart';
 
 PostLoginRx postLoginRxObj = PostLoginRx(
   empty: PostLoginModel(),
@@ -17,4 +19,8 @@ GetSocailPostRx getSocailPostRxObj = GetSocailPostRx(
 PostSubmitTaskRx postSubmitTaskModelObj = PostSubmitTaskRx(
   empty: PostSubmitTaskModel(),
   dataFetcher: BehaviorSubject<PostSubmitTaskModel>(),
+);
+PostLikeRx postLikeRxObj = PostLikeRx(
+  empty: PostLikeModel(),
+  dataFetcher: BehaviorSubject<PostLikeModel>(),
 );
