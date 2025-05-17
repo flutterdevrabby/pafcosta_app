@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:linear_progress_bar/linear_progress_bar.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
 import 'package:pafcosta/gen/assets.gen.dart';
 import 'package:pafcosta/helpers/ui_helpers.dart';
@@ -13,7 +12,7 @@ class MediaProgressWidget extends StatelessWidget {
   final String icon;
   final String fileName;
   final String fileSize;
-  final int progressPercentage;
+  //final int progressPercentage;
   final RecordEvidanceMediaProvider mediaPickerProvider;
   final int index;
 
@@ -22,7 +21,7 @@ class MediaProgressWidget extends StatelessWidget {
     required this.icon,
     required this.fileName,
     required this.fileSize,
-    required this.progressPercentage,
+  //  required this.progressPercentage,
     required this.mediaPickerProvider,
     required this.index,
   });
@@ -89,7 +88,7 @@ class MediaProgressWidget extends StatelessWidget {
                 UIHelper.verticalSpace(10.h),
 
                 // Progress bar with percentage
-                Row(
+               /*  Row(
                   children: [
                     Expanded(
                       child: ClipRRect(
@@ -110,7 +109,7 @@ class MediaProgressWidget extends StatelessWidget {
                       style: TextFontStyle.textStyle13c101820NunitoSansW600,
                     ),
                   ],
-                ),
+                ), */
               ],
             ),
           ),

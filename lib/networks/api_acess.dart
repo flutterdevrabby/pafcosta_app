@@ -1,5 +1,6 @@
 import 'package:rxdart/rxdart.dart';
-import '../features/auth/data/model/post_login_model.dart';
+import '../features/auth/data/rx_get_register_field/rx.dart';
+import '../features/auth/data/rx_post_login/model/post_login_model.dart';
 import '../features/auth/data/rx_post_login/rx.dart';
 import '../features/record_evidance/data/model/post_submit_task_model.dart';
 import '../features/record_evidance/data/rx_post/rx.dart';
@@ -24,3 +25,7 @@ PostLikeRx postLikeRxObj = PostLikeRx(
   empty: PostLikeModel(),
   dataFetcher: BehaviorSubject<PostLikeModel>(),
 );
+/* CompanyPositionRx companyPositionRxObj = CompanyPositionRx(
+  empty: CompanyPositionModel(),
+  dataFetcher: BehaviorSubject<CompanyPositionModel>(),
+); */

@@ -8,6 +8,10 @@ abstract class RxResponseInt<T> {
   Map? map;
   BehaviorSubject? dataFetcher2;
 
+
+
+  
+
   RxResponseInt({
     required this.empty,
     required this.dataFetcher,

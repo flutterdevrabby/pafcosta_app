@@ -1,6 +1,5 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:pafcosta/common_widgets/custom_text_form_field.dart';
@@ -14,6 +13,7 @@ import 'package:provider/provider.dart';
 
 import '../../../../common_widgets/custom_appbar.dart';
 import '../../../../common_widgets/custom_button.dart';
+import '../../../../common_widgets/custom_drop_down_widget.dart';
 import '../../../../gen/colors.gen.dart';
 import '../../../../provider/sign_in_provider.dart';
 
@@ -40,23 +40,12 @@ class _SignInScreenState extends State<SignInScreen> {
     });
   }
 
-  bool isCargoChecked = false;
+  String? value;
 
-  void toogleCargoCheckedUpdated() {
-    setState(() {
-      isCargoChecked = !isCargoChecked;
-    });
-  }
+  final List<String> _cargoList = ['Item 1', 'Item 2'];
 
   @override
   Widget build(BuildContext context) {
-    SystemChrome.setSystemUIOverlayStyle(
-      const SystemUiOverlayStyle(
-        statusBarColor: Colors.transparent,
-        statusBarIconBrightness: Brightness.light,
-        statusBarBrightness: Brightness.light,
-      ),
-    );
     return Scaffold(
       backgroundColor: AppColors.scaffoldBackgroundColor,
       appBar: CustomAppBar(
@@ -122,49 +111,22 @@ class _SignInScreenState extends State<SignInScreen> {
 
               //Cargo na empresa
               UIHelper.verticalSpace(20.h),
-              Row(
-                children: [
-                  //Check Box
-                  GestureDetector(
-                    onTap: () {
-                      toogleCargoCheckedUpdated();
-                    },
-                    child: Container(
-                      width: 24.w,
-                      height: 24.h,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(6.r),
-                        shape: BoxShape.rectangle,
-                        border: Border.all(
-                          color:
-                              isCargoChecked
-                                  ? AppColors.cF1C400
-                                  : AppColors.c8F9098,
-                          width: 1.w,
-                        ),
-                        color:
-                            isCargoChecked
-                                ? AppColors.cF1C400
-                                : Colors.transparent,
-                      ),
-                      child:
-                          isCargoChecked
-                              ? Icon(
-                                Icons.check,
-                                color: AppColors.c000000,
-                                size: 20.sp,
-                              )
-                              : null,
-                    ),
-                  ),
-                  UIHelper.horizontalSpace(10.w),
-                  Text(
-                    'Cargo na empresa',
-                    style:
-                        TextFontStyle.textStyle15c000000NunitoSansSemiBoldw700,
-                  ),
-                ],
+
+              Text(
+                'Cargo na empresa',
+                style: TextFontStyle.textStyle15c000000NunitoSansSemiBoldw700,
               ),
+              UIHelper.verticalSpace(10.h),
+              CustomDropdown(
+                items: _cargoList,
+                selectedItem: value,
+                onChanged: (String? newValue) {
+                  setState(() {
+                    value = newValue;
+                  });
+                },
+              ),
+
               UIHelper.verticalSpace(20.h),
               Text(
                 'NIF',

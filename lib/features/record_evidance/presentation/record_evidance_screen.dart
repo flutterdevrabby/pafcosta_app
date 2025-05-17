@@ -126,12 +126,17 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
                       onTap: () async {
                         await showModalBottomSheet(
                           context: context,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.only(
+                              topLeft: Radius.circular(15.r),
+                              topRight: Radius.circular(15.r),
+                            ),
+                          ),
                           builder: (_) {
                             return MediaPickerWidget(
                               onTap: (int index) {
                                 if (index == 0) {
-
-                                 provider.  captureImage();
+                                  provider.captureImage();
                                 } else if (index == 1) {
                                   provider.galleryImage();
                                 }
@@ -182,7 +187,7 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
                                 : Assets.icons.imageFile,
                         fileName: mediaFile.fileName,
                         fileSize: '${mediaFile.sizeInMB.toStringAsFixed(1)} MB',
-                        progressPercentage: 100,
+                        //progressPercentage: 100,
                         mediaPickerProvider: mediaProvider,
                         index: index,
                       ),

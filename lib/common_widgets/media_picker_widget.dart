@@ -32,7 +32,7 @@ class _MediaPickerWidgetState extends State<MediaPickerWidget> {
       padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 20.h),
       child: ListView.separated(
         separatorBuilder: (_, index) {
-          return Divider(thickness: 0.5.w, color: AppColors.c000000);
+          return Divider(thickness: 0.3.w, color: AppColors.c8F9098);
         },
         padding: EdgeInsets.zero,
         itemCount: _items.length,
@@ -44,7 +44,9 @@ class _MediaPickerWidgetState extends State<MediaPickerWidget> {
             onTap: () => widget.onTap(index),
             title: Text(
               item['title'],
-              style: TextFontStyle.textStyle15c101820NunitoW700,
+              style: TextFontStyle.textStyle15c101820NunitoW700.copyWith(
+                color: AppColors.c8F9098
+              ),
             ),
             leading: Icon(item['icon'], size: 20.sp),
           );

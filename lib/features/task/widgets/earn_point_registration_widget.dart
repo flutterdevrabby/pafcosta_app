@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:pafcosta/helpers/navigation_service.dart';
 import 'package:pafcosta/helpers/ui_helpers.dart';
+
 import '../../../common_widgets/custom_button.dart';
 import '../../../constants/text_font_style.dart';
 import '../../../gen/colors.gen.dart';
@@ -26,14 +27,14 @@ class EarnPointRegistrationWidget extends StatefulWidget {
 
 class _EarnPointRegistrationWidgetState
     extends State<EarnPointRegistrationWidget> {
-  bool isChecked = false;
+ /*  bool isChecked = false;
 
   void toggleChecked() {
     setState(() {
       isChecked = !isChecked;
     });
   }
-
+ */
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -52,36 +53,38 @@ class _EarnPointRegistrationWidgetState
         ],
       ),
       child: Row(
+        spacing: 10.w,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Padding(
-                  padding: EdgeInsets.only(left: 25.w),
-                  child: Container(
-                    decoration: ShapeDecoration(
-                      color: AppColors.cF6F6F6,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(15.r),
-                      ),
-                    ),
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 10.w,
-                      vertical: 5.h,
-                    ),
-                    child: Text(
-                      widget.points,
-                      style: TextFontStyle.textStyle13c101820NunitoSansW400,
+
+                // Points 
+                Container(
+                  decoration: ShapeDecoration(
+                    color: AppColors.cF6F6F6,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(15.r),
                     ),
                   ),
+                  padding: EdgeInsets.symmetric(
+                    horizontal: 10.w,
+                    vertical: 5.h,
+                  ),
+                  child: Text(
+                    widget.points,
+                    style: TextFontStyle.textStyle13c101820NunitoSansW400,
+                  ),
                 ),
-                UIHelper.verticalSpace(8.h),
+                UIHelper.verticalSpace(10.h),
+
+
 
                 Row(
                   children: [
-                    InkWell(
+                   /*  InkWell(
                       onTap: toggleChecked,
                       child: Container(
                         width: 18.w,
@@ -107,7 +110,7 @@ class _EarnPointRegistrationWidgetState
                           size: 10.sp,
                         ),
                       ),
-                    ),
+                    ), */
 
                     UIHelper.horizontalSpace(10.w),
                     // Subtitle

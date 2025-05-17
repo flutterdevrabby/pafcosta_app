@@ -101,7 +101,7 @@ class CustomTextFormField extends StatelessWidget {
       onFieldSubmitted: onFieldSubmitted,
       validator: validator,
       textInputAction: textInputAction,
-      inputFormatters: inputFormatters, //
+      inputFormatters: inputFormatters, 
       onTap: onTap,
       decoration: InputDecoration(
         hintStyle:
@@ -135,7 +135,7 @@ class CustomTextFormField extends StatelessWidget {
         border:
             border ??
             OutlineInputBorder(
-              borderRadius: BorderRadius.circular(14.sp),
+              borderRadius: BorderRadius.circular(15.sp),
               borderSide: BorderSide(color: AppColors.c8F9098, width: 1.w),
             ),
         /*  enabledBorder:
@@ -146,13 +146,13 @@ class CustomTextFormField extends StatelessWidget {
         focusedBorder:
             focusedBorder ??
             OutlineInputBorder(
-              borderRadius: BorderRadius.circular(14.sp),
+              borderRadius: BorderRadius.circular(15.sp),
               borderSide: BorderSide(color: AppColors.cF1C400, width: 1.w),
             ),
         errorBorder:
             errorBorder ??
             OutlineInputBorder(
-              borderRadius: BorderRadius.circular(14.sp),
+              borderRadius: BorderRadius.circular(15.sp),
               borderSide: BorderSide(color: AppColors.cFF0000, width: 1.w),
             ),
       ),

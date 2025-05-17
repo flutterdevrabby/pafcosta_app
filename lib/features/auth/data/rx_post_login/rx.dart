@@ -8,7 +8,7 @@ import '../../../../helpers/di.dart';
 import '../../../../helpers/toast.dart';
 import '../../../../networks/dio/dio.dart';
 import '../../../../networks/rx_base.dart';
-import '../model/post_login_model.dart';
+import 'model/post_login_model.dart';
 import 'api.dart';
 
 final class PostLoginRx extends RxResponseInt<PostLoginModel> {

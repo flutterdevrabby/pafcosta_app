@@ -25,6 +25,7 @@ final class Endpoints {
 
   //Authentication Section
   static String logIn() => "/wp-json/rdo-jwt-auth/v1/token";
+  static String companyJobPosition() => "/wp-json/rdo-task-points/v1/job-positions";
 
 
 
