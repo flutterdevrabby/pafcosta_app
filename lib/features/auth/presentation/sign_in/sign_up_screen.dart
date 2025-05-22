@@ -1,5 +1,6 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:pafcosta/common_widgets/custom_text_form_field.dart';
@@ -17,14 +18,14 @@ import '../../../../common_widgets/custom_drop_down_widget.dart';
 import '../../../../gen/colors.gen.dart';
 import '../../../../provider/sign_in_provider.dart';
 
-class SignInScreen extends StatefulWidget {
-  const SignInScreen({super.key});
+class SignupScreen extends StatefulWidget {
+  const SignupScreen({super.key});
 
   @override
-  State<SignInScreen> createState() => _SignInScreenState();
+  State<SignupScreen> createState() => _SignupScreenState();
 }
 
-class _SignInScreenState extends State<SignInScreen> {
+class _SignupScreenState extends State<SignupScreen> {
   final TextEditingController _nameController = TextEditingController();
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _cargoController = TextEditingController();
@@ -40,9 +41,26 @@ class _SignInScreenState extends State<SignInScreen> {
     });
   }
 
-  String? value;
+  // Store the selected title and id
+  String? selectedCargoTitle;
+  String? selectedCargoId;
 
-  final List<String> _cargoList = ['Item 1', 'Item 2'];
+  final List<Map<String, dynamic>> _cargoList = [
+    {'id': 'job_001', 'title': 'Técnico'},
+    {'id': 'job_002', 'title': 'Administrador'},
+    {'id': 'job_003', 'title': 'Engenheiro'},
+    {'id': 'job_004', 'title': 'Técnico de operacoes'},
+  ];
+
+  @override
+  void initState() {
+    super.initState();
+    // Set default values from the first item
+    if (_cargoList.isNotEmpty) {
+      selectedCargoTitle = _cargoList[0]['title'];
+      selectedCargoId = _cargoList[0]['id'];
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -117,12 +135,19 @@ class _SignInScreenState extends State<SignInScreen> {
                 style: TextFontStyle.textStyle15c000000NunitoSansSemiBoldw700,
               ),
               UIHelper.verticalSpace(10.h),
+
               CustomDropdown(
-                items: _cargoList,
-                selectedItem: value,
+                items: _cargoList.map((e) => e['title'] as String).toList(),
+                selectedItem: selectedCargoTitle,
                 onChanged: (String? newValue) {
                   setState(() {
-                    value = newValue;
+                    selectedCargoTitle = newValue;
+                    // Find the corresponding id
+                    selectedCargoId =
+                        _cargoList.firstWhere(
+                          (element) => element['title'] == newValue,
+                          orElse: () => {'id': null},
+                        )['id'];
                   });
                 },
               ),
@@ -138,14 +163,25 @@ class _SignInScreenState extends State<SignInScreen> {
                   if (value == null || value.isEmpty) {
                     return 'This field is required';
                   }
+
+                  if (value.length != 9) {
+                    return 'The NIF must have exactly 9 digits';
+                  }
                   null;
                   return null;
                 },
-                keyboardType: TextInputType.name,
+                keyboardType: TextInputType.number,
                 textInputAction: TextInputAction.next,
                 controller: _cargoController,
+
                 hintText: 'Número de identificação fiscal',
                 prefixIcon: Assets.icons.address,
+                inputFormatters: [
+                  // digit only
+                  FilteringTextInputFormatter.digitsOnly,
+                  LengthLimitingTextInputFormatter(9),
+                ],
+
                 prefixIconColorFilter: ColorFilter.mode(
                   AppColors.c8F9098,
                   BlendMode.srcIn,
@@ -163,14 +199,18 @@ class _SignInScreenState extends State<SignInScreen> {
                   if (value == null || value.isEmpty) {
                     return 'This field is required';
                   }
-                  null;
+                
                   return null;
                 },
-                keyboardType: TextInputType.name,
+                keyboardType: TextInputType.number,
                 textInputAction: TextInputAction.next,
                 controller: _anosController,
                 hintText: '2 anos',
                 prefixIcon: Assets.icons.calendarOutline,
+                inputFormatters: [
+                  // digit only
+                  FilteringTextInputFormatter.digitsOnly,
+                ],
               ),
               //Palavra
               UIHelper.verticalSpace(20.h),
@@ -316,7 +356,26 @@ class _SignInScreenState extends State<SignInScreen> {
               CustomButton(
                 buttonName: 'Registar',
                 onPressed: () {
-                  if (_formKey.currentState!.validate()) {}
+                  // Validate form fields first
+                  if (_formKey.currentState!.validate()) {
+                    if (!isChecked) {
+                      // Show a message if the checkbox is not checked
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(
+                            style: TextFontStyle.textStyle14cFFFFFFInter700,
+                            'You must agree to the Terms and Privacy Policy.',
+                          ),
+                          backgroundColor: Colors.red,
+                        ),
+                      );
+                      return;
+                    }
+                    NavigationService.navigateToWithArgs(
+                      Routes.navigationBarScreen,
+                      {'index': 2},
+                    );
+                  }
                 },
                 color: AppColors.cF1C400,
                 side: BorderSide.none,

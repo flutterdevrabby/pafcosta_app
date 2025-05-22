@@ -11,11 +11,11 @@ final class PostLoginApi {
   static PostLoginApi get instance => _singleton;
 
   Future<PostLoginModel> postLogIn({
-    required String username,
+    required String email,
     required String password,
   }) async {
     try {
-      Map data = {"identifier": username, "password": password};
+      Map data = {"identifier": email, "password": password};
       Response response = await postHttp(Endpoints.logIn(), data);
       if (response.statusCode == 200 || response.statusCode == 201) {
         PostLoginModel data = PostLoginModel.fromRawJson(

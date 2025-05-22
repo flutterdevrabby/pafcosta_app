@@ -1,7 +1,9 @@
 import 'package:rxdart/rxdart.dart';
-import '../features/auth/data/rx_get_register_field/rx.dart';
 import '../features/auth/data/rx_post_login/model/post_login_model.dart';
 import '../features/auth/data/rx_post_login/rx.dart';
+import '../features/edit_profile/data/rx_get_profile/model/profile_model.dart';
+import '../features/edit_profile/data/rx_get_profile/rx.dart';
+import '../features/edit_profile/data/rx_post_profile/rx.dart';
 import '../features/record_evidance/data/model/post_submit_task_model.dart';
 import '../features/record_evidance/data/rx_post/rx.dart';
 import '../features/social/data/model/get_social_post_model.dart';
@@ -24,6 +26,14 @@ PostSubmitTaskRx postSubmitTaskModelObj = PostSubmitTaskRx(
 PostLikeRx postLikeRxObj = PostLikeRx(
   empty: PostLikeModel(),
   dataFetcher: BehaviorSubject<PostLikeModel>(),
+);
+UserProfileRx userProfileRxObj = UserProfileRx(
+  empty: ProfileModel(),
+  dataFetcher: BehaviorSubject<ProfileModel>(),
+);
+PostProfileRx postProfileRxObj = PostProfileRx(
+  empty: {},
+  dataFetcher: BehaviorSubject<Map>(),
 );
 /* CompanyPositionRx companyPositionRxObj = CompanyPositionRx(
   empty: CompanyPositionModel(),

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:pafcosta/common_widgets/custom_button.dart';
-import 'package:pafcosta/common_widgets/loading_indicators.dart';
 
 import '../../../common_widgets/custom_alert_dialog.dart';
 import '../../../common_widgets/custom_appbar.dart';
@@ -13,10 +12,8 @@ import '../../../helpers/navigation_service.dart';
 import '../../../helpers/ui_helpers.dart';
 import '../../../networks/api_acess.dart';
 import '../../home/widgets/custom_drawer_widget.dart';
-import '../data/model/get_social_post_model.dart';
 import '../widgets/create_publication_widget.dart';
 import '../widgets/social_news_tab_bar_widget.dart';
-import '../widgets/social_news_view_widget.dart';
 
 class SocialScreen extends StatefulWidget {
   const SocialScreen({super.key});
@@ -95,9 +92,9 @@ class _SocialScreenState extends State<SocialScreen> {
             // Three Tab bar Widget
             SocialNewsTabBarWidget(),
 
-            UIHelper.verticalSpace(10.h),
+        //    UIHelper.verticalSpace(10.h),
 
-            StreamBuilder<GetSocialPostModel>(
+           /*  StreamBuilder<GetSocialPostModel>(
               stream: getSocailPostRxObj.getSocialPostRxStream,
               builder: (context, snapshot) {
                 if (snapshot.connectionState == ConnectionState.waiting) {
@@ -112,7 +109,7 @@ class _SocialScreenState extends State<SocialScreen> {
 
                       return Padding(
                         padding: EdgeInsets.symmetric(vertical: 20.h),
-                        child: SocialNewsViewWidget(
+                        child: SocialAllWidget(
                           index: dataItem!.id!,
                           authorPhoto: dataItem.author?.avatar ?? '',
                           name: dataItem.author?.name ?? '',
@@ -130,7 +127,7 @@ class _SocialScreenState extends State<SocialScreen> {
                   return const SizedBox.shrink();
                 }
               },
-            ),
+            ), */
 
             UIHelper.verticalSpaceExtraLarge,
           ],

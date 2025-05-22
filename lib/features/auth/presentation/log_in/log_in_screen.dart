@@ -1,6 +1,5 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:pafcosta/common_widgets/custom_button.dart';
@@ -33,14 +32,6 @@ class _LogInScreenState extends State<LogInScreen> {
   final _formKey = GlobalKey<FormState>();
   @override
   Widget build(BuildContext context) {
-    SystemChrome.setSystemUIOverlayStyle(
-      const SystemUiOverlayStyle(
-        statusBarColor: Colors.transparent,
-        statusBarIconBrightness: Brightness.light,
-        statusBarBrightness: Brightness.light,
-      ),
-    );
-
     return Scaffold(
       body: Stack(
         clipBehavior: Clip.none,
@@ -114,7 +105,7 @@ class _LogInScreenState extends State<LogInScreen> {
                       UIHelper.verticalSpace(10.h),
                       CustomTextFormField(
                         keyboardType: TextInputType.name,
-                         validator: emailValidator,
+                        validator: emailValidator,
                         textInputAction: TextInputAction.next,
                         controller: _emailController,
                         hintText: 'Email profissional',

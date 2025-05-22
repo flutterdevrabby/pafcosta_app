@@ -8,22 +8,48 @@ import '../../../../networks/dio/dio.dart';
 import '../../../../networks/rx_base.dart';
 import 'api.dart';
 
-final class CompanyPositionRx extends RxResponseInt<CompanyPositionModel> {
-  final api = CompanyPositionApi.instance;
+final class PostSignupRx extends RxResponseInt<Map> {
+  final api = PostSignupApi.instance;
 
-  CompanyPositionRx({required super.empty, required super.dataFetcher});
+  PostSignupRx({required super.empty, required super.dataFetcher});
 
-  ValueStream<CompanyPositionModel> get companyPositionRxStream =>
-      dataFetcher.stream;
+  ValueStream<Map> get postSignupRxStream => dataFetcher.stream;
 
-  Future<bool> postLoginRx() async {
+  Future<bool> postSignupRx({
+    required String name,
+    required String email,
+    required String nif,
+    required String password,
+    required String jobPositionId,
+    required String yearsInCompany,
+  }) async {
     try {
-      final CompanyPositionModel data = await api.companyPosition();
+      Map data = await api.postSignup(
+        name: name,
+        email: email,
+        nif: nif,
+        password: password,
+        jobPositionId: jobPositionId,
+        yearsInCompany: yearsInCompany,
+      );
       handleSuccessWithReturn(data);
       return true;
     } catch (error) {
       return handleErrorWithReturn(error);
     }
+  }
+
+  @override
+  handleSuccessWithReturn(data) {
+   
+   
+
+    var token = data.data!.token!;
+    appData.write(kKeyAccessToken, token);
+    appData.write(kKeyIsLoggedIn, true);
+    DioSingleton.instance.update(token);
+    dataFetcher.sink.add(data);
+    return true;
   }
 
   @override

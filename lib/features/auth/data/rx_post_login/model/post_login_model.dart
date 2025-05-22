@@ -31,7 +31,6 @@ class PostLoginModel {
 class Data {
     final String? token;
     final int? userId;
-    final String? userNicename;
     final String? userEmail;
     final String? userDisplayName;
     final List<String>? userRoles;
@@ -39,7 +38,6 @@ class Data {
     Data({
         this.token,
         this.userId,
-        this.userNicename,
         this.userEmail,
         this.userDisplayName,
         this.userRoles,
@@ -52,7 +50,6 @@ class Data {
     factory Data.fromJson(Map<String, dynamic> json) => Data(
         token: json["token"],
         userId: json["user_id"],
-        userNicename: json["user_nicename"],
         userEmail: json["user_email"],
         userDisplayName: json["user_display_name"],
         userRoles: json["user_roles"] == null ? [] : List<String>.from(json["user_roles"]!.map((x) => x)),
@@ -61,7 +58,6 @@ class Data {
     Map<String, dynamic> toJson() => {
         "token": token,
         "user_id": userId,
-        "user_nicename": userNicename,
         "user_email": userEmail,
         "user_display_name": userDisplayName,
         "user_roles": userRoles == null ? [] : List<dynamic>.from(userRoles!.map((x) => x)),

@@ -3,7 +3,7 @@ import 'package:pafcosta/navigation_screen.dart';
 import 'package:pafcosta/splash_screen.dart';
 
 import 'constants/app_constants.dart';
-import 'features/auth/presentation/sign_in/sign_in_screen.dart';
+import 'features/auth/presentation/sign_in/sign_up_screen.dart';
 import 'helpers/di.dart';
 import 'helpers/helper_methods.dart';
 import 'networks/dio/dio.dart';
@@ -44,7 +44,7 @@ class _LoadingState extends State<Loading> {
       return const SplashScreen();
     } else {
       bool isLoggedIn = appData.read(kKeyIsLoggedIn) ?? false;
-      return isLoggedIn ? NavigationScreen(initialIndex: 2) : SignInScreen();
+      return isLoggedIn ? NavigationScreen(initialIndex: 2) : SignupScreen();
     }
   }
 }

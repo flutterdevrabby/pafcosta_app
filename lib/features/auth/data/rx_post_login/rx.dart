@@ -8,8 +8,8 @@ import '../../../../helpers/di.dart';
 import '../../../../helpers/toast.dart';
 import '../../../../networks/dio/dio.dart';
 import '../../../../networks/rx_base.dart';
-import 'model/post_login_model.dart';
 import 'api.dart';
+import 'model/post_login_model.dart';
 
 final class PostLoginRx extends RxResponseInt<PostLoginModel> {
   final api = PostLoginApi.instance;
@@ -24,7 +24,7 @@ final class PostLoginRx extends RxResponseInt<PostLoginModel> {
   }) async {
     try {
       final PostLoginModel data = await api.postLogIn(
-        username: username,
+        email: username,
         password: password,
       );
       handleSuccessWithReturn(data);
@@ -36,10 +36,12 @@ final class PostLoginRx extends RxResponseInt<PostLoginModel> {
 
   @override
   handleSuccessWithReturn(PostLoginModel data) {
-    appData.write(kKeyUserNiceName, data.data?.userNicename ?? '');
+   // appData.write(kKeyUserNiceName, data.data?.userNicename ?? '');
+
+    appData.write(kKeyUserId, data.data?.userId!);
     appData.write(kEmail, data.data?.userEmail!);
     appData.write(kKeyUserDisplayName, data.data?.userDisplayName ?? '');
-    appData.write(kKeyUserId, data.data?.userId!);
+    
 
     var token = data.data!.token!;
     appData.write(kKeyAccessToken, token);

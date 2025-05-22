@@ -2,12 +2,13 @@ import 'dart:io';
 
 import 'package:flutter/cupertino.dart';
 import 'package:pafcosta/features/auth/presentation/log_in/log_in_screen.dart';
-import 'package:pafcosta/features/auth/presentation/sign_in/sign_in_screen.dart';
+import 'package:pafcosta/features/auth/presentation/sign_in/sign_up_screen.dart';
 import 'package:pafcosta/features/home/presentation/home_screen.dart';
 
 import '../features/anual_vote/presentation/anual_voting_screen.dart';
 import '../features/auth/presentation/reset_password/reset_password_screen.dart';
 import '../features/comments/presentation/comment_screen.dart';
+import '../features/edit_profile/edit_profile_screen.dart';
 import '../features/my_profile/presentation/my_profile_screen.dart';
 import '../features/notifcations/presentation/notifications_screen.dart';
 import '../features/record_evidance/presentation/record_evidance_screen.dart';
@@ -33,6 +34,7 @@ final class Routes {
   static const String notificationScreen = '/notificationScreen';
   static const String commentScreen = '/commentScreen';
   static const String resetPasswordScreen = '/resetPasswordScreen';
+  static const String editProfileScreen = '/editProfileScreen';
 }
 
 final class RouteGenerator {
@@ -42,6 +44,13 @@ final class RouteGenerator {
 
   static Route<dynamic>? generateRoute(RouteSettings settings) {
     switch (settings.name) {
+      case Routes.editProfileScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+              widget: EditProfileScreen(),
+              settings: settings,
+            )
+            : CupertinoPageRoute(builder: (context) => EditProfileScreen());
       case Routes.resetPasswordScreen:
         return Platform.isAndroid
             ? _FadedTransitionRoute(
@@ -113,8 +122,8 @@ final class RouteGenerator {
             );
       case Routes.signInScreen:
         return Platform.isAndroid
-            ? _FadedTransitionRoute(widget: SignInScreen(), settings: settings)
-            : CupertinoPageRoute(builder: (context) => SignInScreen());
+            ? _FadedTransitionRoute(widget: SignupScreen(), settings: settings)
+            : CupertinoPageRoute(builder: (context) => SignupScreen());
       case Routes.logInScreen:
         return Platform.isAndroid
             ? _FadedTransitionRoute(widget: LogInScreen(), settings: settings)

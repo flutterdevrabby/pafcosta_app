@@ -71,7 +71,9 @@ class MyProfileScreen extends StatelessWidget {
                     UIHelper.verticalSpace(5.h),
                     CustomButton(
                       buttonName: 'Editar perfil',
-                      onPressed: () {},
+                      onPressed: () {
+                        NavigationService.navigateTo(Routes.editProfileScreen);
+                      },
                       borderRadius: 15.r,
                       side: BorderSide.none,
                       height: 0.h,

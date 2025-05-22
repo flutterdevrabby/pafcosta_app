@@ -16,7 +16,9 @@ import '../../../helpers/all_routes.dart';
 import '../../../networks/api_acess.dart';
 import '../../../provider/social_news_view_provider.dart';
 
-class SocialNewsViewWidget extends StatefulWidget {
+
+// Tendências that means Instead of english =>> Trends
+class SocialTrendsWidget extends StatefulWidget {
   final String authorPhoto;
   final String name;
   final String time;
@@ -27,7 +29,7 @@ class SocialNewsViewWidget extends StatefulWidget {
   final int commentsCount;
   final int index;
 
-  const SocialNewsViewWidget({
+  const SocialTrendsWidget({
     super.key,
     required this.authorPhoto,
     required this.name,
@@ -41,10 +43,10 @@ class SocialNewsViewWidget extends StatefulWidget {
   });
 
   @override
-  State<SocialNewsViewWidget> createState() => _SocialNewsViewWidgetState();
+  State<SocialTrendsWidget> createState() => _SocialTrendsWidgetState();
 }
 
-class _SocialNewsViewWidgetState extends State<SocialNewsViewWidget> {
+class _SocialTrendsWidgetState extends State<SocialTrendsWidget> {
   final CarouselSliderController _carouselController =
       CarouselSliderController();
   int _currentIndex = 0;
