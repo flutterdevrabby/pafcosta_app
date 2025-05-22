@@ -2,15 +2,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:pafcosta/common_widgets/custom_appbar.dart';
+import 'package:pafcosta/common_widgets/loading_indicators.dart';
+import 'package:pafcosta/features/task/data/rx_get/model/core_task_model.dart';
 import 'package:pafcosta/helpers/ui_helpers.dart';
 
 import '../../../common_widgets/custom_body_text_widget.dart';
 import '../../../common_widgets/custom_button.dart';
+import '../../../constants/app_constants.dart';
 import '../../../constants/text_font_style.dart';
 import '../../../gen/assets.gen.dart';
 import '../../../gen/colors.gen.dart';
 import '../../../helpers/all_routes.dart';
+import '../../../helpers/di.dart';
 import '../../../helpers/navigation_service.dart';
+import '../../../networks/api_acess.dart';
 import '../../home/widgets/custom_drawer_widget.dart';
 import '../widgets/cicular_percentage_widget.dart';
 import '../widgets/evolution_earn_point_registration_widget.dart';
@@ -24,6 +29,12 @@ class EvolutionScreen extends StatefulWidget {
 }
 
 class _EvolutionScreenState extends State<EvolutionScreen> {
+  @override
+  void initState() {
+    super.initState();
+    coreTaskRxObj.coreTask(userId: appData.read(kKeyUserId));
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -125,25 +136,37 @@ class _EvolutionScreenState extends State<EvolutionScreen> {
             ),
             UIHelper.verticalSpace(20.h),
 
-            ListView.builder(
-              shrinkWrap: true,
-              physics: NeverScrollableScrollPhysics(),
-              itemCount: 3,
-              itemBuilder: (_, index) {
-                return Padding(
-                  padding: EdgeInsets.symmetric(vertical: 10.h),
-                  child: EvoluationEarnPointRegistrationWidget(
-                    points: '+5 pontos',
-                    subtitle: 'Treino básico de segurança',
-                    /*   onPressed: () {
-                      if (index == 0) {
-                        print('Task 1');
-                      } else if (index == 5) {
-                        print('Task 5');
-                      }
-                    }, */
-                  ),
-                );
+            StreamBuilder<CoreTaskModel>(
+              stream: coreTaskRxObj.coreTaskRxStream,
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                  return loadingIndicatorCircle();
+                } else if (snapshot.hasData) {
+                  return ListView.builder(
+                    shrinkWrap: true,
+                    physics: NeverScrollableScrollPhysics(),
+                    itemCount: snapshot.data?.data?.length,
+                    itemBuilder: (_, index) {
+
+                      return Padding(
+                        padding: EdgeInsets.symmetric(vertical: 10.h),
+                        child: EvoluationEarnPointRegistrationWidget(
+                          points: '${snapshot.data?.data![index].points} pontos',
+                          subtitle: '${snapshot.data?.data![index].title}',
+                          /*   onPressed: () {
+                          if (index == 0) {
+                            print('Task 1');
+                          } else if (index == 5) {
+                            print('Task 5');
+                          }
+                        }, */
+                        ),
+                      );
+                    },
+                  );
+                } else {
+                  return Text('No data Availbe');
+                }
               },
             ),
 

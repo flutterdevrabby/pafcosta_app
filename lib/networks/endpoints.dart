@@ -31,6 +31,8 @@ final class Endpoints {
 
   static String userProfile({required int userId}) =>
       "/wp-json/rdo-task-points/v1/user?user_id=$userId";
+  static String coreTask({required int userId}) =>
+      "/wp-json/rdo-task-points/v1/user-tasks/core-tasks?user_id=$userId";
   static String userProfileUpdate() =>
       "/wp-json/rdo-task-points/v1/update-user-profile";
 

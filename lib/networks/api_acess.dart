@@ -10,6 +10,8 @@ import '../features/social/data/model/get_social_post_model.dart';
 import '../features/social/data/model/post_like_model.dart';
 import '../features/social/data/rx_get_social_post/rx.dart';
 import '../features/social/data/rx_post_like/rx.dart';
+import '../features/task/data/rx_get/model/core_task_model.dart';
+import '../features/task/data/rx_get/rx.dart';
 
 PostLoginRx postLoginRxObj = PostLoginRx(
   empty: PostLoginModel(),
@@ -34,6 +36,10 @@ UserProfileRx userProfileRxObj = UserProfileRx(
 PostProfileRx postProfileRxObj = PostProfileRx(
   empty: {},
   dataFetcher: BehaviorSubject<Map>(),
+);
+CoreTaskRx coreTaskRxObj = CoreTaskRx(
+  empty: CoreTaskModel(),
+  dataFetcher: BehaviorSubject<CoreTaskModel>(),
 );
 /* CompanyPositionRx companyPositionRxObj = CompanyPositionRx(
   empty: CompanyPositionModel(),
