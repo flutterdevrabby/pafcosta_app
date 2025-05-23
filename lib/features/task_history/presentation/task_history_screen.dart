@@ -1,14 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:intl/intl.dart';
 import 'package:pafcosta/common_widgets/custom_button.dart';
+import 'package:pafcosta/constants/app_constants.dart';
+import 'package:pafcosta/helpers/di.dart';
 
 import '../../../common_widgets/custom_appbar.dart';
+import '../../../common_widgets/loading_indicators.dart';
 import '../../../constants/text_font_style.dart';
 import '../../../gen/colors.gen.dart';
 import '../../../helpers/all_routes.dart';
 import '../../../helpers/navigation_service.dart';
 import '../../../helpers/ui_helpers.dart';
+import '../../../networks/api_acess.dart';
 import '../../home/widgets/custom_drawer_widget.dart';
+import '../data/models/history_task_model.dart';
 import '../widgets/task_history_tile_widget.dart';
 
 class TaskHistoryScreen extends StatefulWidget {
@@ -19,6 +25,13 @@ class TaskHistoryScreen extends StatefulWidget {
 }
 
 class _TaskHistoryScreenState extends State<TaskHistoryScreen> {
+  @override
+  void initState() {
+    super.initState();
+
+    historyTaskRxObj.historyTaskRx(userId: appData.read(kKeyUserId));
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -59,22 +72,62 @@ class _TaskHistoryScreenState extends State<TaskHistoryScreen> {
             UIHelper.verticalSpace(20.h),
 
             //todays List of Task Items
-            ListView.builder(
-              itemCount: 1,
-              physics: NeverScrollableScrollPhysics(),
-              shrinkWrap: true,
-              itemBuilder: (_, index) {
-                return Padding(
-                  padding: EdgeInsets.symmetric(vertical: 10.h),
-                  child: TaskHistoryTileWidget(
-                    backgroundColor: AppColors.c28A745,
-                    isTask: 'Aprovado',
-                    time: '08:30',
-                    points: '0.1 pontos ganhos',
-                    title: 'Registo de picagens',
-                    subtitle: 'Entrada ao trabalho.',
-                  ),
-                );
+            StreamBuilder<HistoryTaskModel>(
+              stream: historyTaskRxObj.historyTaskRxStream,
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                  return Center(child: loadingIndicatorCircle());
+                } else if (snapshot.hasData) {
+                  return Center(child: Text('Something went wrong'));
+                } else if (snapshot.hasData) {
+                  return ListView.builder(
+                    itemCount: snapshot.data?.data?.length,
+                    physics: NeverScrollableScrollPhysics(),
+                    shrinkWrap: true,
+                    itemBuilder: (_, index) {
+                      final data = snapshot.data?.data?[index];
+
+                      return Padding(
+                        padding: EdgeInsets.symmetric(vertical: 10.h),
+                        child: TaskHistoryTileWidget(
+                          backgroundColor:
+                              data?.status == 'approved'
+                                  ? AppColors.c28A745
+                                  : data?.status == 'pending'
+                                  ? AppColors.cFFA500
+                                  : data?.status == 'rejected'
+                                  ? AppColors.cDC3545
+                                  : Colors.grey,
+                          isTask: data?.status ?? '',
+                          time: DateFormat("HH:mm").format(
+                            DateFormat(
+                              "dd/MM/yyyy HH:mm:ss",
+                            ).parse(data?.datetimeSubmission ?? ''),
+                          ),
+                          points: '${data?.basePoints ?? ''} pontos ganhos',
+                          title: data?.parentTask?.title ?? '',
+                          subtitle: data?.parentTask?.description ?? '',
+
+                          /*   isTask: 'Aprovado',
+                          time: '08:30',
+                          points: '0.1 pontos ganhos',
+                          title: 'Registo de picagens',
+
+
+
+
+
+
+
+                          subtitle: 'Entrada ao trabalho.', */
+                        ),
+                      );
+                    },
+                  );
+                } else {
+                  // return Text('No data found');
+                  return SizedBox.shrink();
+                }
               },
             ),
             UIHelper.verticalSpace(20.h),
@@ -83,8 +136,9 @@ class _TaskHistoryScreenState extends State<TaskHistoryScreen> {
               style: TextFontStyle.textStyle15c101820NunitoW700,
             ),
             UIHelper.verticalSpace(20.h),
+
             //Yeasterday List of Task Items
-            ListView.builder(
+            /* ListView.builder(
               itemCount: 10,
               physics: NeverScrollableScrollPhysics(),
               shrinkWrap: true,
@@ -93,7 +147,7 @@ class _TaskHistoryScreenState extends State<TaskHistoryScreen> {
                   padding: EdgeInsets.symmetric(vertical: 10.h),
                   child: TaskHistoryTileWidget(
                     backgroundColor: AppColors.cFFA500,
-                    isTask: 'Pendente',
+                    isTask: 'Pendentes',
                     time: '08:30',
                     points: '0.1 pontos ganhos',
                     title: 'Registo de picagens',
@@ -101,8 +155,7 @@ class _TaskHistoryScreenState extends State<TaskHistoryScreen> {
                   ),
                 );
               },
-            ),
-
+            ), */
             CustomButton(
               color: AppColors.cF1C400,
               borderRadius: 15.r,

@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:pafcosta/features/record_evidance/model/record_media__model.dart';
@@ -61,6 +63,7 @@ class RecordEvidanceMediaProvider extends ChangeNotifier {
           fileExtension: fileExtension,
           sizeInMB: fileSizeInMB,
           fileName: file.name,
+          path: file.path,
         ),
       );
 
@@ -92,15 +95,30 @@ class RecordEvidanceMediaProvider extends ChangeNotifier {
             'jpeg',
             'png',
             'mp4',
+            'webp',
+            'ogg',
+            'pdf',
+            'odt',
+            'doc',
+            'docx',
+            'xls',
+            'xlsx',
+            'odc',
           ].contains(fileExtension);
 
           if (!isValidFormat) {
             ToastUtil.showShortToast(
               title: 'Invalid File',
-              message:
-                  '${file.name} is not supported. Only JPG, PNG, and MP4 formats are allowed.',
+              message: '${file.name} is not supported.',
             );
             continue;
+          }
+          if (!await File(file.path).exists()) {
+            ToastUtil.showShortToast(
+              title: 'File not found',
+              message: '${file.name} does not exist.',
+            );
+            return; // or continue; in the loop
           }
 
           if (fileSizeInMB > 100) {
@@ -125,6 +143,7 @@ class RecordEvidanceMediaProvider extends ChangeNotifier {
               fileExtension: fileExtension,
               sizeInMB: fileSizeInMB,
               fileName: file.name,
+              path: file.path,
             ),
           );
         }
@@ -141,6 +160,11 @@ class RecordEvidanceMediaProvider extends ChangeNotifier {
 
   void cleanMedia(int index) {
     mediaList.removeAt(index);
+    notifyListeners();
+  }
+
+  void cleanMediaAll() {
+    mediaList.clear();
     notifyListeners();
   }
 }

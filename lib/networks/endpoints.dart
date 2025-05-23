@@ -25,7 +25,7 @@ final class Endpoints {
 
   //Authentication Section
   static String logIn() => "/wp-json/rdo-jwt-auth/v1/token";
-  static String signup() => "https://sandbox.iva.makeasy.pt";
+  static String signup() => "/wp-json/rdo-task-points/v1/register-user";
   static String companyJobPosition() =>
       "/wp-json/rdo-task-points/v1/job-positions";
 
@@ -42,7 +42,11 @@ final class Endpoints {
   static String addLikePost(int id) =>
       "/wp-json/rdo-task-points/v1/social-posts/:$id/like";
 
-  static String taskPost() => "/wp-json/rdo-task-points/v1/submit-task";
+  static String taskPost() => "/wp-json/rdo-task-points/v1/user-tasks/submit-task";
+  static String historytask({required int userId}) => "/wp-json/rdo-task-points/v1/user-tasks/submitted-tasks?user_id=$userId";
+  static String userPoints({required int userId}) => "/wp-json/rdo-task-points/v1/user-points?user_id=$userId";
+    static String rankingLevel() => "/wp-json/rdo-task-points/v1/user-points/levels";
+    
 
   /* // static String pro({required int categoryId}) => "/api/providers?category_id=$categoryId";
   static String providers({

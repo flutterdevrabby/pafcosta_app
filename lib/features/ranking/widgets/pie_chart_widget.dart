@@ -7,7 +7,9 @@ import 'package:pafcosta/gen/colors.gen.dart';
 import '../model/pie_chart_model.dart';
 
 class PieChartWidget extends StatefulWidget {
-  const PieChartWidget({super.key});
+
+  final List<PieChartModel> pieChartList;
+ const PieChartWidget({super.key, required this.pieChartList});
 
   @override
   State<PieChartWidget> createState() => _PieChartWidgetState();
@@ -15,13 +17,13 @@ class PieChartWidget extends StatefulWidget {
 
 class _PieChartWidgetState extends State<PieChartWidget> {
 
-   final List<PieChartModel>  pieChartList = [
-      PieChartModel(color: AppColors.cFFFFFF, title: '8'),
+  /*  final List<PieChartModel>  pieChartList = [
+      PieChartModel(color: AppColors.cFFFFFF, title: '81'),
       PieChartModel(color: AppColors.c934830, title: '20'),
       PieChartModel(color: AppColors.cB4B6B4, title: '47'),
       PieChartModel(color: AppColors.cBD9B16, title: '2'),
       //  MyData(value: 50, color: Colors.amber, title: ''),
-    ];
+    ]; */
   int _touchedIndex = 0;
   @override
   Widget build(BuildContext context) {
@@ -52,7 +54,7 @@ class _PieChartWidgetState extends State<PieChartWidget> {
           ),
     
           sections:
-              pieChartList.asMap().entries.map((mapEntry) {
+          widget.    pieChartList.asMap().entries.map((mapEntry) {
                 final index = mapEntry.key;
                 final data = mapEntry.value;
                 //     final isTouched = _touchedIndex == index;

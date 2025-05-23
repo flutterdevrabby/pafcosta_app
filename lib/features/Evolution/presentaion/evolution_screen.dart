@@ -17,6 +17,7 @@ import '../../../helpers/di.dart';
 import '../../../helpers/navigation_service.dart';
 import '../../../networks/api_acess.dart';
 import '../../home/widgets/custom_drawer_widget.dart';
+import '../data/rx_get/model/evolution_model.dart';
 import '../widgets/cicular_percentage_widget.dart';
 import '../widgets/evolution_earn_point_registration_widget.dart';
 import '../widgets/evolution_tab_bar_widget.dart';
@@ -32,8 +33,11 @@ class _EvolutionScreenState extends State<EvolutionScreen> {
   @override
   void initState() {
     super.initState();
+    evoluationRxObj.evoluationRx(userId: appData.read(kKeyUserId));
     coreTaskRxObj.coreTask(userId: appData.read(kKeyUserId));
   }
+
+  String? currentLevel;
 
   @override
   Widget build(BuildContext context) {
@@ -57,7 +61,8 @@ class _EvolutionScreenState extends State<EvolutionScreen> {
             EvoluationTabBarWidget(),
 
             UIHelper.verticalSpace(20.h),
-            Row(
+
+            /*   Row(
               children: [
                 CircleAvatar(
                   maxRadius: 12.r,
@@ -72,15 +77,38 @@ class _EvolutionScreenState extends State<EvolutionScreen> {
 
                 Expanded(
                   child: Text(
-                    'Hoje',
+                    currentLevel ?? '',
+                    //  'Hoje',
                     textAlign: TextAlign.center,
                     style: TextFontStyle.textStyle15c101820NunitoW700,
                   ),
                 ),
               ],
+            ), */
+            Center(
+              child: Text(
+                currentLevel ?? '',
+
+                //  'Hoje',
+                textAlign: TextAlign.center,
+                style: TextFontStyle.textStyle15c101820NunitoW700,
+              ),
             ),
-            UIHelper.verticalSpace(60.h),
-            CicularPercentageWidget(),
+            UIHelper.verticalSpace(20.h),
+            StreamBuilder<EvoluationModel>(
+              stream: evoluationRxObj.evoluationRxStream,
+              builder: (context, snapshot) {
+                if (snapshot.hasData) {
+                  currentLevel = snapshot.data?.data?.currentLevel ?? '';
+
+                  return CicularPercentageWidget(
+                    points: snapshot.data?.data?.totalPoints?.toString() ?? '',
+                  );
+                } else {
+                  return SizedBox.shrink();
+                }
+              },
+            ),
             UIHelper.verticalSpace(60.h),
 
             Row(
@@ -147,11 +175,11 @@ class _EvolutionScreenState extends State<EvolutionScreen> {
                     physics: NeverScrollableScrollPhysics(),
                     itemCount: snapshot.data?.data?.length,
                     itemBuilder: (_, index) {
-
                       return Padding(
                         padding: EdgeInsets.symmetric(vertical: 10.h),
                         child: EvoluationEarnPointRegistrationWidget(
-                          points: '${snapshot.data?.data![index].points} pontos',
+                          points:
+                              '${snapshot.data?.data![index].points} pontos',
                           subtitle: '${snapshot.data?.data![index].title}',
                           /*   onPressed: () {
                           if (index == 0) {

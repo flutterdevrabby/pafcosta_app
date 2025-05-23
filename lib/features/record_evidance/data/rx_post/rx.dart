@@ -13,20 +13,23 @@ final class PostSubmitTaskRx extends RxResponseInt<PostSubmitTaskModel> {
 
   PostSubmitTaskRx({required super.empty, required super.dataFetcher});
 
-  ValueStream<PostSubmitTaskModel> get postSubmitTaskStream => dataFetcher.stream;
+  ValueStream<PostSubmitTaskModel> get postSubmitTaskStream =>
+      dataFetcher.stream;
 
   Future<bool> postSubmitTaskRx({
-    required int taskId,
+    required String userId,
+    required String taskId,
     required String teamName,
     required String description,
     required List<String> attachments,
   }) async {
     try {
-       PostSubmitTaskModel data = await api.postSubmitTask(
+      PostSubmitTaskModel data = await api.postSubmitTask(
+        userId: userId,
         taskId: taskId,
         description: teamName,
         teamName: description,
-       attachments: attachments,
+        attachments: attachments,
       );
       handleSuccessWithReturn(data);
       return true;
@@ -35,20 +38,18 @@ final class PostSubmitTaskRx extends RxResponseInt<PostSubmitTaskModel> {
     }
   }
 
-  
-
   @override
   handleErrorWithReturn(dynamic error) {
     if (error is DioException) {
       if (error.response!.statusCode == 400) {
         ToastUtil.showShortToast(
           title: 'Warning',
-          message: error.response!.data["error"],
+          message: error.response!.data["message"].toString(),
         );
       } else {
         ToastUtil.showShortToast(
           title: 'Warning',
-          message: error.response!.data["error"],
+          message: error.response!.data["message"].toString(),
         );
       }
     }

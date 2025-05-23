@@ -1,20 +1,29 @@
+import 'dart:developer';
+
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:pafcosta/common_widgets/custom_text_form_field.dart';
+import 'package:pafcosta/constants/app_constants.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
 import 'package:pafcosta/gen/assets.gen.dart';
+import 'package:pafcosta/helpers/di.dart';
+import 'package:pafcosta/helpers/loading_helper.dart';
 import 'package:pafcosta/helpers/ui_helpers.dart';
 import 'package:pafcosta/provider/record_evidance_media_provider.dart';
 import 'package:provider/provider.dart';
 
+import '../../../common_widgets/custom_alert_dialog.dart';
 import '../../../common_widgets/custom_appbar.dart';
 import '../../../common_widgets/custom_button.dart';
 import '../../../common_widgets/custom_drop_down_widget.dart';
 import '../../../common_widgets/media_picker_widget.dart';
 import '../../../common_widgets/media_progress.dart';
 import '../../../gen/colors.gen.dart';
+import '../../../helpers/all_routes.dart';
+import '../../../helpers/navigation_service.dart';
+import '../../../networks/api_acess.dart';
 import '../../home/widgets/custom_drawer_widget.dart';
 
 class RecordEvidanceScreen extends StatefulWidget {
@@ -25,8 +34,8 @@ class RecordEvidanceScreen extends StatefulWidget {
 }
 
 class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
-  final TextEditingController _breveController = TextEditingController();
-  final TextEditingController _nomeController = TextEditingController();
+  final TextEditingController _descripController = TextEditingController();
+  final TextEditingController _nameController = TextEditingController();
 
   bool isChecked = false;
 
@@ -40,7 +49,11 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
   final List<String> _dropDownItems = ['Item 1', 'Item 2', 'Item 3', 'Item 4'];
   @override
   Widget build(BuildContext context) {
-    final provider = Provider.of<RecordEvidanceMediaProvider>(context);
+    final provider = Provider.of<RecordEvidanceMediaProvider>(
+      context,
+      listen: false,
+    );
+
     return Scaffold(
       endDrawer: const CustomDrawerWidget(),
       appBar: CustomAppBar(
@@ -48,7 +61,7 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
         title: 'Registar Evidência',
       ),
       body: SingleChildScrollView(
-        padding: EdgeInsets.symmetric(horizontal: 15.w),
+        padding: EdgeInsets.symmetric(horizontal: 20.w),
         physics: BouncingScrollPhysics(),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -89,7 +102,7 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
             CustomTextFormField(
               hintText: 'Breve descrição da situação que ocorreu',
               hintStyle: TextFontStyle.textStyle15cB4B6B4NunitoSansw400,
-              controller: _breveController,
+              controller: _descripController,
             ),
             UIHelper.verticalSpace(20.h),
 
@@ -103,7 +116,7 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
               hintText: 'Equipa a que pretence',
               hintStyle: TextFontStyle.textStyle15cB4B6B4NunitoSansw400,
               onTap: () {},
-              controller: _nomeController,
+              controller: _nameController,
               maxLines: 4,
             ),
             UIHelper.verticalSpace(20.h),
@@ -266,12 +279,16 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
             CustomButton(
               buttonName: 'Enviar',
               onPressed: () {
-                /*   postSubmitTaskModelObj
+                final filePaths =
+                    provider.mediaList.map((media) => media.path).toList();
+
+                postSubmitTaskModelObj
                     .postSubmitTaskRx(
-                      taskId: taskId,
-                      teamName: teamName,
-                      description: description,
-                      attachments: attachments,
+                      userId: appData.read(kKeyUserId).toString(),
+                      taskId: '43',
+                      teamName: _nameController.text.toString(),
+                      description: _descripController.text.toString(),
+                      attachments: filePaths,
                     )
                     .waitingForFutureWithoutBg()
                     .then((success) {
@@ -309,7 +326,9 @@ class _RecordEvidanceScreenState extends State<RecordEvidanceScreen> {
                               'A sua evidência foi enviada para validação. Após aprovação, ganhará os respetivos pontos conforme a tarefa registada. Obrigado por contribuir para a segurança!',
                         );
                       }
-                    }); */
+                    });
+
+                provider.cleanMediaAll();
               },
               color: AppColors.cF1C400,
               side: BorderSide.none,

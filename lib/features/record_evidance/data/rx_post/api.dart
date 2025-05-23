@@ -11,17 +11,24 @@ final class PostSubmitTaskApi {
   static PostSubmitTaskApi get instance => _singleton;
 
   Future<PostSubmitTaskModel> postSubmitTask({
-    required int taskId,
+    required String userId,
+    required String taskId,
     required String teamName,
     required String description,
     required List<String> attachments,
   }) async {
     try {
+// Convert file paths to MultipartFiles
+      List<MultipartFile> files = await Future.wait(attachments.map((path) =>
+       MultipartFile.fromFile(path)).toList());
+
+
       FormData formData = FormData.fromMap({
+        "user_id": userId,
         "task_id": taskId,
         "team_name": teamName,
         "description": description,
-        "attachments": attachments,
+        "attachments[]": files,//  // List of MultipartFile
       });
 
       Response response = await postHttp(Endpoints.taskPost(), formData);

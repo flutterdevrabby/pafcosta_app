@@ -6,13 +6,14 @@ import 'package:percent_indicator/percent_indicator.dart';
 import '../../../gen/colors.gen.dart';
 
 class CicularPercentageWidget extends StatelessWidget {
-  const CicularPercentageWidget({super.key});
+  final String points;
+  const CicularPercentageWidget({super.key, required this.points});
 
   @override
   Widget build(BuildContext context) {
     return Center(
       child: CircularPercentIndicator(
-        radius: 80.r,
+        radius: 120.r,
         lineWidth: 16.w,
         percent: 0.75,
         animation: true,
@@ -27,7 +28,7 @@ class CicularPercentageWidget extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
-              '45',
+              points,
               style: TextFontStyle.textStyle16c101820Nunitow700.copyWith(
                 fontSize: 38.sp,
                 fontFamily: 'NunitoSans',

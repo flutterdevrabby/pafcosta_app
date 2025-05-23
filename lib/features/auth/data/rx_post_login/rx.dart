@@ -36,13 +36,10 @@ final class PostLoginRx extends RxResponseInt<PostLoginModel> {
 
   @override
   handleSuccessWithReturn(PostLoginModel data) {
-   // appData.write(kKeyUserNiceName, data.data?.userNicename ?? '');
 
     appData.write(kKeyUserId, data.data?.userId!);
     appData.write(kEmail, data.data?.userEmail!);
     appData.write(kKeyUserDisplayName, data.data?.userDisplayName ?? '');
-    
-
     var token = data.data!.token!;
     appData.write(kKeyAccessToken, token);
     appData.write(kKeyIsLoggedIn, true);
@@ -57,12 +54,12 @@ final class PostLoginRx extends RxResponseInt<PostLoginModel> {
       if (error.response!.statusCode == 400) {
         ToastUtil.showShortToast(
           title: 'Warning',
-          message: error.response!.data["error"],
+          message: error.response!.data["message"],
         );
       } else {
         ToastUtil.showShortToast(
           title: 'Warning',
-          message: error.response!.data["error"],
+          message: error.response!.data["message"],
         );
       }
     }

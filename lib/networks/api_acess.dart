@@ -1,9 +1,14 @@
 import 'package:rxdart/rxdart.dart';
+
+import '../features/Evolution/data/rx_get/model/evolution_model.dart';
+import '../features/Evolution/data/rx_get/rx.dart';
 import '../features/auth/data/rx_post_login/model/post_login_model.dart';
 import '../features/auth/data/rx_post_login/rx.dart';
 import '../features/edit_profile/data/rx_get_profile/model/profile_model.dart';
 import '../features/edit_profile/data/rx_get_profile/rx.dart';
 import '../features/edit_profile/data/rx_post_profile/rx.dart';
+import '../features/ranking/data/models/ranking_model.dart';
+import '../features/ranking/data/rx_get/rx.dart';
 import '../features/record_evidance/data/model/post_submit_task_model.dart';
 import '../features/record_evidance/data/rx_post/rx.dart';
 import '../features/social/data/model/get_social_post_model.dart';
@@ -12,6 +17,8 @@ import '../features/social/data/rx_get_social_post/rx.dart';
 import '../features/social/data/rx_post_like/rx.dart';
 import '../features/task/data/rx_get/model/core_task_model.dart';
 import '../features/task/data/rx_get/rx.dart';
+import '../features/task_history/data/models/history_task_model.dart';
+import '../features/task_history/data/rx_get/rx.dart';
 
 PostLoginRx postLoginRxObj = PostLoginRx(
   empty: PostLoginModel(),
@@ -40,6 +47,18 @@ PostProfileRx postProfileRxObj = PostProfileRx(
 CoreTaskRx coreTaskRxObj = CoreTaskRx(
   empty: CoreTaskModel(),
   dataFetcher: BehaviorSubject<CoreTaskModel>(),
+);
+HistoryTaskRx historyTaskRxObj = HistoryTaskRx(
+  empty: HistoryTaskModel(),
+  dataFetcher: BehaviorSubject<HistoryTaskModel>(),
+);
+EvoluationRx evoluationRxObj = EvoluationRx(
+  empty: EvoluationModel(),
+  dataFetcher: BehaviorSubject<EvoluationModel>(),
+);
+RankingLevelRx rankingLevelRxObj = RankingLevelRx(
+  empty: RankingLevelModel(),
+  dataFetcher: BehaviorSubject<RankingLevelModel>(),
 );
 /* CompanyPositionRx companyPositionRxObj = CompanyPositionRx(
   empty: CompanyPositionModel(),
