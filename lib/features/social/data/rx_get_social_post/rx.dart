@@ -16,9 +16,12 @@ final class GetSocailPostRx extends RxResponseInt<GetSocialPostModel> {
   ValueStream<GetSocialPostModel> get getSocialPostRxStream =>
       dataFetcher.stream;
 
-  Future<bool> getSocialPostRx() async {
+  Future<bool> getSocialPostRx({bool? isCompany, bool? trendings}) async {
     try {
-      GetSocialPostModel data = await api.getSocialPost();
+      GetSocialPostModel data = await api.getSocialPost(
+        isCompany: isCompany,
+        trendings: trendings,
+      );
       handleSuccessWithReturn(data);
       return true;
     } catch (error) {

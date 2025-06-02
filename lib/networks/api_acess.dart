@@ -11,8 +11,10 @@ import '../features/ranking/data/models/ranking_model.dart';
 import '../features/ranking/data/rx_get/rx.dart';
 import '../features/record_evidance/data/model/post_submit_task_model.dart';
 import '../features/record_evidance/data/rx_post/rx.dart';
+import '../features/social/data/model/get_comments_model.dart';
 import '../features/social/data/model/get_social_post_model.dart';
 import '../features/social/data/model/post_like_model.dart';
+import '../features/social/data/rx_get_comments/rx.dart';
 import '../features/social/data/rx_get_social_post/rx.dart';
 import '../features/social/data/rx_post_like/rx.dart';
 import '../features/task/data/rx_get/model/core_task_model.dart';
@@ -59,6 +61,10 @@ EvoluationRx evoluationRxObj = EvoluationRx(
 RankingLevelRx rankingLevelRxObj = RankingLevelRx(
   empty: RankingLevelModel(),
   dataFetcher: BehaviorSubject<RankingLevelModel>(),
+);
+GetCommentsRx getCommentsRxObj = GetCommentsRx(
+  empty: GetCommentsModel(),
+  dataFetcher: BehaviorSubject<GetCommentsModel>(),
 );
 /* CompanyPositionRx companyPositionRxObj = CompanyPositionRx(
   empty: CompanyPositionModel(),

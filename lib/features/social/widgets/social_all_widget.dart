@@ -15,6 +15,7 @@ import '../../../gen/colors.gen.dart';
 import '../../../helpers/all_routes.dart';
 import '../../../networks/api_acess.dart';
 import '../../../provider/social_news_view_provider.dart';
+import '../data/model/get_social_post_model.dart';
 
 // Tudo that means Instead of english =>> All
 class SocialAllWidget extends StatefulWidget {
@@ -23,7 +24,7 @@ class SocialAllWidget extends StatefulWidget {
   final String time;
   final String desination;
   final String description;
-  final List<String>? onboardImageList;
+  final List<OnboardImageVideo>? onboardImageVideoList;
   final int likeCount;
   final int commentsCount;
   final int index;
@@ -35,7 +36,7 @@ class SocialAllWidget extends StatefulWidget {
     required this.time,
     required this.desination,
     required this.description,
-    required this.onboardImageList,
+    required this.onboardImageVideoList,
     required this.likeCount,
     required this.commentsCount,
     required this.index,
@@ -73,10 +74,13 @@ class _SocialAllWidgetState extends State<SocialAllWidget> {
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
               //Author Image
-              CustomCachedNetworkImage(
-                imageUrl: widget.authorPhoto,
-                width: 35.w,
-                height: 35.h,
+              ClipRRect(
+                borderRadius: BorderRadius.circular(20.r),
+                child: CustomCachedNetworkImage(
+                  imageUrl: widget.authorPhoto,
+                  width: 35.w,
+                  height: 35.h,
+                ),
               ),
 
               UIHelper.horizontalSpace(10.w),
@@ -113,39 +117,52 @@ class _SocialAllWidgetState extends State<SocialAllWidget> {
             style: TextFontStyle.textStyle15c101820NunitoSansW400,
           ),
           UIHelper.verticalSpace(10.h),
-          CarouselSlider.builder(
-            itemCount: widget.onboardImageList?.length,
-            carouselController: _carouselController,
-            itemBuilder: (_, itemIndex, pageViewIndex) {
-              final onboardImageItem = widget.onboardImageList?[itemIndex];
-              return ClipRRect(
+
+          (widget.onboardImageVideoList == null ||
+                  widget.onboardImageVideoList!.isEmpty)
+              ? ClipRRect(
                 borderRadius: BorderRadius.circular(20.r),
-                child: CustomCachedNetworkImage(
-                  imageUrl: onboardImageItem ?? '',
+                child: Image.asset(
+                  Assets.images.noImageAvailable.path,
+                  height: 200.h,
                   width: 1.sw,
+                  fit: BoxFit.cover,
                 ),
-              );
-            },
-            options: CarouselOptions(
-              height: 200.h,
-              autoPlay: true,
-              viewportFraction: 1,
-              autoPlayInterval: Duration(seconds: 3),
-              enlargeCenterPage: true,
-              onPageChanged: (index, reason) {
-                setState(() {
-                  _currentIndex = index;
-                });
-              },
-              scrollDirection: Axis.horizontal,
-            ),
-          ),
+              )
+              : CarouselSlider.builder(
+                itemCount: widget.onboardImageVideoList?.length,
+                carouselController: _carouselController,
+                itemBuilder: (_, itemIndex, pageViewIndex) {
+                  final onboardImageItem =
+                      widget.onboardImageVideoList?[itemIndex];
+                  return ClipRRect(
+                    borderRadius: BorderRadius.circular(20.r),
+                    child: CustomCachedNetworkImage(
+                      imageUrl: onboardImageItem?.imageUrl ?? '',
+                      width: 1.sw,
+                    ),
+                  );
+                },
+                options: CarouselOptions(
+                  height: 200.h,
+                  autoPlay: true,
+                  viewportFraction: 1,
+                  autoPlayInterval: Duration(seconds: 3),
+                  enlargeCenterPage: true,
+                  onPageChanged: (index, reason) {
+                    setState(() {
+                      _currentIndex = index;
+                    });
+                  },
+                  scrollDirection: Axis.horizontal,
+                ),
+              ),
 
           UIHelper.verticalSpace(20.h),
           Center(
             child: SmoothPageIndicator(
               controller: PageController(initialPage: _currentIndex),
-              count: widget.onboardImageList!.length,
+              count: widget.onboardImageVideoList!.length,
               effect: WormEffect(
                 dotHeight: 8.h,
                 dotWidth: 8.w,
@@ -186,8 +203,9 @@ class _SocialAllWidgetState extends State<SocialAllWidget> {
                     style: TextFontStyle.textStyle15c000000NunitoW400,
                   ),
 
-                  // Comments
                   UIHelper.horizontalSpace(10.w),
+
+                  // Comments
                   InkWell(
                     onTap: () {
                       Map<String, dynamic> userData = {
@@ -210,6 +228,7 @@ class _SocialAllWidgetState extends State<SocialAllWidget> {
                       fit: BoxFit.none,
                     ),
                   ),
+
                   UIHelper.horizontalSpace(2.w),
                   Text(
                     widget.commentsCount.toString(),

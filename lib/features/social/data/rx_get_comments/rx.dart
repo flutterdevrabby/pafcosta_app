@@ -1,24 +1,24 @@
-/* import 'dart:developer';
+ import 'dart:developer';
 
 import 'package:dio/dio.dart';
 import 'package:rxdart/rxdart.dart';
 
 import '../../../../helpers/toast.dart';
 import '../../../../networks/rx_base.dart';
-import '../model/get_social_post_model.dart';
+import '../model/get_comments_model.dart';
 import 'api.dart';
 
-final class GetSocailPostRx extends RxResponseInt<GetSocialPostModel> {
-  final api = GetCommentsModelApi.instance;
+final class GetCommentsRx extends RxResponseInt<GetCommentsModel> {
+  final api = GetCommentsApi.instance;
 
-  GetSocailPostRx({required super.empty, required super.dataFetcher});
+  GetCommentsRx({required super.empty, required super.dataFetcher});
 
-  ValueStream<GetSocialPostModel> get getSocialPostRxStream =>
+  ValueStream<GetCommentsModel> get getCommentsRxStream =>
       dataFetcher.stream;
 
-  Future<bool> getSocialPostRx() async {
+  Future<bool> getCommentsRx({required int id}) async {
     try {
-      GetSocialPostModel data = await api.getSocialPost();
+      GetCommentsModel data = await api.getComments(id: id);
       handleSuccessWithReturn(data);
       return true;
     } catch (error) {
@@ -46,4 +46,4 @@ final class GetSocailPostRx extends RxResponseInt<GetSocialPostModel> {
     return false;
   }
 }
- */
+ 

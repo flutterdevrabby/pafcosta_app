@@ -12,9 +12,11 @@ final class GetSocialPostApi {
   GetSocialPostApi._internal();
   static GetSocialPostApi get instance => _singleton;
 
-  Future<GetSocialPostModel> getSocialPost() async {
+  Future<GetSocialPostModel> getSocialPost({
+  bool? isCompany, bool? trendings
+  }) async {
     try {
-      Response response = await getHttp(Endpoints.socailPost());
+      Response response = await getHttp(Endpoints.socailPost(isCompany: isCompany,trendings: trendings));
       if (response.statusCode == 200 || response.statusCode == 201) {
         GetSocialPostModel data = GetSocialPostModel.fromRawJson(
           json.encode(response.data),

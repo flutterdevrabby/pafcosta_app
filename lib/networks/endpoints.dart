@@ -37,16 +37,34 @@ final class Endpoints {
       "/wp-json/rdo-task-points/v1/update-user-profile";
 
   //Socail Bottom Bar
-  static String socailPost() => "/wp-json/rdo-task-points/v1/social-posts";
+ static String socailPost({bool? isCompany, bool? trendings}) {
+  final params = <String, String>{};
+  if (isCompany != null) params['is_company_post'] = isCompany.toString();
+  if (trendings != null) params['trendings'] = trendings.toString();
+
+  if (params.isEmpty) return "/wp-json/rdo-task-points/v1/social-posts";
+
+  final query = params.entries
+      .map((e) => "${e.key}=${Uri.encodeComponent(e.value)}")
+      .join('&');
+
+  return "/wp-json/rdo-task-points/v1/social-posts?$query";
+}
+
+  static String getComments({required int id}) =>
+      "/wp-json/rdo-task-points/v1/social-posts/comments?post_id=$id";
 
   static String addLikePost(int id) =>
       "/wp-json/rdo-task-points/v1/social-posts/:$id/like";
 
-  static String taskPost() => "/wp-json/rdo-task-points/v1/user-tasks/submit-task";
-  static String historytask({required int userId}) => "/wp-json/rdo-task-points/v1/user-tasks/submitted-tasks?user_id=$userId";
-  static String userPoints({required int userId}) => "/wp-json/rdo-task-points/v1/user-points?user_id=$userId";
-    static String rankingLevel() => "/wp-json/rdo-task-points/v1/user-points/levels";
-    
+  static String taskPost() =>
+      "/wp-json/rdo-task-points/v1/user-tasks/submit-task";
+  static String historytask({required int userId}) =>
+      "/wp-json/rdo-task-points/v1/user-tasks/submitted-tasks?user_id=$userId";
+  static String userPoints({required int userId}) =>
+      "/wp-json/rdo-task-points/v1/user-points?user_id=$userId";
+  static String rankingLevel() =>
+      "/wp-json/rdo-task-points/v1/user-points/levels";
 
   /* // static String pro({required int categoryId}) => "/api/providers?category_id=$categoryId";
   static String providers({
