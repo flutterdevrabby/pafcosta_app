@@ -1,21 +1,21 @@
 import 'dart:convert';
 
-class CommentsPostModel {
+class CommentsModel {
     final bool? success;
     final String? message;
     final List<Datum>? data;
 
-    CommentsPostModel({
+    CommentsModel({
         this.success,
         this.message,
         this.data,
     });
 
-    factory CommentsPostModel.fromRawJson(String str) => CommentsPostModel.fromJson(json.decode(str));
+    factory CommentsModel.fromRawJson(String str) => CommentsModel.fromJson(json.decode(str));
 
     String toRawJson() => json.encode(toJson());
 
-    factory CommentsPostModel.fromJson(Map<String, dynamic> json) => CommentsPostModel(
+    factory CommentsModel.fromJson(Map<String, dynamic> json) => CommentsModel(
         success: json["success"],
         message: json["message"],
         data: json["data"] == null ? [] : List<Datum>.from(json["data"]!.map((x) => Datum.fromJson(x))),
@@ -71,11 +71,13 @@ class Datum {
 class Author {
     final String? id;
     final String? name;
+    final String? designation;
     final String? avatar;
 
     Author({
         this.id,
         this.name,
+        this.designation,
         this.avatar,
     });
 
@@ -86,12 +88,14 @@ class Author {
     factory Author.fromJson(Map<String, dynamic> json) => Author(
         id: json["id"],
         name: json["name"],
+        designation: json["designation"],
         avatar: json["avatar"],
     );
 
     Map<String, dynamic> toJson() => {
         "id": id,
         "name": name,
+        "designation": designation,
         "avatar": avatar,
     };
 }

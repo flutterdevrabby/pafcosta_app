@@ -1,15 +1,37 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../common_widgets/loading_indicators.dart';
 import '../../../constants/text_font_style.dart';
 import '../../../gen/colors.gen.dart';
-import '../../../networks/api_acess.dart';
-import '../data/model/get_social_post_model.dart';
-import 'social_all_widget.dart';
 
-class SocialNewsTabBarWidget extends StatelessWidget {
-  const SocialNewsTabBarWidget({super.key});
+class ThreeTabBarWidget extends StatefulWidget {
+  const ThreeTabBarWidget({super.key});
+
+  @override
+  State<ThreeTabBarWidget> createState() => _ThreeTabBarWidgetState();
+}
+
+class _ThreeTabBarWidgetState extends State<ThreeTabBarWidget>
+    with SingleTickerProviderStateMixin {
+  late TabController _tabController;
+  @override
+  void initState() {
+    super.initState();
+    _tabController = TabController(length: 3, vsync: this);
+    _tabController.addListener(() {
+      if (_tabController.indexIsChanging) {
+        // This triggers when the tab is tapped or changed
+        print('Selected tab index: ${_tabController.index}');
+        // You can also call a callback or setState here
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _tabController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -25,6 +47,7 @@ class SocialNewsTabBarWidget extends StatelessWidget {
               ),
             ),
             child: TabBar(
+              controller: _tabController,
               physics: NeverScrollableScrollPhysics(),
               padding: EdgeInsets.zero,
               labelPadding: EdgeInsets.zero,
@@ -58,7 +81,13 @@ class SocialNewsTabBarWidget extends StatelessWidget {
           Expanded(
             child: TabBarView(
               children: [
-                StreamBuilder<GetSocialPostModel>(
+                // Your tab views here
+                Center(child: Text('Tudo')),
+                Center(child: Text('Empresa')),
+                Center(child: Text('Tendências')),
+
+                //  SocialAllWidget()
+                /*   StreamBuilder<GetSocialPostModel>(
                   stream: getSocailPostRxObj.getSocialPostRxStream,
                   builder: (context, snapshot) {
                     if (snapshot.connectionState == ConnectionState.waiting) {
@@ -91,9 +120,7 @@ class SocialNewsTabBarWidget extends StatelessWidget {
                       return const SizedBox.shrink();
                     }
                   },
-                ),
-
-                
+                ), */
               ],
             ),
           ),

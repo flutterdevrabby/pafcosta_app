@@ -104,15 +104,6 @@ class CreatePublicationWidget extends StatelessWidget {
                               provider.cleanMedia(index);
                             },
                           ),
-
-                          /* IconButton(
-                            iconSize: 25.sp,
-                            color: Colors.red,
-                            onPressed: () {
-                              provider.cleanMedia(index);
-                            },
-                            icon: Icon(Icons.cancel),
-                          ), */
                         ),
                       ],
                     );

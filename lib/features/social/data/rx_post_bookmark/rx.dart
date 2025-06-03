@@ -1,0 +1,58 @@
+import 'dart:developer';
+
+import 'package:dio/dio.dart';
+import 'package:rxdart/rxdart.dart';
+import '../../../../helpers/all_routes.dart';
+import '../../../../helpers/navigation_service.dart';
+import '../../../../helpers/strean_cleaner.dart';
+import '../../../../helpers/toast.dart';
+import '../../../../networks/rx_base.dart';
+import '../model/post_bookmark_model.dart';
+import 'api.dart';
+
+final class PostBookmarkRx extends RxResponseInt<PostBookmarkModel> {
+  final api = PostBookmarkApi.instance;
+
+  PostBookmarkRx({required super.empty, required super.dataFetcher});
+
+  ValueStream get postLikeModelStream => dataFetcher.stream;
+
+  Future<bool> postBookmarkRx({required int id}) async {
+    try {
+       PostBookmarkModel data = await api.postBookmark(id: id);
+      handleSuccessWithReturn(data);
+      return true;
+    } catch (error) {
+      return handleErrorWithReturn(error);
+    }
+  }
+
+  /*   @override
+  handleSuccessWithReturn(PostLikeModel data) {
+    dataFetcher.sink.add(data);
+    return true;
+  } */
+
+  @override
+  handleErrorWithReturn(dynamic error) {
+    if (error is DioException) {
+      if (error.response!.statusCode == 400) {
+        ToastUtil.showShortToast(
+          title: 'Warning',
+          message: error.response!.data,
+        );
+      }  if(error.response!.statusCode == 401){
+        totalDataClean();
+        NavigationService.navigateToUntilReplacement(Routes.logInScreen);
+      }else {
+        ToastUtil.showShortToast(
+          title: 'Warning',
+          message: error.response!.data["error"],
+        );
+      }
+    }
+    log(error.toString());
+    dataFetcher.sink.addError(error);
+    return false;
+  }
+}

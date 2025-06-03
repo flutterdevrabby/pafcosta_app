@@ -4,6 +4,10 @@ import '../features/Evolution/data/rx_get/model/evolution_model.dart';
 import '../features/Evolution/data/rx_get/rx.dart';
 import '../features/auth/data/rx_post_login/model/post_login_model.dart';
 import '../features/auth/data/rx_post_login/rx.dart';
+import '../features/bookmark/data/models/bookmark_model.dart';
+import '../features/bookmark/data/rx_get_bookmark/rx.dart';
+import '../features/comments/data/models/post_comment_model.dart';
+import '../features/comments/data/rx_post_comments/rx.dart';
 import '../features/edit_profile/data/rx_get_profile/model/profile_model.dart';
 import '../features/edit_profile/data/rx_get_profile/rx.dart';
 import '../features/edit_profile/data/rx_post_profile/rx.dart';
@@ -11,10 +15,15 @@ import '../features/ranking/data/models/ranking_model.dart';
 import '../features/ranking/data/rx_get/rx.dart';
 import '../features/record_evidance/data/model/post_submit_task_model.dart';
 import '../features/record_evidance/data/rx_post/rx.dart';
+import '../features/social/data/model/get_comments_model.dart';
 import '../features/social/data/model/get_social_post_model.dart';
+import '../features/social/data/model/post_bookmark_model.dart';
 import '../features/social/data/model/post_like_model.dart';
+import '../features/social/data/rx_get_comments/rx.dart';
 import '../features/social/data/rx_get_social_post/rx.dart';
+import '../features/social/data/rx_post_bookmark/rx.dart';
 import '../features/social/data/rx_post_like/rx.dart';
+import '../features/social/data/rx_post_submit/rx.dart';
 import '../features/task/data/rx_get/model/core_task_model.dart';
 import '../features/task/data/rx_get/rx.dart';
 import '../features/task_history/data/models/history_task_model.dart';
@@ -59,6 +68,26 @@ EvoluationRx evoluationRxObj = EvoluationRx(
 RankingLevelRx rankingLevelRxObj = RankingLevelRx(
   empty: RankingLevelModel(),
   dataFetcher: BehaviorSubject<RankingLevelModel>(),
+);
+GetCommentsRx getCommentsRxObj = GetCommentsRx(
+  empty: CommentsModel(),
+  dataFetcher: BehaviorSubject<CommentsModel>(),
+);
+PostBookmarkRx postBookmarkRxObj = PostBookmarkRx(
+  empty: PostBookmarkModel(),
+  dataFetcher: BehaviorSubject<PostBookmarkModel>(),
+);
+GetBookmarkRx getBookmarkRxObj = GetBookmarkRx(
+  empty: GetBookmarkModel(),
+  dataFetcher: BehaviorSubject<GetBookmarkModel>(),
+);
+PostCommentRx postCommentRxObj = PostCommentRx(
+  empty: PostCommentModel(),
+  dataFetcher: BehaviorSubject<PostCommentModel>(),
+);
+SubmitPostRx submitPostRxObj = SubmitPostRx(
+  empty: {},
+  dataFetcher: BehaviorSubject<Map>(),
 );
 /* CompanyPositionRx companyPositionRxObj = CompanyPositionRx(
   empty: CompanyPositionModel(),

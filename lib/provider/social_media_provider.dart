@@ -130,4 +130,8 @@ class SocialMediaProvider extends ChangeNotifier {
     mediaList.removeAt(index);
     notifyListeners();
   }
+  void cleanAll() {
+    mediaList.clear();
+    notifyListeners();
+  }
 }

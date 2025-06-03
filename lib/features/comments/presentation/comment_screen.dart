@@ -1,142 +1,201 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:pafcosta/common_widgets/custom_button.dart';
-import 'package:pafcosta/common_widgets/custom_text_form_field.dart';
+import 'package:intl/intl.dart';
+import 'package:pafcosta/common_widgets/custom_cached_network_image.dart';
+import 'package:pafcosta/helpers/loading_helper.dart';
+import 'package:pafcosta/helpers/navigation_service.dart';
+import 'package:pafcosta/helpers/toast.dart';
+
 import '../../../common_widgets/custom_appbar.dart';
+import '../../../common_widgets/custom_button.dart';
+import '../../../common_widgets/custom_text_form_field.dart';
 import '../../../constants/text_font_style.dart';
 import '../../../gen/colors.gen.dart';
 import '../../../helpers/ui_helpers.dart';
+import '../../../networks/api_acess.dart';
 import '../../home/widgets/custom_drawer_widget.dart';
+import '../../social/data/model/get_comments_model.dart';
 
-class CommentScreen extends StatelessWidget {
-  final String userImage;
-  final String name;
-  final String desigination;
-  final String description;
-  final String time;
-  const CommentScreen({
-    super.key,
-    required this.userImage,
-    required this.name,
-    required this.desigination,
-    required this.description,
-    required this.time,
-  });
+class CommentScreen extends StatefulWidget {
+  final int id;
+  const CommentScreen({super.key, required this.id});
 
+  @override
+  State<CommentScreen> createState() => _CommentScreenState();
+}
+
+class _CommentScreenState extends State<CommentScreen> {
+  @override
+  void initState() {
+    super.initState();
+    getCommentsRxObj.getCommentsRx(id: widget.id);
+  }
+
+  TextEditingController textEditingController = TextEditingController();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: true,
       endDrawer: const CustomDrawerWidget(),
       appBar: CustomAppBar(
         automaticallyImplyLeading: true,
         title: 'Comentários',
       ),
-
       body: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Container(
-            margin: EdgeInsets.symmetric(horizontal: 15.w, vertical: 15.h),
-            width: 1.sw,
-            padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 15.h),
-            decoration: ShapeDecoration(
-              color: AppColors.cFFFFFF,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(15.r),
-              ),
-              shadows: [
-                BoxShadow(
-                  color: Color(0x0C000000),
-                  blurRadius: 13.r,
-                  offset: Offset(-3.w, 7.h),
-                ),
-              ],
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  children: [
-                    Container(
-                      width: 35.w,
-                      height: 35.h,
-                      decoration: ShapeDecoration(
-                        image: DecorationImage(
-                          image: AssetImage(userImage),
-                          fit: BoxFit.cover,
-                        ),
-                        shape: OvalBorder(),
-                      ),
-                    ),
+          Expanded(
+            child: StreamBuilder<CommentsModel>(
+              stream: getCommentsRxObj.getCommentsRxStream,
+              builder: (context, snapshot) {
+                if (!snapshot.hasData) {
+                  return Center(child: CircularProgressIndicator());
+                } else if (snapshot.data == null ||
+                    snapshot.data!.data == null ||
+                    snapshot.data!.data!.isEmpty) {
+                  return Center(child: Text('Comments not Available'));
+                } else {
+                  return ListView.separated(
+                    padding: EdgeInsets.only(bottom: 10.h, top: 10.h),
+                    itemCount: snapshot.data?.data?.length ?? 0,
+                    separatorBuilder: (_, __) => SizedBox(height: 10.h),
+                    itemBuilder: (_, index) {
+                      var dataIndex = snapshot.data!.data![index];
 
-                    UIHelper.horizontalSpace(10.w),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            name,
-                            style: TextFontStyle.textStyle15c101820NunitoW700,
+                      return Container(
+                        margin: EdgeInsets.symmetric(horizontal: 15.w),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 15.w,
+                          vertical: 15.h,
+                        ),
+                        decoration: ShapeDecoration(
+                          color: AppColors.cFFFFFF,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(15.r),
                           ),
-                          UIHelper.verticalSpace(3.h),
-                          Text(
-                            desigination,
-                            style:
-                                TextFontStyle.textStyle13c101820NunitoSansW600,
-                          ),
-                          UIHelper.verticalSpace(7.h),
-                          Text(
-                            description,
-                            style: TextFontStyle.textStyle13c101820NunitoW400,
-                          ),
-                          UIHelper.verticalSpace(5.h),
-                          Text(
-                            time,
-                            style: TextFontStyle.textStyle13c101820NunitoW400
-                                .copyWith(
-                                  color: AppColors.c8F9098,
-                                  fontSize: 10.sp,
-                                ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ],
+                          shadows: [
+                            BoxShadow(
+                              color: Color(0x0C000000),
+                              blurRadius: 13.r,
+                              offset: Offset(-3.w, 7.h),
+                            ),
+                          ],
+                        ),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(20.r),
+                              child: CustomCachedNetworkImage(
+                                width: 35.w,
+                                height: 35.h,
+                                imageUrl: dataIndex.author?.avatar ?? '',
+                              ),
+                            ),
+                            UIHelper.horizontalSpace(10.w),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    dataIndex.author?.name ?? '',
+                                    style:
+                                        TextFontStyle
+                                            .textStyle15c101820NunitoW700,
+                                  ),
+                                  UIHelper.verticalSpace(3.h),
+                                  Text(
+                                    dataIndex.author?.designation ?? '',
+                                    style:
+                                        TextFontStyle
+                                            .textStyle13c101820NunitoSansW600,
+                                  ),
+                                  UIHelper.verticalSpace(7.h),
+                                  Text(
+                                    dataIndex.content ?? '',
+                                    style:
+                                        TextFontStyle
+                                            .textStyle13c101820NunitoW400,
+                                  ),
+                                  UIHelper.verticalSpace(5.h),
+                                  Text(
+                                    DateFormat.Hm().format(
+                                      dataIndex.createdAt!,
+                                    ),
+                                    style: TextFontStyle
+                                        .textStyle13c101820NunitoW400
+                                        .copyWith(
+                                          color: AppColors.c8F9098,
+                                          fontSize: 10.sp,
+                                        ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      );
+                    },
+                  );
+                }
+              },
             ),
           ),
-
-          ///
-          CustomTextFormField(
-            focusedBorder: OutlineInputBorder(borderSide: BorderSide.none),
-            contentPadding: EdgeInsets.symmetric(
-              vertical: 30.h,
-              horizontal: 20.w,
-            ),
-            textInputAction: TextInputAction.done,
-            enabledBorder: OutlineInputBorder(borderSide: BorderSide.none),
-            suffixIcon: Padding(
-              padding: EdgeInsets.symmetric(horizontal: 15.w),
-              child: CustomButton(
-                width: 0.w,
-                height: 0.h,
-                borderRadius: 15.r,
-                side: BorderSide.none,
-                color: AppColors.cF1C400,
-                padding: EdgeInsets.symmetric(horizontal: 15.w, vertical: 15.h),
-                buttonName: 'Enviar',
-                onPressed: () {},
+          SafeArea(
+            child: Padding(
+              padding: EdgeInsets.all(10.w),
+              child: CustomTextFormField(
+                controller: textEditingController,
+                focusedBorder: OutlineInputBorder(borderSide: BorderSide.none),
+                contentPadding: EdgeInsets.symmetric(
+                  vertical: 30.h,
+                  horizontal: 20.w,
+                ),
+                textInputAction: TextInputAction.done,
+                enabledBorder: OutlineInputBorder(borderSide: BorderSide.none),
+                suffixIcon: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 15.w),
+                  child: CustomButton(
+                    width: 0.w,
+                    height: 0.h,
+                    borderRadius: 15.r,
+                    side: BorderSide.none,
+                    color: AppColors.cF1C400,
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 10.w,
+                      vertical: 10.h,
+                    ),
+                    buttonName: 'Enviar',
+                    onPressed: () {
+                      if(textEditingController.text.isNotEmpty) {
+                        postCommentRxObj
+                          .postLikeRx(
+                            id: widget.id,
+                            content: textEditingController.text.toString(),
+                          )
+                          .waitingForFutureWithoutBg()
+                          .then((success) {
+                            ToastUtil.showShortToast(
+                              title: 'Awesome',
+                              message: 'Comments Pending Request Successully',
+                            );
+                            NavigationService.goBack;
+                          });
+                      }else {
+                        ToastUtil.showShortToast(
+                              title: 'Warning',
+                              message: 'Please add your Comments??',
+                            );
+                      }
+                    },
+                  ),
+                ),
+                fillColor: AppColors.cFFFFFF,
+                filled: true,
+                hintText: 'Escreva um comentário...',
+                hintStyle: TextFontStyle.textStyle15cB4B6B4NunitoSansW400,
+                border: OutlineInputBorder(borderSide: BorderSide.none),
               ),
             ),
-            fillColor: AppColors.cFFFFFF,
-            filled: true,
-            hintText: 'Escreva um comentário...',
-            hintStyle: TextFontStyle.textStyle15cB4B6B4NunitoSansW400,
-            border: OutlineInputBorder(borderSide: BorderSide.none),
           ),
         ],
       ),
