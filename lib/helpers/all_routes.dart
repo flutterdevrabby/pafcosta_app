@@ -7,6 +7,7 @@ import 'package:pafcosta/features/home/presentation/home_screen.dart';
 
 import '../features/anual_vote/presentation/anual_voting_screen.dart';
 import '../features/auth/presentation/reset_password/reset_password_screen.dart';
+import '../features/bookmark/bookmark_screen.dart';
 import '../features/comments/presentation/comment_screen.dart';
 import '../features/edit_profile/edit_profile_screen.dart';
 import '../features/my_profile/presentation/my_profile_screen.dart';
@@ -35,6 +36,7 @@ final class Routes {
   static const String commentScreen = '/commentScreen';
   static const String resetPasswordScreen = '/resetPasswordScreen';
   static const String editProfileScreen = '/editProfileScreen';
+  static const String bookMarkScreen = '/bookMarkScreen';
 }
 
 final class RouteGenerator {
@@ -44,6 +46,15 @@ final class RouteGenerator {
 
   static Route<dynamic>? generateRoute(RouteSettings settings) {
     switch (settings.name) {
+      case Routes.bookMarkScreen:
+
+      final args =  settings.arguments as Map;
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+              widget: BookMarkScreen(id: args['id'],),
+              settings: settings,
+            )
+            : CupertinoPageRoute(builder: (context) =>  BookMarkScreen(id: args['id'],),);
       case Routes.editProfileScreen:
         return Platform.isAndroid
             ? _FadedTransitionRoute(

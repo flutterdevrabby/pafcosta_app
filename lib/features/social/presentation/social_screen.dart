@@ -1,6 +1,12 @@
+import 'dart:developer';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:pafcosta/common_widgets/custom_button.dart';
+import 'package:pafcosta/helpers/loading_helper.dart';
+import 'package:provider/provider.dart';
+
 import '../../../common_widgets/custom_alert_dialog.dart';
 import '../../../common_widgets/custom_appbar.dart';
 import '../../../common_widgets/custom_body_text_widget.dart';
@@ -11,6 +17,7 @@ import '../../../gen/colors.gen.dart';
 import '../../../helpers/navigation_service.dart';
 import '../../../helpers/ui_helpers.dart';
 import '../../../networks/api_acess.dart';
+import '../../../provider/social_media_provider.dart';
 import '../../home/widgets/custom_drawer_widget.dart';
 import '../data/model/get_social_post_model.dart';
 import '../widgets/create_publication_widget.dart';
@@ -29,9 +36,6 @@ class _SocialScreenState extends State<SocialScreen>
     with SingleTickerProviderStateMixin {
   final TextEditingController _inputController = TextEditingController();
 
-  bool? isCompany;
-  bool? trendings;
-
   late TabController _tabController;
   @override
   void initState() {
@@ -47,18 +51,15 @@ class _SocialScreenState extends State<SocialScreen>
 
       // Set the correct filter based on tab
       if (_tabController.index == 1) {
-        isCompany =
-            true; // or whatever value your API expects for company posts
+        isCompany = true;
       } else if (_tabController.index == 2) {
-        trendings =
-            true; // or whatever value your API expects for trending posts
+        trendings = true;
       }
 
       // Call the API with the new filters
-      getSocailPostRxObj.getSocialPostRx(
-        isCompany: isCompany,
-        trendings: trendings,
-      );
+      getSocailPostRxObj
+          .getSocialPostRx(isCompany: isCompany, trendings: trendings)
+          .waitingForFutureWithoutBg();
     });
 
     // Initial load for "Tudo"
@@ -81,7 +82,8 @@ class _SocialScreenState extends State<SocialScreen>
           title: 'Rede Social R3E',
           automaticallyImplyLeading: false,
         ),
-        body: Padding(
+        body: SingleChildScrollView(
+          physics: BouncingScrollPhysics(),
           padding: EdgeInsets.symmetric(horizontal: 15.w),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -106,21 +108,48 @@ class _SocialScreenState extends State<SocialScreen>
               CustomButton(
                 buttonName: 'Publicar',
                 onPressed: () async {
-                  await showCustomDialog(
-                    titleAlign: TextAlign.center,
-                    subTitleAlign: TextAlign.justify,
-                    context: context,
-                    icon: Assets.icons.checkCircleGreenBg,
-                    title: 'Publicação enviada com sucesso!',
-                    subTitle:
-                        'A sua publicação ficará disponível assim que for aprovada pelo moderador. Receberá uma notificação assim que for aprovada ou, caso seja rejeitada, com o motivo correspondente.',
-                    button2Text: 'Voltar',
-                    button2Action: () {
-                      NavigationService.goBack;
-                    },
-                    titleTextStyle: TextFontStyle.textStyle24cF1C400NunitoW700
-                        .copyWith(color: AppColors.c28A745),
+                  var provider = Provider.of<SocialMediaProvider>(
+                    context,
+                    listen: false,
                   );
+
+          
+                   submitPostRxObj
+                      .submitPostRx(
+                        title: '',
+                        content: _inputController.text,
+                        files:
+                            provider.mediaList
+                                .map((xfile) => File(xfile.path))
+                                .toList(),
+                      )
+                      .waitingForFutureWithoutBg()
+                      .then((success) {
+                        if (success) {
+                          //Clear media file
+                          provider.cleanAll();
+                          // Text input field will clear
+                          _inputController.clear();
+
+                          showCustomDialog(
+                            titleAlign: TextAlign.center,
+                            subTitleAlign: TextAlign.justify,
+                            // ignore: use_build_context_synchronously
+                            context: context,
+                            icon: Assets.icons.checkCircleGreenBg,
+                            title: 'Publicação enviada com sucesso!',
+                            subTitle:
+                                'A sua publicação ficará disponível assim que for aprovada pelo moderador. Receberá uma notificação assim que for aprovada ou, caso seja rejeitada, com o motivo correspondente.',
+                            button2Text: 'Voltar',
+                            button2Action: () {
+                              NavigationService.goBack;
+                            },
+                            titleTextStyle: TextFontStyle
+                                .textStyle24cF1C400NunitoW700
+                                .copyWith(color: AppColors.c28A745),
+                          );
+                        }
+                      }); 
                 },
                 borderRadius: 15.r,
                 side: BorderSide.none,
@@ -170,9 +199,10 @@ class _SocialScreenState extends State<SocialScreen>
                 ),
               ),
 
-              Expanded(
+              SizedBox(
+                height: MediaQuery.of(context).size.height,
                 child: TabBarView(
-                  physics: BouncingScrollPhysics(),
+                  physics: NeverScrollableScrollPhysics(),
                   controller: _tabController,
                   children: [
                     // SocialAllWidget
@@ -181,17 +211,26 @@ class _SocialScreenState extends State<SocialScreen>
                       builder: (context, snapshot) {
                         if (snapshot.connectionState ==
                             ConnectionState.waiting) {
+                          // Show loading spinner while waiting for data
                           return loadingIndicatorCircle();
+                        } else if (snapshot.hasError) {
+                          // Show error widget or message
+                          return Center(child: Text('Error loading posts'));
+                        } else if (!snapshot.hasData ||
+                            snapshot.data!.data == null ||
+                            snapshot.data!.data!.isEmpty) {
+                          // No data available
+                          return Center(child: Text('No posts available'));
                         } else if (snapshot.hasData) {
                           return ListView.builder(
                             shrinkWrap: true,
-                            physics: BouncingScrollPhysics(),
+                            physics: NeverScrollableScrollPhysics(),
                             itemCount: snapshot.data?.data?.length,
                             itemBuilder: (_, index) {
                               final dataItem = snapshot.data?.data?[index];
 
                               return Padding(
-                                padding: EdgeInsets.symmetric(vertical: 20.h),
+                                padding: EdgeInsets.symmetric(vertical: 10.h),
                                 child: SocialAllWidget(
                                   id: dataItem!.id!,
                                   isLiked: dataItem.currentUserLiked ?? false,
@@ -224,16 +263,29 @@ class _SocialScreenState extends State<SocialScreen>
                         if (snapshot.connectionState ==
                             ConnectionState.waiting) {
                           return loadingIndicatorCircle();
+                        }
+                        if (snapshot.connectionState ==
+                            ConnectionState.waiting) {
+                          // Show loading spinner while waiting for data
+                          return loadingIndicatorCircle();
+                        } else if (snapshot.hasError) {
+                          // Show error widget or message
+                          return Center(child: Text('Error loading posts'));
+                        } else if (!snapshot.hasData ||
+                            snapshot.data!.data == null ||
+                            snapshot.data!.data!.isEmpty) {
+                          // No data available
+                          return Center(child: Text('No posts available'));
                         } else if (snapshot.hasData) {
                           return ListView.builder(
                             shrinkWrap: true,
-                            physics: BouncingScrollPhysics(),
+                            physics: NeverScrollableScrollPhysics(),
                             itemCount: snapshot.data?.data?.length,
                             itemBuilder: (_, index) {
                               final dataItem = snapshot.data?.data?[index];
 
                               return Padding(
-                                padding: EdgeInsets.symmetric(vertical: 20.h),
+                                padding: EdgeInsets.symmetric(vertical: 10.h),
                                 child: SocialCompanyWidget(
                                   id: dataItem!.id!,
                                   isLiked: dataItem.currentUserLiked ?? false,
@@ -266,16 +318,29 @@ class _SocialScreenState extends State<SocialScreen>
                         if (snapshot.connectionState ==
                             ConnectionState.waiting) {
                           return loadingIndicatorCircle();
+                        }
+                        if (snapshot.connectionState ==
+                            ConnectionState.waiting) {
+                          // Show loading spinner while waiting for data
+                          return loadingIndicatorCircle();
+                        } else if (snapshot.hasError) {
+                          // Show error widget or message
+                          return Center(child: Text('Error loading posts'));
+                        } else if (!snapshot.hasData ||
+                            snapshot.data!.data == null ||
+                            snapshot.data!.data!.isEmpty) {
+                          // No data available
+                          return Center(child: Text('No posts available'));
                         } else if (snapshot.hasData) {
                           return ListView.builder(
                             shrinkWrap: true,
-                            physics: BouncingScrollPhysics(),
+                            physics: NeverScrollableScrollPhysics(),
                             itemCount: snapshot.data?.data?.length,
                             itemBuilder: (_, index) {
                               final dataItem = snapshot.data?.data?[index];
 
                               return Padding(
-                                padding: EdgeInsets.symmetric(vertical: 20.h),
+                                padding: EdgeInsets.symmetric(vertical: 10.h),
                                 child: SocialTrendsWidget(
                                   id: dataItem!.id!,
                                   isLiked: dataItem.currentUserLiked ?? false,
@@ -304,7 +369,7 @@ class _SocialScreenState extends State<SocialScreen>
                   ],
                 ),
               ),
-              UIHelper.verticalSpaceExtraLarge,
+              UIHelper.verticalSpace(20.h),
             ],
           ),
         ),

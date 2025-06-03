@@ -53,11 +53,17 @@ final class Endpoints {
 
   static String getComments({required int id}) =>
       "/wp-json/rdo-task-points/v1/social-posts/comments?post_id=$id";
+  static String getBookmarks({required int id}) =>
+      "/wp-json/rdo-task-points/v1/social-posts/get-favorites?user_id=$id";
 
+  static String submitSocialPost() =>
+      "/wp-json/rdo-task-points/v1/submit-social-post";
   static String addLikePost() =>
       "/wp-json/rdo-task-points/v1/social-posts/like";
   static String addBookmardPost() =>
       "/wp-json/rdo-task-points/v1/social-posts/favorite";
+  static String addCommentsPost() =>
+      "/wp-json/rdo-task-points/v1/social-posts/comment";
 
   static String taskPost() =>
       "/wp-json/rdo-task-points/v1/user-tasks/submit-task";

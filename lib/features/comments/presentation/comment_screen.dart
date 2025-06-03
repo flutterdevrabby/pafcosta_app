@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
 import 'package:pafcosta/common_widgets/custom_cached_network_image.dart';
+import 'package:pafcosta/helpers/loading_helper.dart';
+import 'package:pafcosta/helpers/navigation_service.dart';
+import 'package:pafcosta/helpers/toast.dart';
 
 import '../../../common_widgets/custom_appbar.dart';
 import '../../../common_widgets/custom_button.dart';
@@ -28,6 +31,7 @@ class _CommentScreenState extends State<CommentScreen> {
     getCommentsRxObj.getCommentsRx(id: widget.id);
   }
 
+  TextEditingController textEditingController = TextEditingController();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -46,7 +50,8 @@ class _CommentScreenState extends State<CommentScreen> {
                 if (!snapshot.hasData) {
                   return Center(child: CircularProgressIndicator());
                 } else if (snapshot.data == null ||
-                    snapshot.data!.data == null  || snapshot.data!.data!.isEmpty) {
+                    snapshot.data!.data == null ||
+                    snapshot.data!.data!.isEmpty) {
                   return Center(child: Text('Comments not Available'));
                 } else {
                   return ListView.separated(
@@ -139,6 +144,7 @@ class _CommentScreenState extends State<CommentScreen> {
             child: Padding(
               padding: EdgeInsets.all(10.w),
               child: CustomTextFormField(
+                controller: textEditingController,
                 focusedBorder: OutlineInputBorder(borderSide: BorderSide.none),
                 contentPadding: EdgeInsets.symmetric(
                   vertical: 30.h,
@@ -160,7 +166,26 @@ class _CommentScreenState extends State<CommentScreen> {
                     ),
                     buttonName: 'Enviar',
                     onPressed: () {
-                      // Handle sending comment
+                      if(textEditingController.text.isNotEmpty) {
+                        postCommentRxObj
+                          .postLikeRx(
+                            id: widget.id,
+                            content: textEditingController.text.toString(),
+                          )
+                          .waitingForFutureWithoutBg()
+                          .then((success) {
+                            ToastUtil.showShortToast(
+                              title: 'Awesome',
+                              message: 'Comments Pending Request Successully',
+                            );
+                            NavigationService.goBack;
+                          });
+                      }else {
+                        ToastUtil.showShortToast(
+                              title: 'Warning',
+                              message: 'Please add your Comments??',
+                            );
+                      }
                     },
                   ),
                 ),

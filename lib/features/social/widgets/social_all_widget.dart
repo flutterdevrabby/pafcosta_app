@@ -33,6 +33,8 @@ class SocialAllWidget extends StatefulWidget {
   final bool isLiked;
   final bool isBooked;
 
+
+
   const SocialAllWidget({
     super.key,
     required this.authorPhoto,
@@ -47,6 +49,7 @@ class SocialAllWidget extends StatefulWidget {
     required this.isLiked,
     required this.id,
     required this.isBooked,
+  
   });
 
   @override
