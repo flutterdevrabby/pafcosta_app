@@ -13,9 +13,11 @@ import '../features/record_evidance/data/model/post_submit_task_model.dart';
 import '../features/record_evidance/data/rx_post/rx.dart';
 import '../features/social/data/model/get_comments_model.dart';
 import '../features/social/data/model/get_social_post_model.dart';
+import '../features/social/data/model/post_bookmark_model.dart';
 import '../features/social/data/model/post_like_model.dart';
 import '../features/social/data/rx_get_comments/rx.dart';
 import '../features/social/data/rx_get_social_post/rx.dart';
+import '../features/social/data/rx_post_bookmark/rx.dart';
 import '../features/social/data/rx_post_like/rx.dart';
 import '../features/task/data/rx_get/model/core_task_model.dart';
 import '../features/task/data/rx_get/rx.dart';
@@ -63,8 +65,12 @@ RankingLevelRx rankingLevelRxObj = RankingLevelRx(
   dataFetcher: BehaviorSubject<RankingLevelModel>(),
 );
 GetCommentsRx getCommentsRxObj = GetCommentsRx(
-  empty: GetCommentsModel(),
-  dataFetcher: BehaviorSubject<GetCommentsModel>(),
+  empty: CommentsModel(),
+  dataFetcher: BehaviorSubject<CommentsModel>(),
+);
+PostBookmarkRx postBookmarkRxObj = PostBookmarkRx(
+  empty: PostBookmarkModel(),
+  dataFetcher: BehaviorSubject<PostBookmarkModel>(),
 );
 /* CompanyPositionRx companyPositionRxObj = CompanyPositionRx(
   empty: CompanyPositionModel(),

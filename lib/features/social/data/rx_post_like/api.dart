@@ -7,19 +7,15 @@ import '../../../../networks/endpoints.dart';
 import '../../../../networks/exception_handler/data_source.dart';
 import '../model/post_like_model.dart';
 
-
 final class PostLikeApi {
   static final PostLikeApi _singleton = PostLikeApi._internal();
   PostLikeApi._internal();
   static PostLikeApi get instance => _singleton;
 
-  Future<PostLikeModel> postLike({
-
-    required int id,
-  }) async {
+  Future<PostLikeModel> postLike({required int id}) async {
     try {
-     // Map data = {"post_id": id};
-      Response response = await postHttp(Endpoints.addLikePost(id), );
+       Map data = {"post_id": id};
+      Response response = await postHttp(Endpoints.addLikePost(), data);
       if (response.statusCode == 200 || response.statusCode == 201) {
         PostLikeModel data = PostLikeModel.fromRawJson(
           json.encode(response.data),

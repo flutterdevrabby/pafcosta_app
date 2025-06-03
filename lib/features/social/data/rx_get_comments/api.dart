@@ -11,11 +11,11 @@ final class GetCommentsApi {
   GetCommentsApi._internal();
   static GetCommentsApi get instance => _singleton;
 
-  Future<GetCommentsModel> getComments({required int id}) async {
+  Future<CommentsModel> getComments({required int id}) async {
     try {
       Response response = await getHttp(Endpoints.getComments(id: id));
       if (response.statusCode == 200 || response.statusCode == 201) {
-        GetCommentsModel data = GetCommentsModel.fromRawJson(
+        CommentsModel data = CommentsModel.fromRawJson(
           json.encode(response.data),
         );
         return data;

@@ -1,27 +1,39 @@
 import 'package:flutter/material.dart';
 
 class SocialNewsViewProvider extends ChangeNotifier {
-  //Favorite
-  Set<int> isFavorite = {};
+  // Likes
+  final Map<int, bool> _likeMap = {}; // postId -> isLiked
 
-  void toogleUpdateFavorite(int index) {
-    if (isFavorite.contains(index)) {
-      isFavorite.remove(index);
-    } else {
-      isFavorite.add(index);
-    }
+  bool isPostLiked(int postId, bool initialValue) {
+    return _likeMap[postId] ?? initialValue;
+  }
+
+  void togglePostLike(int postId) {
+    final current = _likeMap[postId] ?? false;
+    _likeMap[postId] = !current;
     notifyListeners();
   }
 
-  // Bookmarked
-  Set<int> isBookmark = {};
+  void updatePostLikeState(int postId, bool isLiked) {
+    _likeMap[postId] = isLiked;
+    notifyListeners();
+  }
 
-  void toogleUpdateBookmark(int index) {
-    if (isBookmark.contains(index)) {
-      isBookmark.remove(index);
-    } else {
-      isBookmark.add(index);
-    }
+  // Bookmarks
+  final Map<int, bool> _bookmarkMap = {}; // postId -> isBookmarked
+
+  bool isPostBookmarked(int postId, bool initialValue) {
+    return _bookmarkMap[postId] ?? initialValue;
+  }
+
+  void togglePostBookmark(int postId) {
+    final current = _bookmarkMap[postId] ?? false;
+    _bookmarkMap[postId] = !current;
+    notifyListeners();
+  }
+
+  void updatePostBookmarkState(int postId, bool isBookmarked) {
+    _bookmarkMap[postId] = isBookmarked;
     notifyListeners();
   }
 }

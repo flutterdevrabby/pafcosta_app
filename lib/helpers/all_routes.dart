@@ -62,24 +62,11 @@ final class RouteGenerator {
         final args = settings.arguments as Map<String, dynamic>;
         return Platform.isAndroid
             ? _FadedTransitionRoute(
-              widget: CommentScreen(
-                userImage: args['userImage'],
-                name: args['name'],
-                desigination: args['desigination'],
-                description: args['description'],
-                time: args['time'],
-              ),
+              widget: CommentScreen(id: args['id']),
               settings: settings,
             )
             : CupertinoPageRoute(
-              builder:
-                  (context) => CommentScreen(
-                    userImage: args['userImage'],
-                    name: args['name'],
-                    desigination: args['desigination'],
-                    description: args['description'],
-                    time: args['time'],
-                  ),
+              builder: (context) => CommentScreen(id: args['id']),
             );
       case Routes.notificationScreen:
         return Platform.isAndroid

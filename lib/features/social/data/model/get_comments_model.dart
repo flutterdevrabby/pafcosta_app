@@ -1,21 +1,21 @@
 import 'dart:convert';
 
-class GetCommentsModel {
+class CommentsModel {
     final bool? success;
     final String? message;
     final List<Datum>? data;
 
-    GetCommentsModel({
+    CommentsModel({
         this.success,
         this.message,
         this.data,
     });
 
-    factory GetCommentsModel.fromRawJson(String str) => GetCommentsModel.fromJson(json.decode(str));
+    factory CommentsModel.fromRawJson(String str) => CommentsModel.fromJson(json.decode(str));
 
     String toRawJson() => json.encode(toJson());
 
-    factory GetCommentsModel.fromJson(Map<String, dynamic> json) => GetCommentsModel(
+    factory CommentsModel.fromJson(Map<String, dynamic> json) => CommentsModel(
         success: json["success"],
         message: json["message"],
         data: json["data"] == null ? [] : List<Datum>.from(json["data"]!.map((x) => Datum.fromJson(x))),

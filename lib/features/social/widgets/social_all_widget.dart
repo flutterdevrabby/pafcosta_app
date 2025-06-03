@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 import 'package:pafcosta/common_widgets/custom_cached_network_image.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
 import 'package:pafcosta/gen/assets.gen.dart';
+import 'package:pafcosta/helpers/loading_helper.dart';
 import 'package:pafcosta/helpers/navigation_service.dart';
 import 'package:pafcosta/helpers/ui_helpers.dart';
 import 'package:provider/provider.dart';
@@ -19,6 +20,7 @@ import '../data/model/get_social_post_model.dart';
 
 // Tudo that means Instead of english =>> All
 class SocialAllWidget extends StatefulWidget {
+  final int id;
   final String authorPhoto;
   final String name;
   final String time;
@@ -28,6 +30,8 @@ class SocialAllWidget extends StatefulWidget {
   final int likeCount;
   final int commentsCount;
   final int index;
+  final bool isLiked;
+  final bool isBooked;
 
   const SocialAllWidget({
     super.key,
@@ -40,6 +44,9 @@ class SocialAllWidget extends StatefulWidget {
     required this.likeCount,
     required this.commentsCount,
     required this.index,
+    required this.isLiked,
+    required this.id,
+    required this.isBooked,
   });
 
   @override
@@ -50,6 +57,20 @@ class _SocialAllWidgetState extends State<SocialAllWidget> {
   final CarouselSliderController _carouselController =
       CarouselSliderController();
   int _currentIndex = 0;
+  late final PageController _pageController;
+
+  @override
+  void initState() {
+    super.initState();
+    _pageController = PageController(initialPage: _currentIndex);
+  }
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -86,7 +107,6 @@ class _SocialAllWidgetState extends State<SocialAllWidget> {
               UIHelper.horizontalSpace(10.w),
 
               Column(
-                spacing: 5.h,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   //Name
@@ -94,7 +114,7 @@ class _SocialAllWidgetState extends State<SocialAllWidget> {
                     widget.name,
                     style: TextFontStyle.textStyle15c101820NunitoW700,
                   ),
-                  //Desination
+                  //Designation
                   Text(
                     widget.desination,
                     style: TextFontStyle.textStyle13c101820NunitoSansW400,
@@ -111,11 +131,13 @@ class _SocialAllWidgetState extends State<SocialAllWidget> {
           ),
 
           UIHelper.verticalSpace(10.h),
+
           //Description
           Text(
             widget.description,
             style: TextFontStyle.textStyle15c101820NunitoSansW400,
           ),
+
           UIHelper.verticalSpace(10.h),
 
           (widget.onboardImageVideoList == null ||
@@ -152,6 +174,9 @@ class _SocialAllWidgetState extends State<SocialAllWidget> {
                   onPageChanged: (index, reason) {
                     setState(() {
                       _currentIndex = index;
+                      _pageController.jumpToPage(
+                        index,
+                      ); // Keep PageController in sync
                     });
                   },
                   scrollDirection: Axis.horizontal,
@@ -159,10 +184,11 @@ class _SocialAllWidgetState extends State<SocialAllWidget> {
               ),
 
           UIHelper.verticalSpace(20.h),
+
           Center(
             child: SmoothPageIndicator(
-              controller: PageController(initialPage: _currentIndex),
-              count: widget.onboardImageVideoList!.length,
+              controller: _pageController, // Use the one created in initState
+              count: widget.onboardImageVideoList?.length ?? 0,
               effect: WormEffect(
                 dotHeight: 8.h,
                 dotWidth: 8.w,
@@ -170,6 +196,10 @@ class _SocialAllWidgetState extends State<SocialAllWidget> {
               ),
               onDotClicked: (index) {
                 _carouselController.animateToPage(index);
+                setState(() {
+                  _currentIndex = index;
+                  _pageController.jumpToPage(index);
+                });
               },
             ),
           ),
@@ -178,19 +208,32 @@ class _SocialAllWidgetState extends State<SocialAllWidget> {
 
           Consumer<SocialNewsViewProvider>(
             builder: (context, provider, child) {
+              final postId = widget.id;
+
+              final isLiked = provider.isPostLiked(postId, widget.isLiked);
+              int likeCount =
+                  widget.likeCount +
+                  (isLiked && !widget.isLiked ? 1 : 0) -
+                  (!isLiked && widget.isLiked ? 1 : 0);
+
+              final isBooked = provider.isPostBookmarked(
+                postId,
+                widget.isBooked,
+              );
+
               return Row(
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
                   InkWell(
-                    onTap: () {
-                      //provider.toogleUpdateFavorite(widget.index);
-                      postLikeRxObj.postLikeRx(id: widget.index);
+                    onTap: () async {
+                      provider.togglePostLike(postId); // Optimistic UI
+                      await postLikeRxObj.postLikeRx(id: postId);
+                      // Optionally update provider based on API response here
                     },
                     child: SvgPicture.asset(
-                      //  provider.isFavorite.contains(widget.index)
-                      //   ? Assets.icons.checkHeart
-                      // :
-                      Assets.icons.uncheckedHeart,
+                      isLiked
+                          ? Assets.icons.checkHeart
+                          : Assets.icons.uncheckedHeart,
                       width: 30.w,
                       height: 30.h,
                       fit: BoxFit.none,
@@ -198,27 +241,30 @@ class _SocialAllWidgetState extends State<SocialAllWidget> {
                   ),
 
                   UIHelper.horizontalSpace(2.w),
+
                   Text(
-                    widget.likeCount.toString(),
+                    likeCount.toString(),
                     style: TextFontStyle.textStyle15c000000NunitoW400,
                   ),
 
                   UIHelper.horizontalSpace(10.w),
 
-                  // Comments
                   InkWell(
-                    onTap: () {
-                      Map<String, dynamic> userData = {
-                        'userImage': widget.authorPhoto,
-                        'name': widget.name,
-                        'desigination': widget.desination,
-                        'description': widget.description,
-                        'time': widget.time,
-                      };
-
+                    onTap: () async {
+                      await getCommentsRxObj
+                          .getCommentsRx(id: widget.id)
+                          .waitingForFutureWithoutBg()
+                          .then((success) {
+                            if (success) {
+                              NavigationService.navigateToWithArgs(
+                                Routes.commentScreen,
+                                {'id': widget.id},
+                              );
+                            }
+                          });
                       NavigationService.navigateToWithArgs(
                         Routes.commentScreen,
-                        userData,
+                        {'id': widget.id},
                       );
                     },
                     child: SvgPicture.asset(
@@ -230,18 +276,23 @@ class _SocialAllWidgetState extends State<SocialAllWidget> {
                   ),
 
                   UIHelper.horizontalSpace(2.w),
+
                   Text(
-                    widget.commentsCount.toString(),
+                    widget.commentsCount == 0
+                        ? ''
+                        : widget.commentsCount.toString(),
                     style: TextFontStyle.textStyle15c000000NunitoW400,
                   ),
 
                   Spacer(),
+
                   InkWell(
-                    onTap: () {
-                      provider.toogleUpdateBookmark(widget.index);
+                    onTap: () async {
+                      provider.togglePostBookmark(postId);
+                      await postBookmarkRxObj.postBookmarkRx(id: postId);
                     },
                     child: SvgPicture.asset(
-                      provider.isBookmark.contains(widget.index)
+                      isBooked
                           ? Assets.icons.checkedBookmark
                           : Assets.icons.uncheckedBookmark,
                       width: 30.w,

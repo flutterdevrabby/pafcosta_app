@@ -193,7 +193,11 @@ class _SocialScreenState extends State<SocialScreen>
                               return Padding(
                                 padding: EdgeInsets.symmetric(vertical: 20.h),
                                 child: SocialAllWidget(
-                                  index: dataItem!.id!,
+                                  id: dataItem!.id!,
+                                  isLiked: dataItem.currentUserLiked ?? false,
+                                  isBooked:
+                                      dataItem.currentUserFavorited ?? false,
+                                  index: dataItem.id!,
                                   authorPhoto: dataItem.author?.avatar ?? '',
                                   name: dataItem.author?.name ?? '',
                                   desination:
@@ -231,7 +235,11 @@ class _SocialScreenState extends State<SocialScreen>
                               return Padding(
                                 padding: EdgeInsets.symmetric(vertical: 20.h),
                                 child: SocialCompanyWidget(
-                                  index: dataItem!.id!,
+                                  id: dataItem!.id!,
+                                  isLiked: dataItem.currentUserLiked ?? false,
+                                  isBooked:
+                                      dataItem.currentUserFavorited ?? false,
+                                  index: dataItem.id!,
                                   authorPhoto: dataItem.author?.avatar ?? '',
                                   name: dataItem.author?.name ?? '',
                                   desination:
@@ -269,7 +277,11 @@ class _SocialScreenState extends State<SocialScreen>
                               return Padding(
                                 padding: EdgeInsets.symmetric(vertical: 20.h),
                                 child: SocialTrendsWidget(
-                                  index: dataItem!.id!,
+                                  id: dataItem!.id!,
+                                  isLiked: dataItem.currentUserLiked ?? false,
+                                  isBooked:
+                                      dataItem.currentUserFavorited ?? false,
+                                  index: dataItem.id!,
                                   authorPhoto: dataItem.author?.avatar ?? '',
                                   name: dataItem.author?.name ?? '',
                                   desination:
