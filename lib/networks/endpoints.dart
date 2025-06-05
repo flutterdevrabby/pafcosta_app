@@ -31,10 +31,14 @@ final class Endpoints {
 
   static String userProfile({required int userId}) =>
       "/wp-json/rdo-task-points/v1/user?user_id=$userId";
+  static String favorite({required int userId}) =>
+      "/wp-json/rdo-task-points/v1/social-posts/get-favorites?user_id=$userId";
   static String coreTask({required int userId}) =>
       "/wp-json/rdo-task-points/v1/user-tasks/core-tasks?user_id=$userId";
   static String userProfileUpdate() =>
       "/wp-json/rdo-task-points/v1/update-user-profile";
+  static String taskFilter({required int userId}) =>
+      "/wp-json/rdo-task-points/v1/user-tasks/submitted-tasks?user_id=$userId";
 
   //Socail Bottom Bar
  static String socailPost({bool? isCompany, bool? trendings}) {
@@ -69,8 +73,8 @@ final class Endpoints {
       "/wp-json/rdo-task-points/v1/user-tasks/submit-task";
   static String historytask({required int userId}) =>
       "/wp-json/rdo-task-points/v1/user-tasks/submitted-tasks?user_id=$userId";
-  static String userPoints({required int userId}) =>
-      "/wp-json/rdo-task-points/v1/user-points?user_id=$userId";
+  static String evoluation({required int userId, required String days}) =>
+      "/wp-json/rdo-task-points/v1/user-points/history?evolution=$days&user_id=$userId";
   static String rankingLevel() =>
       "/wp-json/rdo-task-points/v1/user-points/levels";
 

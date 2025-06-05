@@ -1,4 +1,3 @@
-import 'dart:developer';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -107,14 +106,14 @@ class _SocialScreenState extends State<SocialScreen>
 
               CustomButton(
                 buttonName: 'Publicar',
-                onPressed: () async {
+                onPressed: () {
                   var provider = Provider.of<SocialMediaProvider>(
                     context,
                     listen: false,
                   );
+                  //log(provider.mediaList.map((file) => file.path).toList().toString());
 
-          
-                   submitPostRxObj
+                  submitPostRxObj
                       .submitPostRx(
                         title: '',
                         content: _inputController.text,
@@ -149,7 +148,7 @@ class _SocialScreenState extends State<SocialScreen>
                                 .copyWith(color: AppColors.c28A745),
                           );
                         }
-                      }); 
+                      });
                 },
                 borderRadius: 15.r,
                 side: BorderSide.none,

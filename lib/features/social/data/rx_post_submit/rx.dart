@@ -19,9 +19,9 @@ final class SubmitPostRx extends RxResponseInt<Map> {
   ValueStream get postLikeModelStream => dataFetcher.stream;
 
   Future<bool> submitPostRx({
-    required String content,
-    required String title,
-    required List<File> files,
+   required String content,
+    String? title,
+    List<File>? files,
   }) async {
     try {
       Map data = await api.submitPost(content: content, files: files,title: title);

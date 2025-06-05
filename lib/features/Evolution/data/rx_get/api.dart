@@ -7,15 +7,19 @@ import '../../../../../networks/endpoints.dart';
 import '../../../../../networks/exception_handler/data_source.dart';
 import 'model/evolution_model.dart';
 
-
 final class EvoluationApi {
   static final EvoluationApi _singleton = EvoluationApi._internal();
   EvoluationApi._internal();
   static EvoluationApi get instance => _singleton;
 
-  Future<EvoluationModel> evoluationApi({required int userId}) async {
+  Future<EvoluationModel> evoluationApi({
+    required int userId,
+    required String days,
+  }) async {
     try {
-      Response response = await getHttp(Endpoints.userPoints(userId: userId));
+      Response response = await getHttp(
+        Endpoints.evoluation(userId: userId, days: days),
+      );
       if (response.statusCode == 200 || response.statusCode == 201) {
         EvoluationModel data = EvoluationModel.fromRawJson(
           json.encode(response.data),
