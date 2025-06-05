@@ -11,6 +11,8 @@ import '../features/comments/data/rx_post_comments/rx.dart';
 import '../features/edit_profile/data/rx_get_profile/model/profile_model.dart';
 import '../features/edit_profile/data/rx_get_profile/rx.dart';
 import '../features/edit_profile/data/rx_post_profile/rx.dart';
+import '../features/favorite/data/models/favorite_model.dart';
+import '../features/favorite/data/rx_get_favorite/rx.dart';
 import '../features/ranking/data/models/ranking_model.dart';
 import '../features/ranking/data/rx_get/rx.dart';
 import '../features/record_evidance/data/model/post_submit_task_model.dart';
@@ -24,8 +26,10 @@ import '../features/social/data/rx_get_social_post/rx.dart';
 import '../features/social/data/rx_post_bookmark/rx.dart';
 import '../features/social/data/rx_post_like/rx.dart';
 import '../features/social/data/rx_post_submit/rx.dart';
-import '../features/task/data/rx_get/model/core_task_model.dart';
-import '../features/task/data/rx_get/rx.dart';
+import '../features/task/data/rx_get_task/model/core_task_model.dart';
+import '../features/task/data/rx_get_task/rx.dart';
+import '../features/task/data/rx_get_task_filter/model/task_filtering_model.dart';
+import '../features/task/data/rx_get_task_filter/rx.dart';
 import '../features/task_history/data/models/history_task_model.dart';
 import '../features/task_history/data/rx_get/rx.dart';
 
@@ -88,6 +92,14 @@ PostCommentRx postCommentRxObj = PostCommentRx(
 SubmitPostRx submitPostRxObj = SubmitPostRx(
   empty: {},
   dataFetcher: BehaviorSubject<Map>(),
+);
+GetFavoriteRx getFavoriteRxObj = GetFavoriteRx(
+  empty: FavoriteModel(),
+  dataFetcher: BehaviorSubject<FavoriteModel>(),
+);
+TaskFilteringRx taskFilteringRxObj = TaskFilteringRx(
+  empty:TaskFilteringModel(),
+  dataFetcher: BehaviorSubject<TaskFilteringModel>(),
 );
 /* CompanyPositionRx companyPositionRxObj = CompanyPositionRx(
   empty: CompanyPositionModel(),

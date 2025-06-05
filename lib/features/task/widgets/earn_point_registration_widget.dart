@@ -27,14 +27,6 @@ class EarnPointRegistrationWidget extends StatefulWidget {
 
 class _EarnPointRegistrationWidgetState
     extends State<EarnPointRegistrationWidget> {
- /*  bool isChecked = false;
-
-  void toggleChecked() {
-    setState(() {
-      isChecked = !isChecked;
-    });
-  }
- */
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -60,8 +52,7 @@ class _EarnPointRegistrationWidgetState
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-
-                // Points 
+                // Points
                 Container(
                   decoration: ShapeDecoration(
                     color: AppColors.cF6F6F6,
@@ -80,47 +71,11 @@ class _EarnPointRegistrationWidgetState
                 ),
                 UIHelper.verticalSpace(10.h),
 
-
-
-                Row(
-                  children: [
-                   /*  InkWell(
-                      onTap: toggleChecked,
-                      child: Container(
-                        width: 18.w,
-                        height: 18.h,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(6.r),
-                          shape: BoxShape.rectangle,
-                          border: Border.all(
-                            color:
-                                isChecked
-                                    ? AppColors.cF1C400
-                                    : AppColors.c8F9098,
-                            width: 1.w,
-                          ),
-                          color:
-                              isChecked
-                                  ? AppColors.cF1C400
-                                  : Colors.transparent,
-                        ),
-                        child: Icon(
-                          isChecked ? Icons.check : null,
-                          color: AppColors.cFFFFFF,
-                          size: 10.sp,
-                        ),
-                      ),
-                    ), */
-
-                    UIHelper.horizontalSpace(10.w),
-                    // Subtitle
-                    Expanded(
-                      child: Text(
-                        widget.subtitle,
-                        style: TextFontStyle.textStyle15c101820NunitoSansW400,
-                      ),
-                    ),
-                  ],
+                Text(
+                  widget.subtitle,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextFontStyle.textStyle15c101820NunitoSansW400,
                 ),
               ],
             ),
@@ -132,7 +87,7 @@ class _EarnPointRegistrationWidgetState
             onPressed: () {
               NavigationService.navigateTo(Routes.recordEvidanceScreen);
             },
-            //widget.onPressed,
+
             textStyle: TextFontStyle.textStyle16c101820NunitoW800,
             color: AppColors.cF1C400,
             borderRadius: 15.r,

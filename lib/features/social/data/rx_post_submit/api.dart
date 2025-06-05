@@ -14,27 +14,34 @@ final class SubmitPostApi {
 
   Future<Map> submitPost({
     required String content,
-    required String title,
-    required List<File> files,
+    String? title,
+    List<File>? files,
   }) async {
     try {
-       final formData = FormData();
+    final Map<String, dynamic> formDataMap = { 
+        'content': content,
+        'title': title,
+    
+    };
 
-    // Add text fields
-    formData.fields.addAll([
-      MapEntry('content', content),
-      MapEntry('title', title),
-    ]);
+    final formData = FormData.fromMap(formDataMap);
 
-    // Add file list
-    for (var file in files) {
-      final fileName = file.path.split('/').last;
-      formData.files.add(
-        MapEntry(
-          'files[]', // 👈 must match your Postman key
-          await MultipartFile.fromFile(file.path, filename: fileName),
-        ),
-      );
+     // Attach multiple images
+    if (files != null && files.isNotEmpty) {
+      for (int i = 0; i < files.length; i++) {
+        final file = files[i];
+        final fileName = file.path.split('/').last;
+
+        formData.files.add(
+          MapEntry(
+            'files[]', 
+            await MultipartFile.fromFile(
+              file.path,
+              filename: fileName,
+            ),
+          ),
+        );
+      }
     }
 
       Response response = await postHttp(
@@ -43,6 +50,7 @@ final class SubmitPostApi {
       );
       if (response.statusCode == 200 || response.statusCode == 201) {
         Map data = json.decode(json.encode(response.data));
+
         return data;
       } else {
         // Handle non-200 status code errors

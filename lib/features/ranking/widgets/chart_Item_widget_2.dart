@@ -1,20 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:pafcosta/helpers/ui_helpers.dart';
+
 import '../../../constants/text_font_style.dart';
 import '../../../gen/colors.gen.dart';
 
 class ChartItemWidget extends StatelessWidget {
-  final Color color;
+  final int index;
   final String label;
-  final double? borderWidth;
 
-  const ChartItemWidget({
-    super.key,
-    required this.color,
-    required this.label,
-    this.borderWidth,
-  });
+
+  const ChartItemWidget({super.key, required this.index, required this.label,});
+
 
   @override
   Widget build(BuildContext context) {
@@ -24,12 +21,15 @@ class ChartItemWidget extends StatelessWidget {
           width: 18.w,
           height: 18.h,
           decoration: ShapeDecoration(
-            color: color,
+            color: index == 0
+                ? AppColors.cFFFFFF
+                : index == 1
+                    ? AppColors.c934830
+                    : index == 2
+                        ? AppColors.cB4B6B4
+                        : AppColors.cBD9B16,
             shape: OvalBorder(
-              side: BorderSide(
-                width: borderWidth ?? 0.50.w,
-                color: AppColors.c101820,
-              ),
+              side: BorderSide(width: 0.50.w, color: AppColors.c101820),
             ),
           ),
         ),
@@ -46,4 +46,3 @@ class ChartItemWidget extends StatelessWidget {
     );
   }
 }
- 

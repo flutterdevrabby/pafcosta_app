@@ -1,11 +1,12 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:pafcosta/common_widgets/custom_appbar.dart';
-import 'package:pafcosta/common_widgets/loading_indicators.dart';
 import 'package:pafcosta/constants/app_constants.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
 import 'package:pafcosta/features/home/widgets/custom_drawer_widget.dart';
-import 'package:pafcosta/features/task/data/rx_get/model/core_task_model.dart';
+import 'package:pafcosta/features/task/data/rx_get_task/model/core_task_model.dart';
 import 'package:pafcosta/helpers/navigation_service.dart';
 import 'package:pafcosta/helpers/ui_helpers.dart';
 import 'package:pafcosta/networks/api_acess.dart';
@@ -13,9 +14,11 @@ import 'package:pafcosta/networks/api_acess.dart';
 import '../../../common_widgets/custom_body_text_widget.dart';
 import '../../../common_widgets/custom_button.dart';
 import '../../../common_widgets/custom_expandsion_tile_widget.dart';
+import '../../../common_widgets/waiting_widget.dart';
 import '../../../gen/colors.gen.dart';
 import '../../../helpers/all_routes.dart';
 import '../../../helpers/di.dart';
+import '../data/rx_get_task_filter/model/task_filtering_model.dart';
 import '../widgets/earn_point_registration_widget.dart';
 import '../widgets/pending_task_widget.dart';
 
@@ -32,7 +35,21 @@ class _TaskScreenState extends State<TaskScreen> {
   @override
   void initState() {
     super.initState();
-    coreTaskRxObj.coreTask(userId: appData.read(kKeyUserId));
+
+    // ALl Task will show from this apis
+    //  coreTaskRxObj.coreTask(userId: appData.read(kKeyUserId));
+
+    // 3 Types Task Filtering like Pending , Approved and No Approve
+    // User id Must be need other wise it is not working
+    taskFilteringRxObj.taskFilteringRx(userId: appData.read(kKeyUserId));
+  }
+
+  bool isTask = false;
+
+  void toogleTask() {
+    setState(() {
+      isTask = !isTask;
+    });
   }
 
   @override
@@ -52,18 +69,23 @@ class _TaskScreenState extends State<TaskScreen> {
               subTitleText: 'Registe tarefas para ganhar pontos.',
             ),
 
-            //
             StreamBuilder<CoreTaskModel>(
               stream: coreTaskRxObj.coreTaskRxStream,
               builder: (context, snapshot) {
                 if (snapshot.connectionState == ConnectionState.waiting) {
-                  return loadingIndicatorCircle();
-                }
-                if (snapshot.hasData) {
+                  return WaitingWidget();
+                } else if (snapshot.hasError) {
+                  return Center(
+                    child: Text('Something Went Wrong.\n Please try again.'),
+                  );
+                } else if (snapshot.hasData) {
                   return ListView.builder(
                     shrinkWrap: true,
                     physics: NeverScrollableScrollPhysics(),
-                    itemCount: snapshot.data?.data?.length,
+                    itemCount:
+                        isTask
+                            ? snapshot.data?.data?.length ?? 0
+                            : (snapshot.data?.data?.length ?? 0).clamp(0, 5),
                     itemBuilder: (_, index) {
                       var data = snapshot.data?.data?[index];
                       return Padding(
@@ -71,19 +93,12 @@ class _TaskScreenState extends State<TaskScreen> {
                         child: EarnPointRegistrationWidget(
                           points: '${data!.points?.toInt()} pontos',
                           subtitle: data.title ?? '',
-                          /*   onPressed: () {
-                          if (index == 0) {
-                            print('Task 1');
-                          } else if (index == 5) {
-                            print('Task 5');
-                          }
-                        }, */
                         ),
                       );
                     },
                   );
                 } else {
-                  return Text('no data availavle');
+                  return Center(child: Text('Task Not Available'));
                 }
               },
             ),
@@ -92,7 +107,9 @@ class _TaskScreenState extends State<TaskScreen> {
 
             CustomButton(
               buttonName: 'Ver todas as tarefas',
-              onPressed: () {},
+              onPressed: () {
+                toogleTask();
+              },
               textStyle: TextFontStyle.textStyle16c101820NunitoW800,
               color: AppColors.cF1C400,
               borderRadius: 15.r,
@@ -180,7 +197,111 @@ class _TaskScreenState extends State<TaskScreen> {
 
             UIHelper.verticalSpace(20.h),
 
-            // Pending task
+            StreamBuilder<TaskFilteringModel>(
+              stream: taskFilteringRxObj.taskFilteringRxStream,
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                  return WaitingWidget();
+                } else if (snapshot.hasError) {
+                  return Center(
+                    child: Text('Something Went Wrong.\n Please try again.'),
+                  );
+                } else if (snapshot.hasData) {
+                  final tasks = snapshot.data!.data!;
+
+                  return ListView.builder(
+                    itemCount: tasks.length,
+                    shrinkWrap: true,
+                    physics: NeverScrollableScrollPhysics(),
+                    itemBuilder: (_, index) {
+                      return Text(tasks[index].status ?? '');
+                    },
+                  );
+                  /*  final pending =
+                      tasks
+                          .where((t) => t.status?.toLowerCase() == 'pending')
+                          .toList();
+                  final approved =
+                      tasks
+                          .where((t) => t.status?.toLowerCase() == 'approved')
+                          .toList();
+                  final unapproved =
+                      tasks
+                          .where((t) => t.status?.toLowerCase() == 'rejected')
+                          .toList();
+ 
+                          return ListView.builder(
+                            itemCount: tasks.length,
+                            shrinkWrap: true,
+                            physics: NeverScrollableScrollPhysics(),
+                            itemBuilder: (_, index) {
+
+
+                            return Text(tasks[index].parentTask?.title ?? '');
+                          });  */
+                  /* return Column(
+                    children: [
+                      CustomExpandsionTileWidget(
+                        title: 'Tarefas Pendentes',
+                        children:
+                            pending
+                                .map(
+                                  (task) => PendingTaskWidget(
+                                    color: AppColors.cFFA500,
+                                    isStatus: 'Pendente',
+                                    title: task.parentTask?.title ?? '',
+                                    subtitle: task.description ?? '',
+                                    points: task.taskPoints ?? '',
+                                    date: task.datetimeSubmission ?? '',
+                                  ),
+                                )
+                                .toList(),
+                      ),
+
+                      UIHelper.verticalSpace(20.h),
+                      CustomExpandsionTileWidget(
+                        title: 'Tarefas Aprovadas',
+                        children:
+                            approved
+                                .map(
+                                  (task) => PendingTaskWidget(
+                                    color: AppColors.c28A745,
+                                    isStatus: 'Aprovado',
+                                    title: task.parentTask?.title ?? '',
+                                    subtitle: task.description ?? '',
+                                    points: task.taskPoints ?? '',
+                                    date: task.datetimeSubmission ?? '',
+                                  ),
+                                )
+                                .toList(),
+                      ),
+
+                      UIHelper.verticalSpace(20.h),
+                      CustomExpandsionTileWidget(
+                        title: 'Tarefas Não Aprovadas',
+                        children:
+                            unapproved
+                                .map(
+                                  (task) => PendingTaskWidget(
+                                    color: AppColors.cDC3545,
+                                    isStatus: 'Não Aprovado',
+                                    title: task.parentTask?.title ?? '',
+                                    subtitle: task.description ?? '',
+                                    points: task.taskPoints ?? '',
+                                    date: task.datetimeSubmission ?? '',
+                                  ),
+                                )
+                                .toList(),
+                      ),
+                    ],
+                  ); */
+                } else {
+                  return Center(child: Text('Task Not Available'));
+                }
+              },
+            ),
+
+            /*  // Pending task
             CustomExpandsionTileWidget(
               title: 'Tarefas Pendentes',
               children: [
@@ -213,7 +334,7 @@ class _TaskScreenState extends State<TaskScreen> {
             ),
 
             UIHelper.verticalSpace(20.h),
-
+*/
             // Unapproved task
             CustomExpandsionTileWidget(
               title: 'Tarefas Não Aprovadas',
@@ -228,7 +349,6 @@ class _TaskScreenState extends State<TaskScreen> {
                 ),
               ],
             ),
-
             UIHelper.verticalSpace(200.h),
           ],
         ),

@@ -21,9 +21,10 @@ final class EvoluationRx extends RxResponseInt<EvoluationModel> {
 
   ValueStream<EvoluationModel> get evoluationRxStream => dataFetcher.stream;
 
-  Future<bool> evoluationRx({required int userId}) async {
+  Future<bool> evoluationRx({ required int userId,
+    required String days,}) async {
     try {
-      EvoluationModel data = await api.evoluationApi(userId: userId);
+      EvoluationModel data = await api.evoluationApi(userId: userId, days: days);
       handleSuccessWithReturn(data);
       return true;
     } catch (error) {

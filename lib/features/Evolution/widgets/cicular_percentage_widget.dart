@@ -7,7 +7,8 @@ import '../../../gen/colors.gen.dart';
 
 class CicularPercentageWidget extends StatelessWidget {
   final String points;
-  const CicularPercentageWidget({super.key, required this.points});
+  final double percent;
+  const CicularPercentageWidget({super.key, required this.points, required this.percent});
 
   @override
   Widget build(BuildContext context) {
@@ -15,7 +16,7 @@ class CicularPercentageWidget extends StatelessWidget {
       child: CircularPercentIndicator(
         radius: 120.r,
         lineWidth: 16.w,
-        percent: 0.75,
+        percent: percent / 100,
         animation: true,
         circularStrokeCap: CircularStrokeCap.round,
         backgroundColor: AppColors.cFFFFFF,
@@ -47,3 +48,7 @@ class CicularPercentageWidget extends StatelessWidget {
     );
   }
 }
+
+
+
+

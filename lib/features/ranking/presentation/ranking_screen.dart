@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:pafcosta/common_widgets/custom_appbar.dart';
 import 'package:pafcosta/common_widgets/loading_indicators.dart';
+import 'package:pafcosta/features/ranking/widgets/chart_Item_widget_2.dart';
 
 import '../../../common_widgets/custom_body_text_widget.dart';
 import '../../../gen/assets.gen.dart';
@@ -11,7 +12,6 @@ import '../../../networks/api_acess.dart';
 import '../../home/widgets/custom_drawer_widget.dart';
 import '../data/models/ranking_model.dart';
 import '../model/pie_chart_model.dart';
-import '../widgets/chart_item_widget.dart';
 import '../widgets/pie_chart_widget.dart';
 import '../widgets/ranking_level_card_widget.dart';
 
@@ -90,7 +90,33 @@ class _RankingScreenState extends State<RankingScreen> {
             ),
 
             UIHelper.verticalSpace(20.h),
-            ChartItemWidget(color: AppColors.cFFFFFF, label: 'Sem patamar'),
+            StreamBuilder<RankingLevelModel>(
+              stream: rankingLevelRxObj.rankingLevelRxStream,
+              builder: (_, snapshot) {
+                if (snapshot.hasData) {
+                  return ListView.builder(
+                    shrinkWrap: true,
+                    padding: EdgeInsets.zero,
+                    physics: NeverScrollableScrollPhysics(),
+                    itemCount: snapshot.data!.data!.length,
+                    itemBuilder: (_, index) {
+                      var data = snapshot.data!.data![index];
+                      return Padding(
+                        padding: EdgeInsets.symmetric(vertical: 10.h),
+                        child: ChartItemWidget(
+                          index: index,
+                          label: data.name ?? '',
+                        ),
+                      );
+                    },
+                  );
+                } else {
+                  return SizedBox.shrink();
+                }
+              },
+            ),
+
+            /*  ChartItemWidget(color: AppColors.cFFFFFF, label: 'Sem patamar'),
             UIHelper.verticalSpace(10.h),
             ChartItemWidget(
               color: AppColors.c934830,
@@ -105,8 +131,7 @@ class _RankingScreenState extends State<RankingScreen> {
             ChartItemWidget(
               color: AppColors.cBD9B16,
               label: 'Patamar ouro, alcançar pelo menos 100 pontos',
-            ),
-
+            ), */
             UIHelper.verticalSpace(150.h),
           ],
         ),
