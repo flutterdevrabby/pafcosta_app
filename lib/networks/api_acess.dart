@@ -1,7 +1,13 @@
+import 'package:pafcosta/features/Evolution/data/rx_get/model/evolution_model_1y.dart';
 import 'package:rxdart/rxdart.dart';
 
-import '../features/Evolution/data/rx_get/model/evolution_model.dart';
-import '../features/Evolution/data/rx_get/rx.dart';
+import '../features/Evolution/data/rx_get/model/evolution_model_1d.dart';
+import '../features/Evolution/data/rx_get/model/evolution_model_3w.dart';
+import '../features/Evolution/data/rx_get/model/evolution_model_7d.dart';
+import '../features/Evolution/data/rx_get/rx_get_1d/rx.dart';
+import '../features/Evolution/data/rx_get/rx_get_1y/rx.dart';
+import '../features/Evolution/data/rx_get/rx_get_3w/rx.dart';
+import '../features/Evolution/data/rx_get/rx_get_7d/rx.dart';
 import '../features/auth/data/rx_post_login/model/post_login_model.dart';
 import '../features/auth/data/rx_post_login/rx.dart';
 import '../features/bookmark/data/models/bookmark_model.dart';
@@ -65,10 +71,30 @@ HistoryTaskRx historyTaskRxObj = HistoryTaskRx(
   empty: HistoryTaskModel(),
   dataFetcher: BehaviorSubject<HistoryTaskModel>(),
 );
-EvoluationRx evoluationRxObj = EvoluationRx(
-  empty: EvoluationModel(),
-  dataFetcher: BehaviorSubject<EvoluationModel>(),
+
+// 1D
+Evoluation1DRx evoluation1dRxObj = Evoluation1DRx(
+  empty: EvoluationModel1D(),
+  dataFetcher: BehaviorSubject<EvoluationModel1D>(),
 );
+
+// 7D
+Evoluation7DRx evoluation7dRxObj = Evoluation7DRx(
+  empty: EvoluationModel7D(),
+  dataFetcher: BehaviorSubject<EvoluationModel7D>(),
+);
+// 3W
+Evoluation3WRx evoluation3WRxObj = Evoluation3WRx(
+  empty: EvoluationModel3W(),
+  dataFetcher: BehaviorSubject<EvoluationModel3W>(),
+);
+
+// 1Y
+Evoluation1YRx evoluation1YRxObj = Evoluation1YRx(
+  empty: EvoluationModel1Y(),
+  dataFetcher: BehaviorSubject<EvoluationModel1Y>(),
+);
+
 RankingLevelRx rankingLevelRxObj = RankingLevelRx(
   empty: RankingLevelModel(),
   dataFetcher: BehaviorSubject<RankingLevelModel>(),
@@ -98,7 +124,7 @@ GetFavoriteRx getFavoriteRxObj = GetFavoriteRx(
   dataFetcher: BehaviorSubject<FavoriteModel>(),
 );
 TaskFilteringRx taskFilteringRxObj = TaskFilteringRx(
-  empty:TaskFilteringModel(),
+  empty: TaskFilteringModel(),
   dataFetcher: BehaviorSubject<TaskFilteringModel>(),
 );
 /* CompanyPositionRx companyPositionRxObj = CompanyPositionRx(

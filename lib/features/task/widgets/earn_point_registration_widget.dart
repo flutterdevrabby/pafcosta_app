@@ -12,14 +12,12 @@ class EarnPointRegistrationWidget extends StatefulWidget {
   final String points;
   final String title;
   final int id;
-  //  final VoidCallback onPressed;
 
   const EarnPointRegistrationWidget({
     super.key,
     required this.points,
     required this.title,
     required this.id,
-    // required this.onPressed,
   });
 
   @override

@@ -8,23 +8,19 @@ import 'package:rxdart/rxdart.dart';
 
 import '../../../../../helpers/toast.dart';
 import '../../../../../networks/rx_base.dart';
-
-import 'model/evolution_model.dart';
+import '../model/evolution_model_3w.dart';
 import 'api.dart';
 
+final class Evoluation3WRx extends RxResponseInt<EvoluationModel3W> {
+  final api = Evoluation3wApi.instance;
 
+  Evoluation3WRx({required super.empty, required super.dataFetcher});
 
-final class EvoluationRx extends RxResponseInt<EvoluationModel> {
-  final api = EvoluationApi.instance;
+  ValueStream<EvoluationModel3W> get evoluation3WRxStream => dataFetcher.stream;
 
-  EvoluationRx({required super.empty, required super.dataFetcher});
-
-  ValueStream<EvoluationModel> get evoluationRxStream => dataFetcher.stream;
-
-  Future<bool> evoluationRx({ required int userId,
-    required String days,}) async {
+  Future<bool> evoluation3WRx({required int userId}) async {
     try {
-      EvoluationModel data = await api.evoluationApi(userId: userId, days: days);
+      EvoluationModel3W data = await api.evoluation3W(userId: userId);
       handleSuccessWithReturn(data);
       return true;
     } catch (error) {
