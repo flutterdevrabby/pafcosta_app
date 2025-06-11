@@ -37,6 +37,11 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
+
+    // All Task will show from this apis == Registration Task
+    coreTaskRxObj.coreTask(userId: appData.read(kKeyUserId));
+
+
     homeRxObj.homeRx(userId: appData.read(kKeyUserId));
   }
 

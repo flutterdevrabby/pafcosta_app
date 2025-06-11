@@ -91,7 +91,7 @@ class RankingCardWidget extends StatelessWidget {
               ),
             ],
           ),
-          UIHelper.verticalSpace(10.h),
+        UIHelper.verticalSpace(10.h),
         ],
       ),
     );
