@@ -19,6 +19,8 @@ import '../features/edit_profile/data/rx_get_profile/rx.dart';
 import '../features/edit_profile/data/rx_post_profile/rx.dart';
 import '../features/favorite/data/models/favorite_model.dart';
 import '../features/favorite/data/rx_get_favorite/rx.dart';
+import '../features/home/data/rx_get/model/home_model.dart';
+import '../features/home/data/rx_get/rx.dart';
 import '../features/ranking/data/models/ranking_model.dart';
 import '../features/ranking/data/rx_get/rx.dart';
 import '../features/record_evidance/data/model/post_submit_task_model.dart';
@@ -66,6 +68,10 @@ PostProfileRx postProfileRxObj = PostProfileRx(
 CoreTaskRx coreTaskRxObj = CoreTaskRx(
   empty: CoreTaskModel(),
   dataFetcher: BehaviorSubject<CoreTaskModel>(),
+);
+HomeRx homeRxObj = HomeRx(
+  empty: HomeModel(),
+  dataFetcher: BehaviorSubject<HomeModel>(),
 );
 HistoryTaskRx historyTaskRxObj = HistoryTaskRx(
   empty: HistoryTaskModel(),

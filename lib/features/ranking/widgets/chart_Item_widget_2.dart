@@ -7,11 +7,15 @@ import '../../../gen/colors.gen.dart';
 
 class ChartItemWidget extends StatelessWidget {
   final int index;
-  final String label;
+  final String minPoints;
+  final String levelName;
 
-
-  const ChartItemWidget({super.key, required this.index, required this.label,});
-
+  const ChartItemWidget({
+    super.key,
+    required this.index,
+    required this.minPoints,
+    required this.levelName,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -21,13 +25,14 @@ class ChartItemWidget extends StatelessWidget {
           width: 18.w,
           height: 18.h,
           decoration: ShapeDecoration(
-            color: index == 0
-                ? AppColors.cFFFFFF
-                : index == 1
+            color:
+                index == 0
+                    ? AppColors.cFFFFFF
+                    : index == 1
                     ? AppColors.c934830
                     : index == 2
-                        ? AppColors.cB4B6B4
-                        : AppColors.cBD9B16,
+                    ? AppColors.cB4B6B4
+                    : AppColors.cBD9B16,
             shape: OvalBorder(
               side: BorderSide(width: 0.50.w, color: AppColors.c101820),
             ),
@@ -38,7 +43,14 @@ class ChartItemWidget extends StatelessWidget {
 
         Expanded(
           child: Text(
-            label,
+            index == 0
+                ? levelName
+                : index == 1
+                ? 'Patamar $levelName, alcançar pelo menos $minPoints pontos'
+                : index == 2
+                ? 'Patamar $levelName, alcançar pelo menos $minPoints pontos'
+                : 'Patamar $levelName, alcançar pelo menos $minPoints pontos',
+
             style: TextFontStyle.textStyle13c101820NunitoSansw400,
           ),
         ),

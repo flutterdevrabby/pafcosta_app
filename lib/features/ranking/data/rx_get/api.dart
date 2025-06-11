@@ -12,9 +12,9 @@ final class RankingLevelAPi {
   RankingLevelAPi._internal();
   static RankingLevelAPi get instance => _singleton;
 
-  Future<RankingLevelModel> rankingLevelAPi() async {
+  Future<RankingLevelModel> rankingLevelAPi({required int userId}) async {
     try {
-      Response response = await getHttp(Endpoints.rankingLevel());
+      Response response = await getHttp(Endpoints.rankingLevel(userId: userId));
       if (response.statusCode == 200 || response.statusCode == 201) {
         RankingLevelModel data = RankingLevelModel.fromRawJson(
           json.encode(response.data),

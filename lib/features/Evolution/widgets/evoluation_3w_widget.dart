@@ -38,7 +38,7 @@ class _Evoluation3wWidgetState extends State<Evoluation3wWidget> {
     return SingleChildScrollView(
       physics: BouncingScrollPhysics(),
       padding: EdgeInsets.symmetric(vertical: 20.h),
-      child: Column(
+      child: Column( crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           //CicularPercentageWidget
           CicularPercentageWidget(

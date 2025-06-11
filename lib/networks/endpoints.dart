@@ -81,8 +81,11 @@ final class Endpoints {
       "/wp-json/rdo-task-points/v1/user-points/history?evolution=3w&user_id=$userId";
   static String evoluation1Y({required int userId}) =>
       "/wp-json/rdo-task-points/v1/user-points/history?evolution=1y&user_id=$userId";
-  static String rankingLevel() =>
-      "/wp-json/rdo-task-points/v1/user-points/levels";
+  static String rankingLevel({required int userId}) =>
+      "/wp-json/rdo-task-points/v1/user-points/ranking?user_id=$userId";
+
+      static String home({required int userId}) =>
+      "/wp-json/rdo-task-points/v1/user?user_id=$userId";
 
   /* // static String pro({required int categoryId}) => "/api/providers?category_id=$categoryId";
   static String providers({

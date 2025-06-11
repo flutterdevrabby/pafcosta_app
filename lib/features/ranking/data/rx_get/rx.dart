@@ -20,9 +20,9 @@ final class RankingLevelRx extends RxResponseInt<RankingLevelModel> {
 
   ValueStream<RankingLevelModel> get rankingLevelRxStream => dataFetcher.stream;
 
-  Future<bool> rankingLevelRx() async {
+  Future<bool> rankingLevelRx({required int userId}) async {
     try {
-      RankingLevelModel data = await api.rankingLevelAPi();
+      RankingLevelModel data = await api.rankingLevelAPi(userId: userId);
       handleSuccessWithReturn(data);
       return true;
     } catch (error) {
