@@ -2,7 +2,9 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:pafcosta/common_widgets/custom_appbar.dart';
+import 'package:pafcosta/common_widgets/waiting_widget.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
+import 'package:pafcosta/features/home/data/rx_get/model/home_model.dart';
 import 'package:pafcosta/helpers/all_routes.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
@@ -12,6 +14,7 @@ import '../../../gen/colors.gen.dart';
 import '../../../helpers/di.dart';
 import '../../../helpers/navigation_service.dart';
 import '../../../helpers/ui_helpers.dart';
+import '../../../networks/api_acess.dart';
 import '../widgets/custom_drawer_widget.dart';
 import '../widgets/level_card_widget.dart';
 import '../widgets/news_onboarding_card_widget.dart';
@@ -30,6 +33,12 @@ class _HomeScreenState extends State<HomeScreen> {
   final CarouselSliderController _carouselController =
       CarouselSliderController();
   int _currentIndex = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    homeRxObj.homeRx(userId: appData.read(kKeyUserId));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -57,148 +66,162 @@ class _HomeScreenState extends State<HomeScreen> {
       body: SingleChildScrollView(
         physics: ClampingScrollPhysics(),
         padding: EdgeInsets.only(bottom: 130.h),
-        child: Column(
-          children: [
-            SizedBox(
-              // color: Colors.red,
-              height: 410.h,
-              child: Stack(
-                clipBehavior: Clip.none,
+        child: StreamBuilder<HomeModel>(
+          stream: homeRxObj.homeRxStream,
+          builder: (context, snapshot) {
+            if (snapshot.connectionState == ConnectionState.waiting) {
+              return WaitingWidget();
+            } else if (snapshot.hasData) {
+
+              var userData = snapshot.data?.data;
+              return Column(
                 children: [
-                  Container(
-                    width: 1.sw,
-                    color: AppColors.cF1C400,
-                    height: 0.40.sh,
+                  SizedBox(
+                    height: 410.h,
+                    child: Stack(
+                      clipBehavior: Clip.none,
+                      children: [
+                        Container(
+                          width: 1.sw,
+                          color: AppColors.cF1C400,
+                          height: 0.40.sh,
+                        ),
+
+                        UIHelper.verticalSpace(10.h),
+
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 15.w),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            spacing: 5.h,
+                            children: [
+                              Text(
+                                // 'Olá, João',
+                                userData?.name ?? '',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextFontStyle
+                                    .textStyle32c101820Nunitow700
+                                    .copyWith(color: AppColors.c000000),
+                              ),
+                              Text(
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                ' Venha acumular mais pontos',
+                                style: TextFontStyle
+                                    .textStyle18c000000NunitoSansW700
+                                    .copyWith(
+                                      color: AppColors.c000000,
+                                      fontWeight: FontWeight.w400,
+                                    ),
+                              ),
+                            ],
+                          ),
+                        ),
+
+                        Positioned(
+                          top: 90.h,
+                          left: 0,
+                          right: 0,
+                          child: PointCardWidget(),
+                        ),
+
+                        Positioned(
+                          top: 220.h,
+                          left: 0,
+                          right: 0,
+                          child: LevelCardWidget(),
+                        ),
+                      ],
+                    ),
+                  ),
+                  UIHelper.verticalSpace(20.h),
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 15.w),
+                    child: FittedBox(
+                      child: Row(
+                        spacing: 10.w,
+                        children: [TaskCardWidget(), RankingCardWidget()],
+                      ),
+                    ),
                   ),
 
-                  UIHelper.verticalSpace(10.h),
+                  UIHelper.verticalSpace(20.h),
 
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: 15.w),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,         
-                      spacing: 5.h,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                       // 'Olá, João',
-                          appData.read(kKeyUserDisplayName),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextFontStyle.textStyle32c101820Nunitow700
-                              .copyWith(color: AppColors.c000000),
+                          'Novidades',
+                          style: TextFontStyle.textStyle15c101820NunitoW700,
                         ),
-                        Text(
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          ' Venha acumular mais pontos',
-                          style: TextFontStyle
-                              .textStyle18c000000NunitoSansW700
-                              .copyWith(
-                                color: AppColors.c000000,
-                                fontWeight: FontWeight.w400,
-                              ),
+                        InkWell(
+                          onTap: () {
+                            NavigationService.navigateToWithArgs(
+                              Routes.navigationBarScreen,
+                              {"index": 4},
+                            );
+                          },
+                          child: Text(
+                            'Ver mais',
+                            style: TextFontStyle
+                                .textStyle13c101820NunitoSansW600
+                                .copyWith(decoration: TextDecoration.underline),
+                          ),
                         ),
                       ],
                     ),
                   ),
 
-                  Positioned(
-                    top: 90.h,
-                    left: 0,
-                    right: 0,
-                    child: PointCardWidget(),
-                  ),
+                  UIHelper.verticalSpace(20.h),
 
-                  Positioned(
-                    top: 220.h,
-                    left: 0,
-                    right: 0,
-                    child: LevelCardWidget(),
-                  ),
-                ],
-              ),
-            ),
-            UIHelper.verticalSpace(20.h),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 15.w),
-              child: FittedBox(
-                child: Row(
-                  spacing: 10.w,
-                  children: [TaskCardWidget(), RankingCardWidget()],
-                ),
-              ),
-            ),
-
-            UIHelper.verticalSpace(20.h),
-
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: 15.w),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(
-                    'Novidades',
-                    style: TextFontStyle.textStyle15c101820NunitoW700,
-                  ),
-                  InkWell(
-                    onTap: () {
-                      NavigationService.navigateToWithArgs(
-                        Routes.navigationBarScreen,
-                        {"index": 4},
+                  CarouselSlider.builder(
+                    itemCount: 3,
+                    carouselController: _carouselController,
+                    itemBuilder: (_, itemIndex, pageViewIndex) {
+                      return NewsOnboardingCardWidget(
+                        userProfileImage: Assets.images.userProfile.path,
+                        name: 'Manuel Martins',
+                        desination: 'Responsável de segurança',
+                        description:
+                            'A segurança começa com pequenos gestos! Vamos juntos criar um local de trabalho mais protegido. Venham participar no treino básico...',
+                        image: Assets.images.userImage.path,
                       );
                     },
-                    child: Text(
-                      'Ver mais',
-                      style: TextFontStyle.textStyle13c101820NunitoSansW600
-                          .copyWith(decoration: TextDecoration.underline),
+                    options: CarouselOptions(
+                      height: 280.h,
+                      viewportFraction: 1,
+                      autoPlayInterval: Duration(seconds: 3),
+                      onPageChanged: (index, reason) {
+                        setState(() {
+                          _currentIndex = index;
+                        });
+                      },
+                      scrollDirection: Axis.horizontal,
                     ),
                   ),
+
+                  UIHelper.verticalSpace(20.h),
+                  SmoothPageIndicator(
+                    controller: PageController(initialPage: _currentIndex),
+                    count: 3,
+                    effect: WormEffect(
+                      dotHeight: 8.h,
+                      dotWidth: 8.w,
+                      activeDotColor: AppColors.cF1C400,
+                    ),
+                    onDotClicked: (index) {
+                      _carouselController.animateToPage(index);
+                    },
+                  ),
                 ],
-              ),
-            ),
-
-            UIHelper.verticalSpace(20.h),
-
-            CarouselSlider.builder(
-              itemCount: 3,
-              carouselController: _carouselController,
-              itemBuilder: (_, itemIndex, pageViewIndex) {
-                return NewsOnboardingCardWidget(
-                  userProfileImage: Assets.images.userProfile.path,
-                  name: 'Manuel Martins',
-                  desination: 'Responsável de segurança',
-                  description:
-                      'A segurança começa com pequenos gestos! Vamos juntos criar um local de trabalho mais protegido. Venham participar no treino básico...',
-                  image: Assets.images.userImage.path,
-                );
-              },
-              options: CarouselOptions(
-                height: 280.h,
-                viewportFraction: 1,
-                autoPlayInterval: Duration(seconds: 3),
-                onPageChanged: (index, reason) {
-                  setState(() {
-                    _currentIndex = index;
-                  });
-                },
-                scrollDirection: Axis.horizontal,
-              ),
-            ),
-
-            UIHelper.verticalSpace(20.h),
-            SmoothPageIndicator(
-              controller: PageController(initialPage: _currentIndex),
-              count: 3,
-              effect: WormEffect(
-                dotHeight: 8.h,
-                dotWidth: 8.w,
-                activeDotColor: AppColors.cF1C400,
-              ),
-              onDotClicked: (index) {
-                _carouselController.animateToPage(index);
-              },
-            ),
-          ],
+              );
+            } else {
+              return SizedBox.shrink();
+            }
+          },
         ),
       ),
     );

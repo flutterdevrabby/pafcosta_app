@@ -39,6 +39,7 @@ class _Evoluation1yWidgetState extends State<Evoluation1yWidget> {
       physics: BouncingScrollPhysics(),
       padding: EdgeInsets.symmetric(vertical: 20.h),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           //CicularPercentageWidget
           CicularPercentageWidget(
