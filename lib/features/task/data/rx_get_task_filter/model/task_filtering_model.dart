@@ -1,15 +1,21 @@
 import 'dart:convert';
 
 class TaskFilteringModel {
-  final bool? success;
-  final String? message;
-  final List<Datum>? data;
+  bool? success;
+  String? message;
+  List<Datum>? data;
 
-  const TaskFilteringModel({
-    this.success,
-    this.message,
-    this.data,
-  });
+  TaskFilteringModel({this.success, this.message, this.data});
+
+  TaskFilteringModel copyWith({
+    bool? success,
+    String? message,
+    List<Datum>? data,
+  }) => TaskFilteringModel(
+    success: success ?? this.success,
+    message: message ?? this.message,
+    data: data ?? this.data,
+  );
 
   factory TaskFilteringModel.fromRawJson(String str) =>
       TaskFilteringModel.fromJson(json.decode(str));
@@ -18,33 +24,35 @@ class TaskFilteringModel {
 
   factory TaskFilteringModel.fromJson(Map<String, dynamic> json) =>
       TaskFilteringModel(
-        success: json['success'],
-        message: json['message'],
-        data: json['data'] == null
-            ? null
-            : List<Datum>.from(json['data'].map((x) => Datum.fromJson(x))),
+        success: json["success"],
+        message: json["message"],
+        data:
+            json["data"] == null
+                ? []
+                : List<Datum>.from(json["data"]!.map((x) => Datum.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
-        'success': success,
-        'message': message,
-        'data': data?.map((x) => x.toJson()).toList(),
-      };
+    "success": success,
+    "message": message,
+    "data":
+        data == null ? [] : List<dynamic>.from(data!.map((x) => x.toJson())),
+  };
 }
 
 class Datum {
-  final int? submissionId;
-  final String? status;
-  final ParentTask? parentTask;
-  final String? description;
-  final int? userId;
-  final String? teamName;
-  final String? taskPoints;
-  final String? datetimeSubmission;
-  final DateTime? datetimeModification;
-  final List<Attachment>? attachments;
+  int? submissionId;
+  String? status;
+  ParentTask? parentTask;
+  String? description;
+  int? userId;
+  String? teamName;
+  String? taskPoints;
+  String? datetimeSubmission;
+  DateTime? datetimeModification;
+  List<Attachment>? attachments;
 
-  const Datum({
+  Datum({
     this.submissionId,
     this.status,
     this.parentTask,
@@ -57,94 +65,121 @@ class Datum {
     this.attachments,
   });
 
+  Datum copyWith({
+    int? submissionId,
+    String? status,
+    ParentTask? parentTask,
+    String? description,
+    int? userId,
+    String? teamName,
+    String? taskPoints,
+    String? datetimeSubmission,
+    DateTime? datetimeModification,
+    List<Attachment>? attachments,
+  }) => Datum(
+    submissionId: submissionId ?? this.submissionId,
+    status: status ?? this.status,
+    parentTask: parentTask ?? this.parentTask,
+    description: description ?? this.description,
+    userId: userId ?? this.userId,
+    teamName: teamName ?? this.teamName,
+    taskPoints: taskPoints ?? this.taskPoints,
+    datetimeSubmission: datetimeSubmission ?? this.datetimeSubmission,
+    datetimeModification: datetimeModification ?? this.datetimeModification,
+    attachments: attachments ?? this.attachments,
+  );
+
   factory Datum.fromRawJson(String str) => Datum.fromJson(json.decode(str));
 
   String toRawJson() => json.encode(toJson());
 
   factory Datum.fromJson(Map<String, dynamic> json) => Datum(
-        submissionId: json['submission_id'],
-        status: json['status'],
-        parentTask: json['parent_task'] == null
+    submissionId: json["submission_id"],
+    status: json["status"],
+    parentTask: json["parent_task"],
+    description: json["description"],
+    userId: json["user_id"],
+    teamName: json["team_name"],
+    taskPoints: json["task_points"],
+    datetimeSubmission: json["datetime_submission"],
+    datetimeModification:
+        json["datetime_modification"] == null
             ? null
-            : ParentTask.fromJson(json['parent_task']),
-        description: json['description'],
-        userId: json['user_id'],
-        teamName: json['team_name'],
-        taskPoints: json['task_points'],
-        datetimeSubmission: json['datetime_submission'],
-        datetimeModification: json['datetime_modification'] == null
-            ? null
-            : DateTime.tryParse(json['datetime_modification']),
-        attachments: json['attachments'] == null
-            ? null
+            : DateTime.parse(json["datetime_modification"]),
+    attachments:
+        json["attachments"] == null
+            ? []
             : List<Attachment>.from(
-                json['attachments'].map((x) => Attachment.fromJson(x))),
-      );
+              json["attachments"]!.map((x) => Attachment.fromJson(x)),
+            ),
+  );
 
   Map<String, dynamic> toJson() => {
-        'submission_id': submissionId,
-        'status': status,
-        'parent_task': parentTask?.toJson(),
-        'description': description,
-        'user_id': userId,
-        'team_name': teamName,
-        'task_points': taskPoints,
-        'datetime_submission': datetimeSubmission,
-        'datetime_modification': datetimeModification?.toIso8601String(),
-        'attachments': attachments?.map((x) => x.toJson()).toList(),
-      };
-}
-
-class ParentTask {
-  final int? id;
-  final String? title;
-  final String? description;
-
-  const ParentTask({
-    this.id,
-    this.title,
-    this.description,
-  });
-
-  factory ParentTask.fromRawJson(String str) =>
-      ParentTask.fromJson(json.decode(str));
-
-  String toRawJson() => json.encode(toJson());
-
-  factory ParentTask.fromJson(Map<String, dynamic> json) => ParentTask(
-        id: json['id'],
-        title: json['title'],
-        description: json['description'],
-      );
-
-  Map<String, dynamic> toJson() => {
-        'id': id,
-        'title': title,
-        'description': description,
-      };
+    "submission_id": submissionId,
+    "status": status,
+    "parent_task": parentTask,
+    "description": description,
+    "user_id": userId,
+    "team_name": teamName,
+    "task_points": taskPoints,
+    "datetime_submission": datetimeSubmission,
+    "datetime_modification": datetimeModification?.toIso8601String(),
+    "attachments":
+        attachments == null
+            ? []
+            : List<dynamic>.from(attachments!.map((x) => x.toJson())),
+  };
 }
 
 class Attachment {
-  final String? url;
-  final String? name;
+  String? url;
+  String? name;
 
-  const Attachment({
-    this.url,
-    this.name,
-  });
+  Attachment({this.url, this.name});
+
+  Attachment copyWith({String? url, String? name}) =>
+      Attachment(url: url ?? this.url, name: name ?? this.name);
 
   factory Attachment.fromRawJson(String str) =>
       Attachment.fromJson(json.decode(str));
 
   String toRawJson() => json.encode(toJson());
 
-  factory Attachment.fromJson(Map<String, dynamic> json) => Attachment(
-        url: json['url'],
-        name: json['name'],
+  factory Attachment.fromJson(Map<String, dynamic> json) =>
+      Attachment(url: json["url"], name: json["name"]);
+
+  Map<String, dynamic> toJson() => {"url": url, "name": name};
+}
+
+class ParentTask {
+  int? id;
+  String? title;
+  String? description;
+
+  ParentTask({this.id, this.title, this.description});
+
+  ParentTask copyWith({int? id, String? title, String? description}) =>
+      ParentTask(
+        id: id ?? this.id,
+        title: title ?? this.title,
+        description: description ?? this.description,
+      );
+
+  factory ParentTask.fromRawJson(String str) =>
+      ParentTask.fromJson(json.decode(str));
+
+  String toRawJson() => json.encode(toJson());
+
+  factory ParentTask.fromJson(Map<String, dynamic> json) =>
+      ParentTask(
+        id: json["id"],
+        title: json["title"],
+        description: json["description"],
       );
 
   Map<String, dynamic> toJson() => {
-        'url': url,
-        'name': name,
-      };
+    "id": id,
+    "title": title,
+    "description": description,
+  };
 }

@@ -127,12 +127,13 @@ final class RouteGenerator {
             ? _FadedTransitionRoute(widget: LogInScreen(), settings: settings)
             : CupertinoPageRoute(builder: (context) => LogInScreen());
       case Routes.recordEvidanceScreen:
+      final args = settings.arguments as Map;
         return Platform.isAndroid
             ? _FadedTransitionRoute(
-              widget: RecordEvidanceScreen(),
+              widget: RecordEvidanceScreen(id: args['id'],title: args['title'],),
               settings: settings,
             )
-            : CupertinoPageRoute(builder: (context) => RecordEvidanceScreen());
+            : CupertinoPageRoute(builder: (context) => RecordEvidanceScreen(id: args['id'],title: args['title'],));
       case Routes.homeScreen:
         return Platform.isAndroid
             ? _FadedTransitionRoute(widget: HomeScreen(), settings: settings)

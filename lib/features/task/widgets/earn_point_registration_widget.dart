@@ -10,14 +10,14 @@ import '../../../helpers/all_routes.dart';
 
 class EarnPointRegistrationWidget extends StatefulWidget {
   final String points;
-  final String subtitle;
-  //  final VoidCallback onPressed;
+  final String title;
+  final int id;
 
   const EarnPointRegistrationWidget({
     super.key,
     required this.points,
-    required this.subtitle,
-    // required this.onPressed,
+    required this.title,
+    required this.id,
   });
 
   @override
@@ -72,7 +72,7 @@ class _EarnPointRegistrationWidgetState
                 UIHelper.verticalSpace(10.h),
 
                 Text(
-                  widget.subtitle,
+                  widget.title,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: TextFontStyle.textStyle15c101820NunitoSansW400,
@@ -85,7 +85,10 @@ class _EarnPointRegistrationWidgetState
           CustomButton(
             buttonName: 'Registar',
             onPressed: () {
-              NavigationService.navigateTo(Routes.recordEvidanceScreen);
+              NavigationService.navigateToWithArgs(
+                Routes.recordEvidanceScreen,
+                {'id': widget.id, 'title': widget.title},
+              );
             },
 
             textStyle: TextFontStyle.textStyle16c101820NunitoW800,

@@ -1,21 +1,32 @@
 import 'dart:convert';
 
-class EvoluationModel {
-    final bool? success;
-    final String? message;
-    final Data? data;
+class EvoluationModel3W {
+    bool? success;
+    String? message;
+    Data? data;
 
-    EvoluationModel({
+    EvoluationModel3W({
         this.success,
         this.message,
         this.data,
     });
 
-    factory EvoluationModel.fromRawJson(String str) => EvoluationModel.fromJson(json.decode(str));
+    EvoluationModel3W copyWith({
+        bool? success,
+        String? message,
+        Data? data,
+    }) => 
+        EvoluationModel3W(
+            success: success ?? this.success,
+            message: message ?? this.message,
+            data: data ?? this.data,
+        );
+
+    factory EvoluationModel3W.fromRawJson(String str) => EvoluationModel3W.fromJson(json.decode(str));
 
     String toRawJson() => json.encode(toJson());
 
-    factory EvoluationModel.fromJson(Map<String, dynamic> json) => EvoluationModel(
+    factory EvoluationModel3W.fromJson(Map<String, dynamic> json) => EvoluationModel3W(
         success: json["success"],
         message: json["message"],
         data: json["data"] == null ? null : Data.fromJson(json["data"]),
@@ -29,12 +40,12 @@ class EvoluationModel {
 }
 
 class Data {
-    final User? user;
-    final CurrentLevel? currentLevel;
-    final PointsData? pointsData;
-    final List<AvailableTask>? availableTasks;
-    final List<RewardRequirement>? rewardRequirements;
-    final List<AchievementsHistory>? achievementsHistory;
+    User? user;
+    CurrentLevel? currentLevel;
+    PointsData? pointsData;
+    List<AvailableTask>? availableTasks;
+    List<RewardRequirement>? rewardRequirements;
+    List<AchievementsHistory>? achievementsHistory;
 
     Data({
         this.user,
@@ -44,6 +55,23 @@ class Data {
         this.rewardRequirements,
         this.achievementsHistory,
     });
+
+    Data copyWith({
+        User? user,
+        CurrentLevel? currentLevel,
+        PointsData? pointsData,
+        List<AvailableTask>? availableTasks,
+        List<RewardRequirement>? rewardRequirements,
+        List<AchievementsHistory>? achievementsHistory,
+    }) => 
+        Data(
+            user: user ?? this.user,
+            currentLevel: currentLevel ?? this.currentLevel,
+            pointsData: pointsData ?? this.pointsData,
+            availableTasks: availableTasks ?? this.availableTasks,
+            rewardRequirements: rewardRequirements ?? this.rewardRequirements,
+            achievementsHistory: achievementsHistory ?? this.achievementsHistory,
+        );
 
     factory Data.fromRawJson(String str) => Data.fromJson(json.decode(str));
 
@@ -69,15 +97,26 @@ class Data {
 }
 
 class AchievementsHistory {
-    final String? title;
-    final String? date;
-    final String? imageUrl;
+    String? title;
+    String? date;
+    String? imageUrl;
 
     AchievementsHistory({
         this.title,
         this.date,
         this.imageUrl,
     });
+
+    AchievementsHistory copyWith({
+        String? title,
+        String? date,
+        String? imageUrl,
+    }) => 
+        AchievementsHistory(
+            title: title ?? this.title,
+            date: date ?? this.date,
+            imageUrl: imageUrl ?? this.imageUrl,
+        );
 
     factory AchievementsHistory.fromRawJson(String str) => AchievementsHistory.fromJson(json.decode(str));
 
@@ -97,14 +136,14 @@ class AchievementsHistory {
 }
 
 class AvailableTask {
-    final int? id;
-    final String? title;
-    final String? description;
-    final double? points;
-    final int? extraPoints;
-    final bool? extraPointsActive;
-    final String? level;
-    final DateTime? datetimeCreation;
+    int? id;
+    String? title;
+    String? description;
+    double? points;
+    int? extraPoints;
+    bool? extraPointsActive;
+    String? level;
+    DateTime? datetimeCreation;
 
     AvailableTask({
         this.id,
@@ -116,6 +155,27 @@ class AvailableTask {
         this.level,
         this.datetimeCreation,
     });
+
+    AvailableTask copyWith({
+        int? id,
+        String? title,
+        String? description,
+        double? points,
+        int? extraPoints,
+        bool? extraPointsActive,
+        String? level,
+        DateTime? datetimeCreation,
+    }) => 
+        AvailableTask(
+            id: id ?? this.id,
+            title: title ?? this.title,
+            description: description ?? this.description,
+            points: points ?? this.points,
+            extraPoints: extraPoints ?? this.extraPoints,
+            extraPointsActive: extraPointsActive ?? this.extraPointsActive,
+            level: level ?? this.level,
+            datetimeCreation: datetimeCreation ?? this.datetimeCreation,
+        );
 
     factory AvailableTask.fromRawJson(String str) => AvailableTask.fromJson(json.decode(str));
 
@@ -145,15 +205,26 @@ class AvailableTask {
 }
 
 class CurrentLevel {
-    final String? name;
-    final String? badge;
-    final String? pointsToNextLevel;
+    String? name;
+    String? badge;
+    String? pointsToNextLevel;
 
     CurrentLevel({
         this.name,
         this.badge,
         this.pointsToNextLevel,
     });
+
+    CurrentLevel copyWith({
+        String? name,
+        String? badge,
+        String? pointsToNextLevel,
+    }) => 
+        CurrentLevel(
+            name: name ?? this.name,
+            badge: badge ?? this.badge,
+            pointsToNextLevel: pointsToNextLevel ?? this.pointsToNextLevel,
+        );
 
     factory CurrentLevel.fromRawJson(String str) => CurrentLevel.fromJson(json.decode(str));
 
@@ -173,10 +244,10 @@ class CurrentLevel {
 }
 
 class PointsData {
-    final String? evolutionDate;
-    final String? pointsAtDate;
-    final double? progressPercentage;
-    final String? nextLevel;
+    String? evolutionDate;
+    String? pointsAtDate;
+    double? progressPercentage;
+    NextLevel? nextLevel;
 
     PointsData({
         this.evolutionDate,
@@ -184,6 +255,19 @@ class PointsData {
         this.progressPercentage,
         this.nextLevel,
     });
+
+    PointsData copyWith({
+        String? evolutionDate,
+        String? pointsAtDate,
+        double? progressPercentage,
+        NextLevel? nextLevel,
+    }) => 
+        PointsData(
+            evolutionDate: evolutionDate ?? this.evolutionDate,
+            pointsAtDate: pointsAtDate ?? this.pointsAtDate,
+            progressPercentage: progressPercentage ?? this.progressPercentage,
+            nextLevel: nextLevel ?? this.nextLevel,
+        );
 
     factory PointsData.fromRawJson(String str) => PointsData.fromJson(json.decode(str));
 
@@ -193,25 +277,67 @@ class PointsData {
         evolutionDate: json["evolution_date"],
         pointsAtDate: json["points_at_date"],
         progressPercentage: json["progress_percentage"]?.toDouble(),
-        nextLevel: json["next_level"],
+        nextLevel: json["next_level"] == null ? null : NextLevel.fromJson(json["next_level"]),
     );
 
     Map<String, dynamic> toJson() => {
         "evolution_date": evolutionDate,
         "points_at_date": pointsAtDate,
         "progress_percentage": progressPercentage,
-        "next_level": nextLevel,
+        "next_level": nextLevel?.toJson(),
+    };
+}
+
+class NextLevel {
+    String? name;
+    String? minPoints;
+
+    NextLevel({
+        this.name,
+        this.minPoints,
+    });
+
+    NextLevel copyWith({
+        String? name,
+        String? minPoints,
+    }) => 
+        NextLevel(
+            name: name ?? this.name,
+            minPoints: minPoints ?? this.minPoints,
+        );
+
+    factory NextLevel.fromRawJson(String str) => NextLevel.fromJson(json.decode(str));
+
+    String toRawJson() => json.encode(toJson());
+
+    factory NextLevel.fromJson(Map<String, dynamic> json) => NextLevel(
+        name: json["name"],
+        minPoints: json["min_points"],
+    );
+
+    Map<String, dynamic> toJson() => {
+        "name": name,
+        "min_points": minPoints,
     };
 }
 
 class RewardRequirement {
-    final String? title;
-    final String? description;
+    String? title;
+    String? description;
 
     RewardRequirement({
         this.title,
         this.description,
     });
+
+    RewardRequirement copyWith({
+        String? title,
+        String? description,
+    }) => 
+        RewardRequirement(
+            title: title ?? this.title,
+            description: description ?? this.description,
+        );
 
     factory RewardRequirement.fromRawJson(String str) => RewardRequirement.fromJson(json.decode(str));
 
@@ -229,13 +355,22 @@ class RewardRequirement {
 }
 
 class User {
-    final String? id;
-    final String? name;
+    String? id;
+    String? name;
 
     User({
         this.id,
         this.name,
     });
+
+    User copyWith({
+        String? id,
+        String? name,
+    }) => 
+        User(
+            id: id ?? this.id,
+            name: name ?? this.name,
+        );
 
     factory User.fromRawJson(String str) => User.fromJson(json.decode(str));
 
