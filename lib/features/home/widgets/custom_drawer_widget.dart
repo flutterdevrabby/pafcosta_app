@@ -60,14 +60,14 @@ class CustomDrawerWidget extends StatelessWidget {
                 NavigationService.navigateTo(Routes.anualVotingScreen);
               },
             ),
-            UIHelper.verticalSpaceMedium,
-            DrawerListTileWidget(
+           /* UIHelper.verticalSpaceMedium,
+             DrawerListTileWidget(
               title: 'Definições',
               icon: Assets.icons.arrowRight,
               onTap: () {
                 //  CustomAwesomeSnackBar();
               },
-            ),
+            ), */
             UIHelper.verticalSpaceMedium,
             DrawerListTileWidget(
               title: 'Terminar Sessão',

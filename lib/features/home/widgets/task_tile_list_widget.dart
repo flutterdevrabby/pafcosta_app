@@ -19,22 +19,16 @@ class TaskTileListWidget extends StatefulWidget {
 }
 
 class _TaskTileListWidgetState extends State<TaskTileListWidget> {
-  bool isChecked = false;
-
-  void toggleChecked() {
-    setState(() {
-      isChecked = !isChecked;
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(
-          padding: EdgeInsets.only(left: 25.w),
-          child: Container(
+    return Padding(
+      padding: EdgeInsets.only(top: 10.h),
+      child: Column(
+        
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Points
+          Container(
             decoration: ShapeDecoration(
               color: AppColors.cF6F6F6,
               shape: RoundedRectangleBorder(
@@ -44,48 +38,25 @@ class _TaskTileListWidgetState extends State<TaskTileListWidget> {
             padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 3.h),
             child: Text(
               widget.points,
+              overflow: TextOverflow.ellipsis,
+              maxLines: 1,
               style: TextFontStyle.textStyle13c101820NunitoSansW400,
             ),
           ),
-        ),
-        UIHelper.verticalSpace(5.h),
 
-        Row(
-          children: [
-            InkWell(
-              onTap: toggleChecked,
-              child: Container(
-                width: 18.w,
-                height: 18.h,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(6.r),
-                  shape: BoxShape.rectangle,
-                  border: Border.all(
-                    color: isChecked ? AppColors.cF1C400 : AppColors.c8F9098,
-                    width: 1.w,
-                  ),
-                  color: isChecked ? AppColors.cF1C400 : Colors.transparent,
-                ),
-                child: Icon(
-                  isChecked ? Icons.check : null,
-                  color: AppColors.c000000,
-                  size: 10.sp,
-                ),
-              ),
-            ),
 
-            UIHelper.horizontalSpace(10.w),
-            // Subtitle
-            Expanded(
-              child: Text(
-                widget.subtitle,
-                style: TextFontStyle.textStyle15c101820NunitoSansW400,
-              ),
-            ),
-          ],
-        ),
-        UIHelper.verticalSpace(10.h),
-      ],
+          UIHelper.verticalSpace(10.h),
+
+          Text(
+            widget.subtitle,
+            overflow: TextOverflow.ellipsis,
+            maxLines: 1,
+            style: TextFontStyle.textStyle15c101820NunitoSansW400,
+          ),
+
+          UIHelper.verticalSpace(10.h),
+        ],
+      ),
     );
   }
 }

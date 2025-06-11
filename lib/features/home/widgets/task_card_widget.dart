@@ -61,6 +61,7 @@ class TaskCardWidget extends StatelessWidget {
           ListView.builder(
             itemCount: 3,
             shrinkWrap: true,
+            padding: EdgeInsets.zero,
             physics: NeverScrollableScrollPhysics(),
             itemBuilder: (_, index) {
               return TaskTileListWidget(
