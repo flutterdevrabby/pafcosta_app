@@ -125,7 +125,7 @@ class _Evoluation1dWidgetState extends State<Evoluation1dWidget> {
               return Padding(
                 padding: EdgeInsets.symmetric(vertical: 10.h),
                 child: EarnPointRegistrationWidget(
-                  points: '${data?.points?.toInt()} pontos',
+                  points: '${data?.points?.toString()} pontos',
                   title: data?.title ?? '',
                   id: data!.id!,
                 ),

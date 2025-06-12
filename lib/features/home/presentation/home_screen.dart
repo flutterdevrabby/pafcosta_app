@@ -2,6 +2,7 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:pafcosta/common_widgets/custom_appbar.dart';
+import 'package:pafcosta/common_widgets/custom_cached_network_image.dart';
 import 'package:pafcosta/common_widgets/waiting_widget.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
 import 'package:pafcosta/features/home/data/rx_get/model/home_model.dart';
@@ -9,7 +10,6 @@ import 'package:pafcosta/helpers/all_routes.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 import '../../../constants/app_constants.dart';
-import '../../../gen/assets.gen.dart';
 import '../../../gen/colors.gen.dart';
 import '../../../helpers/di.dart';
 import '../../../helpers/navigation_service.dart';
@@ -41,10 +41,12 @@ class _HomeScreenState extends State<HomeScreen> {
     // All Task will show from this apis == Registration Task
     coreTaskRxObj.coreTask(userId: appData.read(kKeyUserId));
 
-
     homeRxObj.homeRx(userId: appData.read(kKeyUserId));
+
+    rankingLevelRxObj.rankingLevelRx(userId: appData.read(kKeyUserId));
   }
 
+  var avatar = '';
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -57,10 +59,15 @@ class _HomeScreenState extends State<HomeScreen> {
           },
           child: Padding(
             padding: EdgeInsets.only(left: 10.w),
-            child: Container(
-              decoration: BoxDecoration(
-                image: DecorationImage(
-                  image: AssetImage(Assets.images.avatar.path),
+            child: CircleAvatar(
+              radius: 10.r,
+              backgroundColor: Colors.transparent,
+              child: ClipOval(
+                child: CustomCachedNetworkImage(
+                  imageUrl: avatar,
+                  width: 40.w,
+                  height: 40.h,
+                  fit: BoxFit.cover,
                 ),
               ),
             ),
@@ -77,8 +84,9 @@ class _HomeScreenState extends State<HomeScreen> {
             if (snapshot.connectionState == ConnectionState.waiting) {
               return WaitingWidget();
             } else if (snapshot.hasData) {
-
               var userData = snapshot.data?.data;
+              var myAvatar = userData?.avatar ?? '';
+              avatar = myAvatar;
               return Column(
                 children: [
                   SizedBox(
@@ -136,13 +144,21 @@ class _HomeScreenState extends State<HomeScreen> {
                           left: 0,
                           right: 0,
                           child: LevelCardWidget(
-                            currentLevel:userData?.userEvolution?.currentLevel ?? '',
-                             levelBadge: userData?.userEvolution?.levelBadge ?? '',
-                              pointsNextLevel: userData?.userEvolution?.pointsToNextLevel ?? '', 
-                              lastAchievementDate: userData?.userEvolution?.lastAchievementDate ?? '',
-                               progressPercentage: userData?.userEvolution?.progressPercentage ?? 0.0, 
-                               totalPoints: userData?.totalPoints ?? '',
-                               ),
+                            currentLevel:
+                                userData?.userEvolution?.currentLevel ?? '',
+                            levelBadge:
+                                userData?.userEvolution?.levelBadge ?? '',
+                            pointsNextLevel:
+                                userData?.userEvolution?.pointsToNextLevel ??
+                                '',
+                            lastAchievementDate:
+                                userData?.userEvolution?.lastAchievementDate ??
+                                '',
+                            progressPercentage:
+                                userData?.userEvolution?.progressPercentage ??
+                                0.0,
+                            totalPoints: userData?.totalPoints ?? '',
+                          ),
                         ),
                       ],
                     ),
@@ -190,16 +206,19 @@ class _HomeScreenState extends State<HomeScreen> {
                   UIHelper.verticalSpace(20.h),
 
                   CarouselSlider.builder(
-                    itemCount: 3,
+                    itemCount:
+                        (snapshot.data?.data?.latestSocialPosts?.length ?? 0)
+                            .clamp(0, 3),
                     carouselController: _carouselController,
                     itemBuilder: (_, itemIndex, pageViewIndex) {
+                      final post =
+                          snapshot.data?.data?.latestSocialPosts?[itemIndex];
                       return NewsOnboardingCardWidget(
-                        userProfileImage: Assets.images.userProfile.path,
-                        name: 'Manuel Martins',
-                        desination: 'Responsável de segurança',
-                        description:
-                            'A segurança começa com pequenos gestos! Vamos juntos criar um local de trabalho mais protegido. Venham participar no treino básico...',
-                        image: Assets.images.userImage.path,
+                        userProfileImage: post?.author?.avatar ?? '',
+                        name: post?.author?.name ?? '',
+                        desination: post?.author?.designation ?? '',
+                        description: post?.content ?? '',
+                        image: post?.featuredImage ?? '',
                       );
                     },
                     options: CarouselOptions(
@@ -218,7 +237,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   UIHelper.verticalSpace(20.h),
                   SmoothPageIndicator(
                     controller: PageController(initialPage: _currentIndex),
-                    count: 3,
+                    count: (snapshot.data?.data?.latestSocialPosts?.length ?? 0)
+                        .clamp(0, 3),
                     effect: WormEffect(
                       dotHeight: 8.h,
                       dotWidth: 8.w,

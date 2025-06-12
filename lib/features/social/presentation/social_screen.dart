@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:pafcosta/common_widgets/custom_button.dart';
+import 'package:pafcosta/common_widgets/waiting_widget.dart';
 import 'package:pafcosta/helpers/loading_helper.dart';
 import 'package:provider/provider.dart';
 
@@ -111,7 +112,6 @@ class _SocialScreenState extends State<SocialScreen>
                     context,
                     listen: false,
                   );
-                  //log(provider.mediaList.map((file) => file.path).toList().toString());
 
                   submitPostRxObj
                       .submitPostRx(
@@ -170,20 +170,12 @@ class _SocialScreenState extends State<SocialScreen>
                   physics: NeverScrollableScrollPhysics(),
                   padding: EdgeInsets.zero,
                   labelPadding: EdgeInsets.zero,
-                  // ✅ Color for selected tab
-                  labelColor: AppColors.c101820,
 
-                  // ✅ Color for unselected tab
-                  unselectedLabelColor: AppColors.c101820,
-
-                  // ✅ Style for selected tab
                   labelStyle: TextFontStyle.textStyle16c101820NunitoW700,
 
-                  // ✅ Style for unselected tab
                   unselectedLabelStyle:
                       TextFontStyle.textStyle16c101820NunitoW400,
 
-                  // ✅ Selected Tab Indicator Background Color when any Tab is selected
                   indicator: ShapeDecoration(
                     color: AppColors.cF1C400,
                     shape: RoundedRectangleBorder(
@@ -211,7 +203,7 @@ class _SocialScreenState extends State<SocialScreen>
                         if (snapshot.connectionState ==
                             ConnectionState.waiting) {
                           // Show loading spinner while waiting for data
-                          return loadingIndicatorCircle();
+                          return WaitingWidget();
                         } else if (snapshot.hasError) {
                           // Show error widget or message
                           return Center(child: Text('Error loading posts'));
@@ -230,7 +222,7 @@ class _SocialScreenState extends State<SocialScreen>
 
                               return Padding(
                                 padding: EdgeInsets.symmetric(vertical: 10.h),
-                                child: SocialAllWidget(
+                                child: SocialAllWidget( 
                                   id: dataItem!.id!,
                                   isLiked: dataItem.currentUserLiked ?? false,
                                   isBooked:
@@ -316,12 +308,7 @@ class _SocialScreenState extends State<SocialScreen>
                       builder: (context, snapshot) {
                         if (snapshot.connectionState ==
                             ConnectionState.waiting) {
-                          return loadingIndicatorCircle();
-                        }
-                        if (snapshot.connectionState ==
-                            ConnectionState.waiting) {
-                          // Show loading spinner while waiting for data
-                          return loadingIndicatorCircle();
+                          return WaitingWidget();
                         } else if (snapshot.hasError) {
                           // Show error widget or message
                           return Center(child: Text('Error loading posts'));
@@ -368,7 +355,7 @@ class _SocialScreenState extends State<SocialScreen>
                   ],
                 ),
               ),
-              UIHelper.verticalSpace(20.h),
+              UIHelper.verticalSpaceExtraLarge,
             ],
           ),
         ),

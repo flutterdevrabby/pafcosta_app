@@ -1,21 +1,14 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:intl/intl.dart';
 import 'package:pafcosta/common_widgets/custom_cached_network_image.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
 import 'package:pafcosta/gen/assets.gen.dart';
-import 'package:pafcosta/helpers/loading_helper.dart';
-import 'package:pafcosta/helpers/navigation_service.dart';
 import 'package:pafcosta/helpers/ui_helpers.dart';
-import 'package:provider/provider.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 import '../../../gen/colors.gen.dart';
-import '../../../helpers/all_routes.dart';
-import '../../../networks/api_acess.dart';
-import '../../../provider/social_news_view_provider.dart';
 import '../data/model/get_social_post_model.dart';
 
 // Tudo that means Instead of english =>> All
@@ -184,31 +177,15 @@ class _SocialTrendsWidgetState extends State<SocialTrendsWidget> {
 
           UIHelper.verticalSpace(20.h),
 
-          Consumer<SocialNewsViewProvider>(
+        /*   Consumer<SocialNewsViewProvider>(
             builder: (context, provider, child) {
-              // Favorite
-              final postId = widget.id;
-              final isLiked = provider.isPostLiked(postId, widget.isLiked);
-              int likeCount =
-                  widget.likeCount +
-                  (isLiked && !widget.isLiked ? 1 : 0) -
-                  (!isLiked && widget.isLiked ? 1 : 0);
-
-              // Bookmark
-              final postBookId = widget.id;
-              final isBooked = provider.isPostBookmarked(
-                postBookId,
-                widget.isBooked,
-              );
+           
               return Row(
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
                   InkWell(
-                    onTap: () async {
-                      provider.togglePostLike(postId); // Optimistic UI
-                      await postLikeRxObj.postLikeRx(
-                        id: postId,
-                      ); // Trigger like/unlike API
+                    onTap: ()  {
+                     
                     },
                     child: SvgPicture.asset(
                       isLiked
@@ -281,7 +258,7 @@ class _SocialTrendsWidgetState extends State<SocialTrendsWidget> {
                 ],
               );
             },
-          ),
+          ), */
         ],
       ),
     );

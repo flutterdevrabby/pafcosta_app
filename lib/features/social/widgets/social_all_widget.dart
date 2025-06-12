@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -33,8 +35,6 @@ class SocialAllWidget extends StatefulWidget {
   final bool isLiked;
   final bool isBooked;
 
-
-
   const SocialAllWidget({
     super.key,
     required this.authorPhoto,
@@ -49,7 +49,6 @@ class SocialAllWidget extends StatefulWidget {
     required this.isLiked,
     required this.id,
     required this.isBooked,
-  
   });
 
   @override
@@ -143,8 +142,8 @@ class _SocialAllWidgetState extends State<SocialAllWidget> {
 
           UIHelper.verticalSpace(10.h),
 
-          (widget.onboardImageVideoList == null ||
-                  widget.onboardImageVideoList!.isEmpty)
+          widget.onboardImageVideoList == null ||
+                  widget.onboardImageVideoList!.isEmpty
               ? ClipRRect(
                 borderRadius: BorderRadius.circular(20.r),
                 child: Image.asset(
@@ -190,7 +189,7 @@ class _SocialAllWidgetState extends State<SocialAllWidget> {
 
           Center(
             child: SmoothPageIndicator(
-              controller: _pageController, // Use the one created in initState
+              controller: _pageController,
               count: widget.onboardImageVideoList?.length ?? 0,
               effect: WormEffect(
                 dotHeight: 8.h,
@@ -211,30 +210,17 @@ class _SocialAllWidgetState extends State<SocialAllWidget> {
 
           Consumer<SocialNewsViewProvider>(
             builder: (context, provider, child) {
-              final postId = widget.id;
-
-              final isLiked = provider.isPostLiked(postId, widget.isLiked);
-              int likeCount =
-                  widget.likeCount +
-                  (isLiked && !widget.isLiked ? 1 : 0) -
-                  (!isLiked && widget.isLiked ? 1 : 0);
-
-              final isBooked = provider.isPostBookmarked(
-                postId,
-                widget.isBooked,
-              );
-
+            
               return Row(
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
                   InkWell(
-                    onTap: () async {
-                      provider.togglePostLike(postId); // Optimistic UI
-                      await postLikeRxObj.postLikeRx(id: postId);
-                      // Optionally update provider based on API response here
+                    onTap: () {
+                      provider.toogleLikeUpdate(widget.id);
+                      log(widget.id.toString());
                     },
                     child: SvgPicture.asset(
-                      isLiked
+                   provider.isLikeList.contains(widget.id)
                           ? Assets.icons.checkHeart
                           : Assets.icons.uncheckedHeart,
                       width: 30.w,
@@ -245,10 +231,8 @@ class _SocialAllWidgetState extends State<SocialAllWidget> {
 
                   UIHelper.horizontalSpace(2.w),
 
-                  Text(
-                    likeCount.toString(),
-                    style: TextFontStyle.textStyle15c000000NunitoW400,
-                  ),
+// like coint number show 
+                  Text('5', style: TextFontStyle.textStyle15c000000NunitoW400),
 
                   UIHelper.horizontalSpace(10.w),
 
@@ -289,7 +273,7 @@ class _SocialAllWidgetState extends State<SocialAllWidget> {
 
                   Spacer(),
 
-                  InkWell(
+                  /*  InkWell(
                     onTap: () async {
                       provider.togglePostBookmark(postId);
                       await postBookmarkRxObj.postBookmarkRx(id: postId);
@@ -302,7 +286,7 @@ class _SocialAllWidgetState extends State<SocialAllWidget> {
                       height: 30.h,
                       fit: BoxFit.none,
                     ),
-                  ),
+                  ), */
                 ],
               );
             },

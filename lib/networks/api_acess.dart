@@ -12,7 +12,6 @@ import '../features/auth/data/rx_post_login/model/post_login_model.dart';
 import '../features/auth/data/rx_post_login/rx.dart';
 import '../features/bookmark/data/models/bookmark_model.dart';
 import '../features/bookmark/data/rx_get_bookmark/rx.dart';
-import '../features/comments/data/models/post_comment_model.dart';
 import '../features/comments/data/rx_post_comments/rx.dart';
 import '../features/edit_profile/data/rx_get_profile/model/profile_model.dart';
 import '../features/edit_profile/data/rx_get_profile/rx.dart';
@@ -118,8 +117,8 @@ GetBookmarkRx getBookmarkRxObj = GetBookmarkRx(
   dataFetcher: BehaviorSubject<GetBookmarkModel>(),
 );
 PostCommentRx postCommentRxObj = PostCommentRx(
-  empty: PostCommentModel(),
-  dataFetcher: BehaviorSubject<PostCommentModel>(),
+  empty: {},
+  dataFetcher: BehaviorSubject<Map>(),
 );
 SubmitPostRx submitPostRxObj = SubmitPostRx(
   empty: {},
