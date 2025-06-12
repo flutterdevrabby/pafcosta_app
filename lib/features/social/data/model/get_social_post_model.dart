@@ -3,7 +3,7 @@ import 'dart:convert';
 class GetSocialPostModel {
   final bool? success;
   final String? message;
-  final List<Datum>? data;
+  final List<GetSocialPostList>? data;
 
   GetSocialPostModel({this.success, this.message, this.data});
 
@@ -19,7 +19,7 @@ class GetSocialPostModel {
         data:
             json["data"] == null
                 ? []
-                : List<Datum>.from(json["data"]!.map((x) => Datum.fromJson(x))),
+                : List<GetSocialPostList>.from(json["data"]!.map((x) => GetSocialPostList.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
@@ -30,7 +30,7 @@ class GetSocialPostModel {
   };
 }
 
-class Datum {
+class GetSocialPostList {
   final int? id;
   final String? title;
   final String? content;
@@ -46,7 +46,7 @@ class Datum {
   final Author? author;
   final DateTime? createdAt;
 
-  Datum({
+  GetSocialPostList({
     this.id,
     this.title,
     this.content,
@@ -63,11 +63,11 @@ class Datum {
     this.createdAt,
   });
 
-  factory Datum.fromRawJson(String str) => Datum.fromJson(json.decode(str));
+  factory GetSocialPostList.fromRawJson(String str) => GetSocialPostList.fromJson(json.decode(str));
 
   String toRawJson() => json.encode(toJson());
 
-  factory Datum.fromJson(Map<String, dynamic> json) => Datum(
+  factory GetSocialPostList.fromJson(Map<String, dynamic> json) => GetSocialPostList(
     id: json["id"],
     title: json["title"],
     content: json["content"],

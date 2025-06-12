@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:pafcosta/common_widgets/custom_cached_network_image.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
 import 'package:pafcosta/gen/colors.gen.dart';
 import 'package:pafcosta/helpers/ui_helpers.dart';
@@ -47,15 +48,12 @@ class NewsOnboardingCardWidget extends StatelessWidget {
           Row(
             children: [
               // Image
-              Container(
-                width: 35.w,
-                height: 35.w,
-                decoration: ShapeDecoration(
-                  image: DecorationImage(
-                    image: AssetImage(userProfileImage),
-                    fit: BoxFit.cover,
-                  ),
-                  shape: OvalBorder(),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(20.r),
+                child: CustomCachedNetworkImage(
+                  width: 35.w,
+                  height: 35.w,
+                  imageUrl: userProfileImage,
                 ),
               ),
 
@@ -93,7 +91,7 @@ class NewsOnboardingCardWidget extends StatelessWidget {
               Expanded(
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(15.r),
-                  child: Image.asset(image, fit: BoxFit.contain),
+                  child: CustomCachedNetworkImage(imageUrl: image, fit: BoxFit.contain),
                 ),
               ),
             ],

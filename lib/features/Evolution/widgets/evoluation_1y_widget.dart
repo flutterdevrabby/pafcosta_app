@@ -56,8 +56,7 @@ class _Evoluation1yWidgetState extends State<Evoluation1yWidget> {
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
               CustomCachedNetworkImage(
-                imageUrl:
-                    widget.evoluationModel1Y.data?.currentLevel?.badge ?? '',
+                imageUrl:widget.evoluationModel1Y.data?.currentLevel?.badge ?? '',
                 height: 80.h,
                 width: 80.w,
               ),

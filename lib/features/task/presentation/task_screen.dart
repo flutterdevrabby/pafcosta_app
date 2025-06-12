@@ -91,9 +91,10 @@ class _TaskScreenState extends State<TaskScreen> {
                       return Padding(
                         padding: EdgeInsets.symmetric(vertical: 10.h),
                         child: EarnPointRegistrationWidget(
-                          points: '${data!.points?.toInt()} pontos',
-                          title: data.title ?? '',
-                         id: data.id!,
+                          points:
+                              '${data?.points?.toStringAsFixed(1).toString()} pontos',
+                          title: data?.title ?? '',
+                          id: data!.id!,
                         ),
                       );
                     },
@@ -204,7 +205,6 @@ class _TaskScreenState extends State<TaskScreen> {
                 if (snapshot.connectionState == ConnectionState.waiting) {
                   return WaitingWidget();
                 } else if (snapshot.hasError) {
-                  
                   return Center(
                     child: Text('Something Went Wrong.\n Please try again.'),
                   );
@@ -217,19 +217,18 @@ class _TaskScreenState extends State<TaskScreen> {
                     itemCount: tasks.length,
                     physics: NeverScrollableScrollPhysics(),
                     itemBuilder: (_, index) {
-
                       var data = tasks[index];
 
                       log('data:${data.description ?? ''}');
 
-                       if (tasks[index].status == 'pending') {
+                      if (tasks[index].status == 'pending') {
                         return CustomExpandsionTileWidget(
                           title: 'Tarefas Não Aprovadas',
                           children: [
                             PendingTaskWidget(
                               color: AppColors.cFFA500,
                               isStatus: data.status ?? '',
-                              title:data.parentTask?.title ?? '',
+                              title: data.parentTask?.title ?? '',
                               points: data.taskPoints ?? '',
                               subtitle: data.description ?? '',
                               date: data.datetimeSubmission ?? '',
@@ -243,30 +242,28 @@ class _TaskScreenState extends State<TaskScreen> {
                             PendingTaskWidget(
                               color: AppColors.c28A745,
                               isStatus: data.status ?? '',
-                                 title: data.description ?? '',
+                              title: data.description ?? '',
                               points: data.taskPoints ?? '',
                               subtitle: data.description ?? '',
                               date: data.datetimeSubmission ?? '',
                             ),
                           ],
                         );
-
-
                       } else {
                         return CustomExpandsionTileWidget(
                           title: 'Tarefas Não Aprovadas',
                           children: [
                             PendingTaskWidget(
                               color: AppColors.cDC3545,
-                               isStatus: data.status ?? '',
-                             title: data.description ?? '',
+                              isStatus: data.status ?? '',
+                              title: data.description ?? '',
                               points: data.taskPoints ?? '',
                               subtitle: data.description ?? '',
                               date: data.datetimeSubmission ?? '',
                             ),
                           ],
                         );
-                      } 
+                      }
                     },
                   );
                 } else {

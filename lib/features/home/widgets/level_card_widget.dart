@@ -137,7 +137,6 @@ class LevelCardWidget extends StatelessWidget {
                         UIHelper.verticalSpace(5.h),
                         Text(
                           maxLines: 1,
-
                           overflow: TextOverflow.ellipsis,
                           lastAchievementDate,
                           style: TextFontStyle.textStyle13c101820NunitoSansW600
@@ -163,6 +162,8 @@ class LevelCardWidget extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                           totalPoints,
                           style: TextStyle(
                             fontSize: 24.sp,
