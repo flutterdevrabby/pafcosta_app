@@ -30,7 +30,7 @@ import '../features/social/data/model/post_bookmark_model.dart';
 import '../features/social/data/model/post_like_model.dart';
 import '../features/social/data/rx_get_comments/rx.dart';
 import '../features/social/data/rx_get_social_post/rx.dart';
-import '../features/social/data/rx_post_bookmark/rx.dart';
+import '../features/social/data/rx_post_favorite/rx.dart';
 import '../features/social/data/rx_post_like/rx.dart';
 import '../features/social/data/rx_post_submit/rx.dart';
 import '../features/task/data/rx_get_task/model/core_task_model.dart';
@@ -61,8 +61,8 @@ UserProfileRx userProfileRxObj = UserProfileRx(
   dataFetcher: BehaviorSubject<ProfileModel>(),
 );
 PostProfileRx postProfileRxObj = PostProfileRx(
-  empty: {},
-  dataFetcher: BehaviorSubject<Map>(),
+  empty: ProfileModel(),
+  dataFetcher: BehaviorSubject<ProfileModel>(),
 );
 CoreTaskRx coreTaskRxObj = CoreTaskRx(
   empty: CoreTaskModel(),
@@ -108,9 +108,9 @@ GetCommentsRx getCommentsRxObj = GetCommentsRx(
   empty: CommentsModel(),
   dataFetcher: BehaviorSubject<CommentsModel>(),
 );
-PostBookmarkRx postBookmarkRxObj = PostBookmarkRx(
-  empty: PostBookmarkModel(),
-  dataFetcher: BehaviorSubject<PostBookmarkModel>(),
+PostFavoriteRx postFavoriteRxObj = PostFavoriteRx(
+  empty: PostFavoriteModel(),
+  dataFetcher: BehaviorSubject<PostFavoriteModel>(),
 );
 GetBookmarkRx getBookmarkRxObj = GetBookmarkRx(
   empty: GetBookmarkModel(),

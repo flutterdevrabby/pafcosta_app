@@ -9,26 +9,27 @@ import 'package:rxdart/rxdart.dart';
 
 import '../../../../helpers/toast.dart';
 import '../../../../networks/rx_base.dart';
+import '../rx_get_profile/model/profile_model.dart';
 import 'api.dart';
 
-final class PostProfileRx extends RxResponseInt<Map> {
+final class PostProfileRx extends RxResponseInt<ProfileModel> {
   final api = PostProfileApi.instance;
 
   PostProfileRx({required super.empty, required super.dataFetcher});
 
-  ValueStream<Map> get postProfileRxStream => dataFetcher.stream;
+  ValueStream<ProfileModel> get postProfileRxStream => dataFetcher.stream;
 
   Future<bool> postLoginRx({
     required String userId,
-    required String name,
-    required String email,
-    required File profileImage,
-    required String jobPositionId, // Cargo na empressa dropdown value Id
-    required String yearsInCompany,
-    required String password,
+    String? name,
+    String? email,
+    File? profileImage,
+    String? jobPositionId,
+    String? yearsInCompany,
+    String? password,
   }) async {
     try {
-      Map data = await api.postProfile(
+      ProfileModel data = await api.postProfile(
         userId: userId,
         name: name,
         email: email,

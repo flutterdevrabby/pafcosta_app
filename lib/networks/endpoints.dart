@@ -64,7 +64,7 @@ final class Endpoints {
       "/wp-json/rdo-task-points/v1/submit-social-post";
   static String addLikePost() =>
       "/wp-json/rdo-task-points/v1/social-posts/like";
-  static String addBookmardPost() =>
+  static String addfavoritePost() =>
       "/wp-json/rdo-task-points/v1/social-posts/favorite";
   static String addCommentsPost() =>
       "/wp-json/rdo-task-points/v1/social-posts/comment";

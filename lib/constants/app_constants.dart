@@ -71,6 +71,7 @@ const String kIsFav = 'IsFav';
 const String kKeyUserId = 'user_id';
 const String kKeyOtp = 'otp';
 const String kKeyAvatar = 'avatar';
+const String kKeyPostId = 'post_id';
 
 //old
 const String kKeyJsonObject = 'json_object';

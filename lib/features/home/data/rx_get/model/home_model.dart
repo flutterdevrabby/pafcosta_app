@@ -166,7 +166,7 @@ class LatestSocialPost {
     String? status;
     bool? isCompanyPost;
     String? featuredImage;
-    List<Image>? images;
+    List<Images>? images;
     int? likes;
     int? favorites;
     int? commentsCount;
@@ -195,7 +195,7 @@ class LatestSocialPost {
         String? status,
         bool? isCompanyPost,
         String? featuredImage,
-        List<Image>? images,
+        List<Images>? images,
         int? likes,
         int? favorites,
         int? commentsCount,
@@ -228,7 +228,7 @@ class LatestSocialPost {
         status: json["status"],
         isCompanyPost: json["is_company_post"],
         featuredImage: json["featured_image"],
-        images: json["images"] == null ? [] : List<Image>.from(json["images"]!.map((x) => Image.fromJson(x))),
+        images: json["images"] == null ? [] : List<Images>.from(json["images"]!.map((x) => Images.fromJson(x))),
         likes: json["likes"],
         favorites: json["favorites"],
         commentsCount: json["comments_count"],
@@ -297,29 +297,29 @@ class Author {
     };
 }
 
-class Image {
+class Images {
     String? imageUrl;
     String? isVideo;
 
-    Image({
+    Images({
         this.imageUrl,
         this.isVideo,
     });
 
-    Image copyWith({
+    Images copyWith({
         String? imageUrl,
         String? isVideo,
     }) => 
-        Image(
+        Images(
             imageUrl: imageUrl ?? this.imageUrl,
             isVideo: isVideo ?? this.isVideo,
         );
 
-    factory Image.fromRawJson(String str) => Image.fromJson(json.decode(str));
+    factory Images.fromRawJson(String str) => Images.fromJson(json.decode(str));
 
     String toRawJson() => json.encode(toJson());
 
-    factory Image.fromJson(Map<String, dynamic> json) => Image(
+    factory Images.fromJson(Map<String, dynamic> json) => Images(
         imageUrl: json["image_url"],
         isVideo: json["is_video"],
     );

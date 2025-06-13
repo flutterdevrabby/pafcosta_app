@@ -1,21 +1,21 @@
 import 'dart:convert';
 
-class PostBookmarkModel {
+class PostFavoriteModel {
     final bool? success;
     final String? message;
     final List<Datum>? data;
 
-    PostBookmarkModel({
+    PostFavoriteModel({
         this.success,
         this.message,
         this.data,
     });
 
-    factory PostBookmarkModel.fromRawJson(String str) => PostBookmarkModel.fromJson(json.decode(str));
+    factory PostFavoriteModel.fromRawJson(String str) => PostFavoriteModel.fromJson(json.decode(str));
 
     String toRawJson() => json.encode(toJson());
 
-    factory PostBookmarkModel.fromJson(Map<String, dynamic> json) => PostBookmarkModel(
+    factory PostFavoriteModel.fromJson(Map<String, dynamic> json) => PostFavoriteModel(
         success: json["success"],
         message: json["message"],
         data: json["data"] == null ? [] : List<Datum>.from(json["data"]!.map((x) => Datum.fromJson(x))),

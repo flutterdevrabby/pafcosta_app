@@ -3,7 +3,9 @@ import 'dart:developer';
 import 'package:dio/dio.dart';
 import 'package:rxdart/rxdart.dart';
 
+import '../../../../constants/app_constants.dart';
 import '../../../../helpers/all_routes.dart';
+import '../../../../helpers/di.dart';
 import '../../../../helpers/navigation_service.dart';
 import '../../../../helpers/strean_cleaner.dart';
 import '../../../../helpers/toast.dart';
@@ -28,6 +30,17 @@ final class GetFavoriteRx extends RxResponseInt<FavoriteModel> {
       return handleErrorWithReturn(error);
     }
   }
+
+
+    @override
+  handleSuccessWithReturn(FavoriteModel data) {
+
+   
+   
+
+    dataFetcher.sink.add(data);
+    return true;
+  } 
 
   @override
   handleErrorWithReturn(dynamic error) {

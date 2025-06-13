@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:dio/dio.dart';
 import 'package:rxdart/rxdart.dart';
+
 import '../../../../helpers/all_routes.dart';
 import '../../../../helpers/navigation_service.dart';
 import '../../../../helpers/strean_cleaner.dart';
@@ -10,16 +11,16 @@ import '../../../../networks/rx_base.dart';
 import '../model/post_bookmark_model.dart';
 import 'api.dart';
 
-final class PostBookmarkRx extends RxResponseInt<PostBookmarkModel> {
-  final api = PostBookmarkApi.instance;
+final class PostFavoriteRx extends RxResponseInt<PostFavoriteModel> {
+  final api = PostFavoriteApi.instance;
 
-  PostBookmarkRx({required super.empty, required super.dataFetcher});
+  PostFavoriteRx({required super.empty, required super.dataFetcher});
 
-  ValueStream get postLikeModelStream => dataFetcher.stream;
+  ValueStream get postFavariteStream => dataFetcher.stream;
 
-  Future<bool> postBookmarkRx({required int id}) async {
+  Future<bool> postFavoriteRx({required int postId}) async {
     try {
-       PostBookmarkModel data = await api.postBookmark(id: id);
+      PostFavoriteModel data = await api.postFavorite(postId: postId);
       handleSuccessWithReturn(data);
       return true;
     } catch (error) {
@@ -39,15 +40,16 @@ final class PostBookmarkRx extends RxResponseInt<PostBookmarkModel> {
       if (error.response!.statusCode == 400) {
         ToastUtil.showShortToast(
           title: 'Warning',
-          message: error.response!.data,
+          message: error.response!.data["message"],
         );
-      }  if(error.response!.statusCode == 401){
+      }
+      if (error.response!.statusCode == 401) {
         totalDataClean();
         NavigationService.navigateToUntilReplacement(Routes.logInScreen);
-      }else {
+      } else {
         ToastUtil.showShortToast(
           title: 'Warning',
-          message: error.response!.data["error"],
+          message: error.response!.data["message"],
         );
       }
     }

@@ -5,9 +5,7 @@ import '../helpers/navigation_service.dart';
 import '../helpers/toast.dart';
 
 class EditProfileProvider extends ChangeNotifier {
-
-
-    bool _passwordVisible = false;
+  bool _passwordVisible = false;
   bool get passwordVisible => _passwordVisible;
   void togglePasswordVisibility() {
     _passwordVisible = !_passwordVisible;
@@ -23,8 +21,6 @@ class EditProfileProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-
-  
   File? _selectedImage;
   File? get selectedImage => _selectedImage;
 
@@ -34,7 +30,7 @@ class EditProfileProvider extends ChangeNotifier {
 
     if (image != null) {
       _selectedImage = File(image.path);
-     
+
       NavigationService.goBack;
     } else {
       ToastUtil.showShortToast(
@@ -42,7 +38,7 @@ class EditProfileProvider extends ChangeNotifier {
         message: 'You have no Captured any Image',
       );
     }
-     notifyListeners();
+    notifyListeners();
   }
 
   //

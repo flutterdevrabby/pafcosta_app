@@ -7,18 +7,17 @@ import '../../../../networks/endpoints.dart';
 import '../../../../networks/exception_handler/data_source.dart';
 import '../model/post_bookmark_model.dart';
 
+final class PostFavoriteApi {
+  static final PostFavoriteApi _singleton = PostFavoriteApi._internal();
+  PostFavoriteApi._internal();
+  static PostFavoriteApi get instance => _singleton;
 
-final class PostBookmarkApi {
-  static final PostBookmarkApi _singleton = PostBookmarkApi._internal();
-  PostBookmarkApi._internal();
-  static PostBookmarkApi get instance => _singleton;
-
-  Future<PostBookmarkModel> postBookmark({required int id}) async {
+  Future<PostFavoriteModel> postFavorite({required int postId}) async {
     try {
-       Map data = {"post_id": id};
-      Response response = await postHttp(Endpoints.addBookmardPost(), data);
+      FormData data = FormData.fromMap({"post_id": postId});
+      Response response = await postHttp(Endpoints.addfavoritePost(), data);
       if (response.statusCode == 200 || response.statusCode == 201) {
-        PostBookmarkModel data = PostBookmarkModel.fromRawJson(
+        PostFavoriteModel data = PostFavoriteModel.fromRawJson(
           json.encode(response.data),
         );
         return data;
