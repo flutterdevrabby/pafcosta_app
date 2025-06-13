@@ -2,14 +2,17 @@ import 'dart:io';
 
 import 'package:flutter/cupertino.dart';
 import 'package:pafcosta/features/auth/presentation/log_in/log_in_screen.dart';
-import 'package:pafcosta/features/auth/presentation/sign_in/sign_up_screen.dart';
+import 'package:pafcosta/features/auth/presentation/sign_up/sign_up_screen.dart';
 import 'package:pafcosta/features/home/presentation/home_screen.dart';
 
 import '../features/anual_vote/presentation/anual_voting_screen.dart';
+import '../features/auth/presentation/otp/otp_screen.dart';
 import '../features/auth/presentation/reset_password/reset_password_screen.dart';
 import '../features/bookmark/bookmark_screen.dart';
 import '../features/comments/presentation/comment_screen.dart';
 import '../features/edit_profile/edit_profile_screen.dart';
+import '../features/favorite/presentation/favorite_screen.dart';
+import '../features/history/presentation/history_screen.dart';
 import '../features/my_profile/presentation/my_profile_screen.dart';
 import '../features/notifcations/presentation/notifications_screen.dart';
 import '../features/record_evidance/presentation/record_evidance_screen.dart';
@@ -37,6 +40,9 @@ final class Routes {
   static const String resetPasswordScreen = '/resetPasswordScreen';
   static const String editProfileScreen = '/editProfileScreen';
   static const String bookMarkScreen = '/bookMarkScreen';
+  static const String otpScreen = '/tpScreen';
+  static const String favoriteScreen = '/favoriteScreen';
+  static const String historyScreen = '/historyScreen';
 }
 
 final class RouteGenerator {
@@ -46,15 +52,31 @@ final class RouteGenerator {
 
   static Route<dynamic>? generateRoute(RouteSettings settings) {
     switch (settings.name) {
-      case Routes.bookMarkScreen:
-
-      final args =  settings.arguments as Map;
+      case Routes.historyScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(widget: HistoryScreen(), settings: settings)
+            : CupertinoPageRoute(builder: (context) => HistoryScreen());
+      case Routes.favoriteScreen:
         return Platform.isAndroid
             ? _FadedTransitionRoute(
-              widget: BookMarkScreen(id: args['id'],),
+              widget: FavoriteScreen(),
               settings: settings,
             )
-            : CupertinoPageRoute(builder: (context) =>  BookMarkScreen(id: args['id'],),);
+            : CupertinoPageRoute(builder: (context) => FavoriteScreen());
+      case Routes.otpScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(widget: OtpScreen(), settings: settings)
+            : CupertinoPageRoute(builder: (context) => OtpScreen());
+      case Routes.bookMarkScreen:
+        final args = settings.arguments as Map;
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(
+              widget: BookMarkScreen(id: args['id']),
+              settings: settings,
+            )
+            : CupertinoPageRoute(
+              builder: (context) => BookMarkScreen(id: args['id']),
+            );
       case Routes.editProfileScreen:
         return Platform.isAndroid
             ? _FadedTransitionRoute(
@@ -127,13 +149,22 @@ final class RouteGenerator {
             ? _FadedTransitionRoute(widget: LogInScreen(), settings: settings)
             : CupertinoPageRoute(builder: (context) => LogInScreen());
       case Routes.recordEvidanceScreen:
-      final args = settings.arguments as Map;
+        final args = settings.arguments as Map;
         return Platform.isAndroid
             ? _FadedTransitionRoute(
-              widget: RecordEvidanceScreen(id: args['id'],title: args['title'],),
+              widget: RecordEvidanceScreen(
+                id: args['id'],
+                title: args['title'],
+              ),
               settings: settings,
             )
-            : CupertinoPageRoute(builder: (context) => RecordEvidanceScreen(id: args['id'],title: args['title'],));
+            : CupertinoPageRoute(
+              builder:
+                  (context) => RecordEvidanceScreen(
+                    id: args['id'],
+                    title: args['title'],
+                  ),
+            );
       case Routes.homeScreen:
         return Platform.isAndroid
             ? _FadedTransitionRoute(widget: HomeScreen(), settings: settings)

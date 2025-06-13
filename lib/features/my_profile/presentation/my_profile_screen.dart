@@ -91,16 +91,23 @@ class MyProfileScreen extends StatelessWidget {
             ),
 
             UIHelper.verticalSpace(20.h),
-            ListView.builder(
-              shrinkWrap: true,
-              physics: NeverScrollableScrollPhysics(),
-              itemCount: 3,
-              itemBuilder: (_, index) {
-                return ProfileTileWidget(
-                  title: 'Guardados',
-                  subtitle: 'Histórico de publicações',
-                );
+
+            ProfileTileWidget(
+              title: 'Guardados',
+              subtitle: 'Consulte as publicações guardadas.',
+              onTap: () {},
+            ),
+            ProfileTileWidget(
+              title: 'Histórico de publicações',
+              subtitle: 'Consulte o estado das suas publicações.',
+              onTap: () {
+                NavigationService.navigateTo(Routes.historyScreen);
               },
+            ),
+            ProfileTileWidget(
+              title: 'Terminar sessão',
+              subtitle: 'Terminar sessão neste dispositivo.',
+              onTap: () {},
             ),
           ],
         ),

@@ -3,7 +3,7 @@ import 'package:pafcosta/navigation_screen.dart';
 import 'package:pafcosta/splash_screen.dart';
 
 import 'constants/app_constants.dart';
-import 'features/auth/presentation/sign_in/sign_up_screen.dart';
+import 'features/auth/presentation/sign_up/sign_up_screen.dart';
 import 'helpers/di.dart';
 import 'helpers/helper_methods.dart';
 import 'networks/dio/dio.dart';
