@@ -95,14 +95,14 @@ class MyProfileScreen extends StatelessWidget {
             ProfileTileWidget(
               title: 'Guardados',
               subtitle: 'Consulte as publicações guardadas.',
-              onTap: () {
-                NavigationService.navigateTo(Routes.favoriteScreen);
-              },
+              onTap: () {},
             ),
             ProfileTileWidget(
               title: 'Histórico de publicações',
               subtitle: 'Consulte o estado das suas publicações.',
-              onTap: () {},
+              onTap: () {
+                NavigationService.navigateTo(Routes.historyScreen);
+              },
             ),
             ProfileTileWidget(
               title: 'Terminar sessão',

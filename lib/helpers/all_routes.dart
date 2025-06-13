@@ -12,6 +12,7 @@ import '../features/bookmark/bookmark_screen.dart';
 import '../features/comments/presentation/comment_screen.dart';
 import '../features/edit_profile/edit_profile_screen.dart';
 import '../features/favorite/presentation/favorite_screen.dart';
+import '../features/history/presentation/history_screen.dart';
 import '../features/my_profile/presentation/my_profile_screen.dart';
 import '../features/notifcations/presentation/notifications_screen.dart';
 import '../features/record_evidance/presentation/record_evidance_screen.dart';
@@ -41,6 +42,7 @@ final class Routes {
   static const String bookMarkScreen = '/bookMarkScreen';
   static const String otpScreen = '/tpScreen';
   static const String favoriteScreen = '/favoriteScreen';
+  static const String historyScreen = '/historyScreen';
 }
 
 final class RouteGenerator {
@@ -50,9 +52,16 @@ final class RouteGenerator {
 
   static Route<dynamic>? generateRoute(RouteSettings settings) {
     switch (settings.name) {
+      case Routes.historyScreen:
+        return Platform.isAndroid
+            ? _FadedTransitionRoute(widget: HistoryScreen(), settings: settings)
+            : CupertinoPageRoute(builder: (context) => HistoryScreen());
       case Routes.favoriteScreen:
         return Platform.isAndroid
-            ? _FadedTransitionRoute(widget: FavoriteScreen(), settings: settings)
+            ? _FadedTransitionRoute(
+              widget: FavoriteScreen(),
+              settings: settings,
+            )
             : CupertinoPageRoute(builder: (context) => FavoriteScreen());
       case Routes.otpScreen:
         return Platform.isAndroid
