@@ -15,6 +15,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/about.svg
   String get about => 'assets/icons/about.svg';
 
+  /// File path: assets/icons/about1.svg
+  String get about1 => 'assets/icons/about1.svg';
+
   /// File path: assets/icons/address.svg
   String get address => 'assets/icons/address.svg';
 
@@ -90,6 +93,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/pencil_label.svg
   String get pencilLabel => 'assets/icons/pencil_label.svg';
 
+  /// File path: assets/icons/prime_key.svg
+  String get primeKey => 'assets/icons/prime_key.svg';
+
   /// File path: assets/icons/prime_lock.svg
   String get primeLock => 'assets/icons/prime_lock.svg';
 
@@ -117,6 +123,7 @@ class $AssetsIconsGen {
   /// List of all assets
   List<String> get values => [
     about,
+    about1,
     address,
     arrowRight,
     arrowDown,
@@ -142,6 +149,7 @@ class $AssetsIconsGen {
     menuBar,
     notification,
     pencilLabel,
+    primeKey,
     primeLock,
     profile,
     rankingBottomIcon,
