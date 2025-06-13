@@ -4,20 +4,21 @@ import 'package:dio/dio.dart';
 import '../../../../networks/dio/dio.dart';
 import '../../../../networks/endpoints.dart';
 import '../../../../networks/exception_handler/data_source.dart';
+import '../rx_get_profile/model/profile_model.dart';
 
 final class PostProfileApi {
   static final PostProfileApi _singleton = PostProfileApi._internal();
   PostProfileApi._internal();
   static PostProfileApi get instance => _singleton;
 
-  Future<Map> postProfile({
+  Future<ProfileModel> postProfile({
     required String userId,
-    required String name,
-    required String email,
-    required File profileImage,
-    required String jobPositionId, // Cargo na empressa dropdown value Id
-    required String yearsInCompany,
-    required String password,
+    String? name,
+    String? email,
+    File? profileImage,
+    String? jobPositionId,
+    String? yearsInCompany,
+    String? password,
   }) async {
     try {
       final Map<String, dynamic> formDataMap = {
@@ -28,10 +29,13 @@ final class PostProfileApi {
         'years_in_company': yearsInCompany,
         'password': password,
       };
-      formDataMap['profile_image'] = await MultipartFile.fromFile(
-        profileImage.path,
-        filename: profileImage.path.split('/').last,
-      );
+
+      if (profileImage != null) {
+        formDataMap['profile_image'] = await MultipartFile.fromFile(
+          profileImage.path,
+          filename: profileImage.path.split('/').last,
+        );
+      }
 
       FormData formData = FormData.fromMap(formDataMap);
 
@@ -40,7 +44,10 @@ final class PostProfileApi {
         formData,
       );
       if (response.statusCode == 200 || response.statusCode == 201) {
-        Map data = json.decode(json.encode(response.data));
+       
+        ProfileModel data = ProfileModel.fromRawJson(
+          json.encode(response.data),
+        );
         return data;
       } else {
         // Handle non-200 status code errors

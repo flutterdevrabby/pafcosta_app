@@ -7,15 +7,12 @@ import '../../../../networks/endpoints.dart';
 import '../../../../networks/exception_handler/data_source.dart';
 import '../models/favorite_model.dart';
 
-
 final class GetFavoriteApi {
   static final GetFavoriteApi _singleton = GetFavoriteApi._internal();
   GetFavoriteApi._internal();
   static GetFavoriteApi get instance => _singleton;
 
-  Future<FavoriteModel> getFavorite(
-{required int userId}
-  ) async {
+  Future<FavoriteModel> getFavorite({required int userId}) async {
     try {
       Response response = await getHttp(Endpoints.favorite(userId: userId));
       if (response.statusCode == 200 || response.statusCode == 201) {

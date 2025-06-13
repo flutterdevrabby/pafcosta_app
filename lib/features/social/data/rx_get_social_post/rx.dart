@@ -3,7 +3,9 @@ import 'dart:developer';
 import 'package:dio/dio.dart';
 import 'package:rxdart/rxdart.dart';
 
+import '../../../../constants/app_constants.dart';
 import '../../../../helpers/all_routes.dart';
+import '../../../../helpers/di.dart';
 import '../../../../helpers/navigation_service.dart';
 import '../../../../helpers/strean_cleaner.dart';
 import '../../../../helpers/toast.dart';
@@ -32,6 +34,15 @@ final class GetSocailPostRx extends RxResponseInt<GetSocialPostModel> {
     }
   }
 
+ /*  @override
+  handleSuccessWithReturn(GetSocialPostModel data) {
+   
+    appData.write(kKeyPostId, postIds);
+
+    dataFetcher.sink.add(data);
+    return true;
+  } */
+
   @override
   handleErrorWithReturn(dynamic error) {
     if (error is DioException) {
@@ -40,7 +51,8 @@ final class GetSocailPostRx extends RxResponseInt<GetSocialPostModel> {
           title: 'Warning',
           message: error.response!.data["error"],
         );
-      } if(error.response!.statusCode == 401){
+      }
+      if (error.response!.statusCode == 401) {
         totalDataClean();
         NavigationService.navigateToUntilReplacement(Routes.logInScreen);
       } else {

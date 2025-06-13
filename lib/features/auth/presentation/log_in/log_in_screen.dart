@@ -154,14 +154,18 @@ class _LogInScreenState extends State<LogInScreen> {
                       Align(
                         alignment: Alignment.bottomRight,
                         child: InkWell(
-                          onTap: (){
-                            NavigationService.navigateTo(Routes.resetPasswordScreen);
+                          onTap: () {
+                            NavigationService.navigateTo(
+                              Routes.resetPasswordScreen,
+                            );
                           },
                           child: Text(
                             'Esqueceu-se da palavra-passe?',
                             style:
                                 TextFontStyle
-                                    .textStyle15c000000NunitoSansSemiBoldw700,
+                                    .textStyle15c000000NunitoSansSemiBoldw700.copyWith(
+                                      decoration: TextDecoration.underline,
+                                    ),
                           ),
                         ),
                       ),
