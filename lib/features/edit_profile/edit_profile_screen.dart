@@ -4,9 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:pafcosta/common_widgets/custom_cached_network_image.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
-import 'package:pafcosta/features/edit_profile/data/rx_get_profile/model/profile_model.dart';
+import 'package:pafcosta/features/home/data/rx_get/model/home_model.dart';
 import 'package:pafcosta/helpers/di.dart';
 import 'package:pafcosta/helpers/loading_helper.dart';
 import 'package:pafcosta/helpers/ui_helpers.dart';
@@ -65,7 +64,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       selectedCargoTitle = _cargoList[0]['title'];
       selectedCargoId = _cargoList[0]['id'];
     }
-    userProfileRxObj.userProfileRx(userId: appData.read(kKeyUserId));
+
+    // This is Home screen and Edit Profile screen  is same apis
+    homeRxObj.homeRx(userId: appData.read(kKeyUserId));
   }
 
   @override
@@ -98,20 +99,20 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         physics: BouncingScrollPhysics(),
         child: Form(
           key: _formKey,
-          child: StreamBuilder<ProfileModel>(
-            stream: userProfileRxObj.userProfileRxStream,
+          child: StreamBuilder<HomeModel>(
+            stream: homeRxObj.homeRxStream,
             builder: (context, snapshot) {
               if (snapshot.connectionState == ConnectionState.waiting) {
                 return Center(child: loadingIndicatorCircle());
               } else if (!snapshot.hasData || snapshot.data?.data == null) {
                 return Text('no data');
               }
-              ProfileModel profileData = snapshot.data!;
+              HomeModel profileData = snapshot.data!;
 
               // Name Controller
-              _nameController.text = profileData.data?.name ?? '';
-              _emailController.text = profileData.data?.email ?? '';
-              _nifController.text = profileData.data?.nif ?? '';
+              _nameController.text = profileData.data?.name.toString() ?? '';
+              _emailController.text = profileData.data?.email.toString() ?? '';
+              _nifController.text = profileData.data?.nif.toString() ?? '';
               _anosController.text =
                   profileData.data?.yearsInCompany?.toString() ?? '';
 
@@ -125,7 +126,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                         'Partilhe boas práticas, aprenda com os colegas e fique a par das iniciativas da empresa.',
                   ),
 
-                  Align(
+                /*   Align(
                     alignment: Alignment.center,
                     child: Consumer<EditProfileProvider>(
                       builder: (BuildContext context, provider, child) {
@@ -133,12 +134,13 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                           borderRadius: BorderRadius.circular(70.r),
                           child:
                               provider.selectedImage != null
-                                  ? Image.file(
+                                  ?  
+                                  /* Image.file(
                                     provider.selectedImage!,
                                     height: 120.h,
                                     width: 120.w,
                                     fit: BoxFit.cover,
-                                  )
+                                  ) */
                                   : CustomCachedNetworkImage(
                                     height: 120.h,
                                     width: 120.w,
@@ -148,7 +150,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                         );
                       },
                     ),
-                  ),
+                  ),  */
                   UIHelper.verticalSpace(10.h),
                   Consumer<EditProfileProvider>(
                     builder: (BuildContext context, provider, child) {

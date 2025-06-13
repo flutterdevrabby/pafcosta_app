@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/cupertino.dart';
 import 'package:pafcosta/features/auth/presentation/log_in/log_in_screen.dart';
-import 'package:pafcosta/features/auth/presentation/sign_in/sign_up_screen.dart';
+import 'package:pafcosta/features/auth/presentation/sign_up/sign_up_screen.dart';
 import 'package:pafcosta/features/home/presentation/home_screen.dart';
 
 import '../features/anual_vote/presentation/anual_voting_screen.dart';
