@@ -71,7 +71,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                   padding: EdgeInsets.symmetric(vertical: 10.h),
 
                   child: HistoryTileWidget(
-                    historyStatus: 'true ',
+                    historyStatus: 'pending ',
                     time: '9.45',
                     image: Assets.images.userImage.path,
                     title: 'Title',
