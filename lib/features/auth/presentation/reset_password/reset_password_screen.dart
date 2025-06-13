@@ -6,6 +6,8 @@ import 'package:pafcosta/common_widgets/custom_text_form_field.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
 import 'package:pafcosta/constants/validator.dart';
 import 'package:pafcosta/gen/assets.gen.dart';
+import 'package:pafcosta/helpers/all_routes.dart';
+import 'package:pafcosta/helpers/navigation_service.dart';
 import 'package:pafcosta/helpers/ui_helpers.dart';
 import 'package:provider/provider.dart';
 
@@ -208,7 +210,9 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
               CustomButton(
                 buttonName: 'Enviar',
                 onPressed: () {
-                  if (_formKey.currentState!.validate()) {}
+                  //    if (_formKey.currentState!.validate()) {}
+
+                  NavigationService.navigateToReplacement(Routes.otpScreen);
                 },
                 color: AppColors.cF1C400,
                 side: BorderSide.none,

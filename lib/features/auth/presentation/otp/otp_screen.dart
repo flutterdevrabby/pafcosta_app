@@ -5,11 +5,13 @@ import 'package:flutter_svg/svg.dart';
 import 'package:pafcosta/common_widgets/custom_text_form_field.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
 import 'package:pafcosta/gen/assets.gen.dart';
+import 'package:pafcosta/helpers/navigation_service.dart';
 import 'package:pafcosta/helpers/ui_helpers.dart';
 
 import '../../../../common_widgets/custom_appbar.dart';
 import '../../../../common_widgets/custom_button.dart';
 import '../../../../gen/colors.gen.dart';
+import '../../../../helpers/all_routes.dart';
 
 class OtpScreen extends StatefulWidget {
   const OtpScreen({super.key});
@@ -164,7 +166,11 @@ class _OtpScreenState extends State<OtpScreen> {
               CustomButton(
                 buttonName: 'Concluir',
                 onPressed: () {
-                  if (_formKey.currentState!.validate()) {}
+                  // if (_formKey.currentState!.validate()) {}
+                  NavigationService.popAndReplaceWihArgs(
+                    Routes.navigationBarScreen,
+                    {"index": 2},
+                  );
                 },
                 color: AppColors.cF1C400,
                 side: BorderSide.none,

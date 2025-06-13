@@ -150,6 +150,21 @@ class _LogInScreenState extends State<LogInScreen> {
                           );
                         },
                       ),
+                      UIHelper.verticalSpace(10.h),
+                      Align(
+                        alignment: Alignment.bottomRight,
+                        child: InkWell(
+                          onTap: (){
+                            NavigationService.navigateTo(Routes.resetPasswordScreen);
+                          },
+                          child: Text(
+                            'Esqueceu-se da palavra-passe?',
+                            style:
+                                TextFontStyle
+                                    .textStyle15c000000NunitoSansSemiBoldw700,
+                          ),
+                        ),
+                      ),
 
                       UIHelper.verticalSpace(20.h),
 
