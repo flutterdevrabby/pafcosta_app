@@ -54,8 +54,13 @@ final class RouteGenerator {
     switch (settings.name) {
       case Routes.historyScreen:
         return Platform.isAndroid
-            ? _FadedTransitionRoute(widget: PublicationHistoryScreen(), settings: settings)
-            : CupertinoPageRoute(builder: (context) => PublicationHistoryScreen());
+            ? _FadedTransitionRoute(
+              widget: PublicationHistoryScreen(),
+              settings: settings,
+            )
+            : CupertinoPageRoute(
+              builder: (context) => PublicationHistoryScreen(),
+            );
       case Routes.favoriteScreen:
         return Platform.isAndroid
             ? _FadedTransitionRoute(

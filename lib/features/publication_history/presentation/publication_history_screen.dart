@@ -1,25 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:intl/intl.dart';
 
 import '../../../../common_widgets/custom_appbar.dart';
 import '../../../../constants/text_font_style.dart';
 import '../../../../gen/colors.gen.dart';
 import '../../../../helpers/navigation_service.dart';
 import '../../../../helpers/ui_helpers.dart';
-import '../../../common_widgets/custom_button.dart';
-import '../../../constants/app_constants.dart';
-import '../../../gen/assets.gen.dart';
-import '../../../helpers/di.dart';
+import '../../../common_widgets/waiting_widget.dart';
 import '../../../networks/api_acess.dart';
 import '../../home/widgets/custom_drawer_widget.dart';
-import '../../task_history/widgets/task_history_tile_widget.dart';
+import '../../social/data/model/get_social_post_model.dart';
 import '../widgets/publication_history_widget.dart';
 
 class PublicationHistoryScreen extends StatefulWidget {
   const PublicationHistoryScreen({super.key});
 
   @override
-  State<PublicationHistoryScreen> createState() => _PublicationHistoryScreenState();
+  State<PublicationHistoryScreen> createState() =>
+      _PublicationHistoryScreenState();
 }
 
 class _PublicationHistoryScreenState extends State<PublicationHistoryScreen> {
@@ -27,7 +26,7 @@ class _PublicationHistoryScreenState extends State<PublicationHistoryScreen> {
   void initState() {
     super.initState();
 
-    historyTaskRxObj.historyTaskRx(userId: appData.read(kKeyUserId));
+    getSocailPostRxObj.getSocialPostRx();
   }
 
   @override
@@ -60,30 +59,59 @@ class _PublicationHistoryScreenState extends State<PublicationHistoryScreen> {
               'Consulte todas as suas publicações e o respetivo estado.',
               style: TextFontStyle.textStyle15c101820NunitoSansW400,
             ),
-            UIHelper.verticalSpace(20.h),
-            Text(
-              'Hoje - sexta-feira, 14 de fevereiro de 2025',
-              style: TextFontStyle.textStyle15c101820NunitoW700,
-            ),
+
             UIHelper.verticalSpace(20.h),
 
-            ListView.builder(
-              itemCount: 20,
-              physics: NeverScrollableScrollPhysics(),
-              shrinkWrap: true,
-              itemBuilder: (_, index) {
-                return Padding(
-                  padding: EdgeInsets.symmetric(vertical: 10.h),
+            StreamBuilder<GetSocialPostModel>(
+              stream: getSocailPostRxObj.getSocialPostRxStream,
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                  return WaitingWidget();
+                } else if (!snapshot.hasData || snapshot.data!.data!.isEmpty) {
+                  return Center(child: Text('No Data Available'));
+                } else if (snapshot.hasData) {
+                  GetSocialPostModel? getSocialPostModel = snapshot.data;
 
-                  child: HistoryTileWidget(
-                    historyStatus: 'pending ',
-                    time: '9.45',
-                    image: Assets.images.userImage.path,
-                    title: 'Title',
+                  return ListView.builder(
+                    itemCount: getSocialPostModel?.data?.length,
+                    physics: NeverScrollableScrollPhysics(),
+                    shrinkWrap: true,
+                    itemBuilder: (_, index) {
+                      var data = getSocialPostModel?.data?[index];
+                      return Padding(
+                        padding: EdgeInsets.symmetric(vertical: 10.h),
 
-                    backgroundColor: Colors.blueAccent,
-                  ),
-                );
+                        child: PublicHistoryTileWidget(
+                          historyStatus:
+                              data?.status == 'approved'
+                                  ? 'approved'
+                                  : data?.status == 'pending'
+                                  ? 'pending'
+                                  : data?.status == 'rejected'
+                                  ? 'rejected'
+                                  : 'none',
+                          time:
+                              data?.createdAt != null
+                                  ? DateFormat("HH:mm").format(data!.createdAt!)
+                                  : '',
+                          image: data?.featuredImage ?? '',
+                          content: data?.content ?? '',
+
+                          backgroundColor:
+                              data?.status == 'approved'
+                                  ? AppColors.c28A745
+                                  : data?.status == 'pending'
+                                  ? AppColors.cFFA500
+                                  : data?.status == 'rejected'
+                                  ? AppColors.cDC3545
+                                  : Colors.grey,
+                        ),
+                      );
+                    },
+                  );
+                } else {
+                  return SizedBox.shrink();
+                }
               },
             ),
 
@@ -146,8 +174,7 @@ class _PublicationHistoryScreenState extends State<PublicationHistoryScreen> {
                 }
               },
             ), */
-        
-            UIHelper.verticalSpace(20.h),
+            /*   UIHelper.verticalSpace(20.h),
             Text(
               'Ontem - quinta-feira, 13 de fevereiro de 2025',
               style: TextFontStyle.textStyle15c101820NunitoW700,
@@ -182,9 +209,9 @@ class _PublicationHistoryScreenState extends State<PublicationHistoryScreen> {
               padding: EdgeInsets.symmetric(vertical: 18.h),
               buttonName: 'Ver todo o histórico',
               onPressed: () {},
-            ),
+            ), */
 
-            UIHelper.verticalSpaceMediumLarge,
+            //  UIHelper.verticalSpaceMediumLarge,
           ],
         ),
       ),
