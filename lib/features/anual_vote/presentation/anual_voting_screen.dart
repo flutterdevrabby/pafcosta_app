@@ -1,17 +1,32 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:pafcosta/common_widgets/waiting_widget.dart';
 import 'package:pafcosta/helpers/all_routes.dart';
 import 'package:pafcosta/helpers/navigation_service.dart';
+
 import '../../../common_widgets/custom_appbar.dart';
 import '../../../constants/text_font_style.dart';
-import '../../../gen/assets.gen.dart';
 import '../../../gen/colors.gen.dart';
 import '../../../helpers/ui_helpers.dart';
+import '../../../networks/api_acess.dart';
 import '../../home/widgets/custom_drawer_widget.dart';
+import '../data/rx_get_vote/models/vote_model.dart';
 import '../widgets/anual_vote_tile_widget.dart';
 
-class AnualVotingScreen extends StatelessWidget {
+class AnualVotingScreen extends StatefulWidget {
   const AnualVotingScreen({super.key});
+
+  @override
+  State<AnualVotingScreen> createState() => _AnualVotingScreenState();
+}
+
+class _AnualVotingScreenState extends State<AnualVotingScreen> {
+  @override
+  void initState() {
+    super.initState();
+
+    getVoteRxObj.getVoteRx();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -58,16 +73,36 @@ class AnualVotingScreen extends StatelessWidget {
             ),
 
             UIHelper.verticalSpace(20.h),
-            ListView.builder(
-              shrinkWrap: true,
-              physics: NeverScrollableScrollPhysics(),
-              itemCount: 10,
-              itemBuilder: (_, index) {
-                return AnualVoteTileWidget(
-                  image: Assets.images.userImage2.path,
-                  name: 'Adelaide Paiva',
-                  desigination: 'Colaborador',
-                );
+            StreamBuilder<VoteModel>(
+              stream: getVoteRxObj.getVoteRxStream,
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                  return WaitingWidget();
+                } else if (!snapshot.hasData ||
+                    snapshot.data?.data == null ||
+                    snapshot.data!.data!.isEmpty) {
+                  return Center(child: Text('Voter not Available'));
+                } else if (snapshot.hasData) {
+                  VoteModel? voteModel = snapshot.data;
+
+                  return ListView.builder(
+                    shrinkWrap: true,
+                    physics: NeverScrollableScrollPhysics(),
+                    itemCount: voteModel?.data?.length,
+                    itemBuilder: (_, index) {
+                      var data = voteModel?.data?[index].users?[index];
+                      return AnualVoteTileWidget(
+                        voteUserId: data?.id ?? 0,
+                        votingId: voteModel?.data?[index].id ?? 0,
+                        image: data?.avatar ?? '',
+                        name: data?.name ?? '',
+                        desigination: data?.jobPositionLabel ?? '',
+                      );
+                    },
+                  );
+                } else {
+                  return SizedBox.shrink();
+                }
               },
             ),
           ],

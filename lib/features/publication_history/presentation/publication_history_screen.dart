@@ -6,23 +6,28 @@ import '../../../../constants/text_font_style.dart';
 import '../../../../gen/colors.gen.dart';
 import '../../../../helpers/navigation_service.dart';
 import '../../../../helpers/ui_helpers.dart';
+import '../../../common_widgets/custom_button.dart';
+import '../../../constants/app_constants.dart';
 import '../../../gen/assets.gen.dart';
+import '../../../helpers/di.dart';
+import '../../../networks/api_acess.dart';
 import '../../home/widgets/custom_drawer_widget.dart';
-import '../widgets/history_widget.dart';
+import '../../task_history/widgets/task_history_tile_widget.dart';
+import '../widgets/publication_history_widget.dart';
 
-class HistoryScreen extends StatefulWidget {
-  const HistoryScreen({super.key});
+class PublicationHistoryScreen extends StatefulWidget {
+  const PublicationHistoryScreen({super.key});
 
   @override
-  State<HistoryScreen> createState() => _HistoryScreenState();
+  State<PublicationHistoryScreen> createState() => _PublicationHistoryScreenState();
 }
 
-class _HistoryScreenState extends State<HistoryScreen> {
+class _PublicationHistoryScreenState extends State<PublicationHistoryScreen> {
   @override
   void initState() {
     super.initState();
 
-    //historyTaskRxObj.historyTaskRx(userId: appData.read(kKeyUserId));
+    historyTaskRxObj.historyTaskRx(userId: appData.read(kKeyUserId));
   }
 
   @override
@@ -34,7 +39,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
         leading: BackButton(
           color: AppColors.c000000,
           onPressed: () {
-           NavigationService.goBack;
+            NavigationService.goBack;
           },
         ),
       ),
@@ -71,7 +76,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                   padding: EdgeInsets.symmetric(vertical: 10.h),
 
                   child: HistoryTileWidget(
-                    historyStatus: 'true ',
+                    historyStatus: 'pending ',
                     time: '9.45',
                     image: Assets.images.userImage.path,
                     title: 'Title',
@@ -83,11 +88,11 @@ class _HistoryScreenState extends State<HistoryScreen> {
             ),
 
             //todays List of Task Items
-            //   StreamBuilder<HistoryTaskModel>(
-            /*     stream: historyTaskRxObj.historyTaskRxStream,
+            /*    StreamBuilder<HistoryTaskModel>(
+              stream: historyTaskRxObj.historyTaskRxStream,
               builder: (context, snapshot) {
                 if (snapshot.connectionState == ConnectionState.waiting) {
-                  return Center(child: loadingIndicatorCircle());
+                  return Center(child: WaitingWidget());
                 } else if (snapshot.hasData) {
                   return Center(child: Text('Something went wrong'));
                 } else if (snapshot.hasData) {
@@ -140,7 +145,8 @@ class _HistoryScreenState extends State<HistoryScreen> {
                   return SizedBox.shrink();
                 }
               },
-            ),
+            ), */
+        
             UIHelper.verticalSpace(20.h),
             Text(
               'Ontem - quinta-feira, 13 de fevereiro de 2025',
@@ -149,7 +155,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
             UIHelper.verticalSpace(20.h),
 
             //Yeasterday List of Task Items
-            /* ListView.builder(
+            ListView.builder(
               itemCount: 10,
               physics: NeverScrollableScrollPhysics(),
               shrinkWrap: true,
@@ -158,7 +164,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                   padding: EdgeInsets.symmetric(vertical: 10.h),
                   child: TaskHistoryTileWidget(
                     backgroundColor: AppColors.cFFA500,
-                    isTask: 'Pendentes',
+                    taskStatus: 'Pendentes',
                     time: '08:30',
                     points: '0.1 pontos ganhos',
                     title: 'Registo de picagens',
@@ -166,7 +172,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                   ),
                 );
               },
-            ), */
+            ),
             CustomButton(
               color: AppColors.cF1C400,
               borderRadius: 15.r,
@@ -178,7 +184,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
               onPressed: () {},
             ),
 
-            UIHelper.verticalSpaceMediumLarge, */
+            UIHelper.verticalSpaceMediumLarge,
           ],
         ),
       ),

@@ -3,16 +3,23 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:pafcosta/common_widgets/custom_button.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
 import 'package:pafcosta/gen/colors.gen.dart';
+import 'package:pafcosta/helpers/loading_helper.dart';
+
+import '../../../networks/api_acess.dart';
 
 class AnualVoteTileWidget extends StatelessWidget {
   final String image;
   final String name;
   final String desigination;
+  final int votingId;
+  final int voteUserId;
   const AnualVoteTileWidget({
     super.key,
     required this.image,
     required this.name,
     required this.desigination,
+    required this.votingId,
+    required this.voteUserId,
   });
 
   @override
@@ -65,7 +72,9 @@ class AnualVoteTileWidget extends StatelessWidget {
           CustomButton(
             side: BorderSide.none,
             buttonName: 'Votar',
-            onPressed: () {},
+            onPressed: () {
+              postVoteRxObj.postLoginRx(votingId: votingId, voteUserId: voteUserId).waitingForFutureWithoutBg();
+            },
             width: 0.w,
             borderRadius: 15.r,
             color: AppColors.cF1C400,

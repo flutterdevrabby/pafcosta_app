@@ -8,8 +8,15 @@ import '../features/Evolution/data/rx_get/rx_get_1d/rx.dart';
 import '../features/Evolution/data/rx_get/rx_get_1y/rx.dart';
 import '../features/Evolution/data/rx_get/rx_get_3w/rx.dart';
 import '../features/Evolution/data/rx_get/rx_get_7d/rx.dart';
+import '../features/anual_vote/data/rx_get_vote/models/vote_model.dart';
+import '../features/anual_vote/data/rx_get_vote/rx.dart';
+import '../features/anual_vote/data/rx_post_vote/rx.dart';
+import '../features/auth/data/rx_password_reset/model/password_reset_model.dart';
+import '../features/auth/data/rx_password_reset/rx.dart';
 import '../features/auth/data/rx_post_login/model/post_login_model.dart';
 import '../features/auth/data/rx_post_login/rx.dart';
+import '../features/auth/data/rx_post_logout/model/logout_model.dart';
+import '../features/auth/data/rx_post_logout/rx.dart';
 import '../features/bookmark/data/models/bookmark_model.dart';
 import '../features/bookmark/data/rx_get_bookmark/rx.dart';
 import '../features/comments/data/rx_post_comments/rx.dart';
@@ -37,7 +44,7 @@ import '../features/task/data/rx_get_task/model/core_task_model.dart';
 import '../features/task/data/rx_get_task/rx.dart';
 import '../features/task/data/rx_get_task_filter/model/task_filtering_model.dart';
 import '../features/task/data/rx_get_task_filter/rx.dart';
-import '../features/task_history/data/models/history_task_model.dart';
+import '../features/task_history/data/models/task_history_model.dart';
 import '../features/task_history/data/rx_get/rx.dart';
 
 PostLoginRx postLoginRxObj = PostLoginRx(
@@ -73,8 +80,8 @@ HomeRx homeRxObj = HomeRx(
   dataFetcher: BehaviorSubject<HomeModel>(),
 );
 HistoryTaskRx historyTaskRxObj = HistoryTaskRx(
-  empty: HistoryTaskModel(),
-  dataFetcher: BehaviorSubject<HistoryTaskModel>(),
+  empty: TaskHistoryModel(),
+  dataFetcher: BehaviorSubject<TaskHistoryModel>(),
 );
 
 // 1D
@@ -131,6 +138,22 @@ GetFavoriteRx getFavoriteRxObj = GetFavoriteRx(
 TaskFilteringRx taskFilteringRxObj = TaskFilteringRx(
   empty: TaskFilteringModel(),
   dataFetcher: BehaviorSubject<TaskFilteringModel>(),
+);
+LogoutRx logoutRxObj = LogoutRx(
+  empty: LogoutModel(),
+  dataFetcher: BehaviorSubject<LogoutModel>(),
+);
+PasswordResetRx passwordResetRxObj = PasswordResetRx(
+  empty: PasswordResetModel(),
+  dataFetcher: BehaviorSubject<PasswordResetModel>(),
+);
+GetVoteRx getVoteRxObj = GetVoteRx(
+  empty: VoteModel(),
+  dataFetcher: BehaviorSubject<VoteModel>(),
+);
+PostVoteRx postVoteRxObj = PostVoteRx(
+  empty: {},
+  dataFetcher: BehaviorSubject<Map>(),
 );
 /* CompanyPositionRx companyPositionRxObj = CompanyPositionRx(
   empty: CompanyPositionModel(),

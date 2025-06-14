@@ -6,14 +6,17 @@ import 'package:pafcosta/common_widgets/custom_text_form_field.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
 import 'package:pafcosta/constants/validator.dart';
 import 'package:pafcosta/gen/assets.gen.dart';
-import 'package:pafcosta/helpers/all_routes.dart';
+import 'package:pafcosta/helpers/loading_helper.dart';
 import 'package:pafcosta/helpers/navigation_service.dart';
+import 'package:pafcosta/helpers/toast.dart';
 import 'package:pafcosta/helpers/ui_helpers.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../common_widgets/custom_appbar.dart';
 import '../../../../common_widgets/custom_button.dart';
 import '../../../../gen/colors.gen.dart';
+import '../../../../helpers/all_routes.dart';
+import '../../../../networks/api_acess.dart';
 import '../../../../provider/reset_password_provider.dart';
 
 class ResetPasswordScreen extends StatefulWidget {
@@ -34,6 +37,9 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
     return Scaffold(
       appBar: CustomAppBar(
         actions: [],
+        leading: BackButton(color: AppColors.c000000,onPressed: () {
+          NavigationService.goBack;
+        },),
         backgroundColor: AppColors.scaffoldBackgroundColor,
         title: 'Recuperar palavra-passe',
         centerTitle: false,
@@ -210,9 +216,23 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
               CustomButton(
                 buttonName: 'Enviar',
                 onPressed: () {
-                  //    if (_formKey.currentState!.validate()) {}
+                      if (_formKey.currentState!.validate()) {
 
-                  NavigationService.navigateToReplacement(Routes.otpScreen);
+                        passwordResetRxObj.passwordResetRx(
+                          nif: _nifController.text.toString(), 
+                          newPassword: _confirmController.text.toString()
+                          ).waitingForFutureWithoutBg().then((success){
+
+                            if(success) {
+NavigationService.navigateToReplacement(Routes.otpScreen);
+
+ToastUtil.showShortToast(title: success['message'], message: '');
+                            }
+
+                          });
+                      }
+
+               
                 },
                 color: AppColors.cF1C400,
                 side: BorderSide.none,

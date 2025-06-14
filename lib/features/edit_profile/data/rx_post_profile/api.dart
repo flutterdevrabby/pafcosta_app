@@ -33,7 +33,7 @@ final class PostProfileApi {
       if (profileImage != null) {
         formDataMap['profile_image'] = await MultipartFile.fromFile(
           profileImage.path,
-          filename: profileImage.path.split('/').last,
+         // filename: profileImage.path.split('/').last,
         );
       }
 

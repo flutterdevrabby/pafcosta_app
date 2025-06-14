@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
 import 'package:pafcosta/common_widgets/custom_button.dart';
+import 'package:pafcosta/common_widgets/waiting_widget.dart';
 import 'package:pafcosta/constants/app_constants.dart';
 import 'package:pafcosta/helpers/di.dart';
 
 import '../../../common_widgets/custom_appbar.dart';
-import '../../../common_widgets/loading_indicators.dart';
 import '../../../constants/text_font_style.dart';
 import '../../../gen/colors.gen.dart';
 import '../../../helpers/all_routes.dart';
@@ -14,7 +14,7 @@ import '../../../helpers/navigation_service.dart';
 import '../../../helpers/ui_helpers.dart';
 import '../../../networks/api_acess.dart';
 import '../../home/widgets/custom_drawer_widget.dart';
-import '../data/models/history_task_model.dart';
+import '../data/models/task_history_model.dart';
 import '../widgets/task_history_tile_widget.dart';
 
 class TaskHistoryScreen extends StatefulWidget {
@@ -32,6 +32,14 @@ class _TaskHistoryScreenState extends State<TaskHistoryScreen> {
     historyTaskRxObj.historyTaskRx(userId: appData.read(kKeyUserId));
   }
 
+
+bool isTask = false;
+
+void toogleTaskUpdated() {
+  setState(() {
+    isTask = ! isTask;
+  });
+}
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -65,28 +73,30 @@ class _TaskHistoryScreenState extends State<TaskHistoryScreen> {
               style: TextFontStyle.textStyle15c101820NunitoSansW400,
             ),
             UIHelper.verticalSpace(20.h),
-            Text(
-              'Hoje - sexta-feira, 14 de fevereiro de 2025',
-              style: TextFontStyle.textStyle15c101820NunitoW700,
-            ),
-            UIHelper.verticalSpace(20.h),
+           /* 
+           
+           
+           
+            */
 
-            //todays List of Task Items
-            StreamBuilder<HistoryTaskModel>(
+            StreamBuilder<TaskHistoryModel>(
               stream: historyTaskRxObj.historyTaskRxStream,
               builder: (context, snapshot) {
                 if (snapshot.connectionState == ConnectionState.waiting) {
-                  return Center(child: loadingIndicatorCircle());
+                  return WaitingWidget();
+                } else if (snapshot.hasError) {
+                  return Center(child: Text('Something went Wrong'));
                 } else if (snapshot.hasData) {
-                  return Center(child: Text('Something went wrong'));
-                } else if (snapshot.hasData) {
+                  TaskHistoryModel? taskHistoryModel = snapshot.data;
+
                   return ListView.builder(
-                    itemCount: snapshot.data?.data?.length,
+                    itemCount: isTask ?  taskHistoryModel?.data?.length : ( taskHistoryModel?.data?.length ?? 0).clamp(0, 10),
                     physics: NeverScrollableScrollPhysics(),
                     shrinkWrap: true,
                     itemBuilder: (_, index) {
-                      final data = snapshot.data?.data?[index];
+                      var data = taskHistoryModel?.data?[index];
 
+                   
                       return Padding(
                         padding: EdgeInsets.symmetric(vertical: 10.h),
                         child: TaskHistoryTileWidget(
@@ -98,64 +108,39 @@ class _TaskHistoryScreenState extends State<TaskHistoryScreen> {
                                   : data?.status == 'rejected'
                                   ? AppColors.cDC3545
                                   : Colors.grey,
-                          isTask: data?.status ?? '',
+                          taskStatus:
+                              data?.status == 'approved'
+                                  ? 'approved'
+                                  : data?.status == 'pending'
+                                  ? 'pending'
+                                  : data?.status == 'rejected'
+                                  ? 'rejected'
+                                  : 'none',
                           time: DateFormat("HH:mm").format(
                             DateFormat(
                               "dd/MM/yyyy HH:mm:ss",
                             ).parse(data?.datetimeSubmission ?? ''),
                           ),
-                          points: '${data?.basePoints ?? ''} pontos ganhos',
-                          title: data?.parentTask?.title ?? '',
-                          subtitle: data?.parentTask?.description ?? '',
-
-                          /*   isTask: 'Aprovado',
-                          time: '08:30',
-                          points: '0.1 pontos ganhos',
-                          title: 'Registo de picagens',
-
-
-
-
-
-
-
-                          subtitle: 'Entrada ao trabalho.', */
+                          points: data?.taskPoints ?? '',
+                          title: data?.parentTask?.title ?? "",
+                          subtitle: data?.description ?? '',
                         ),
                       );
                     },
                   );
                 } else {
-                  // return Text('No data found');
                   return SizedBox.shrink();
                 }
               },
             ),
-            UIHelper.verticalSpace(20.h),
+
+            /*  UIHelper.verticalSpace(20.h),
             Text(
               'Ontem - quinta-feira, 13 de fevereiro de 2025',
               style: TextFontStyle.textStyle15c101820NunitoW700,
-            ),
+            ), */
             UIHelper.verticalSpace(20.h),
 
-            //Yeasterday List of Task Items
-            /* ListView.builder(
-              itemCount: 10,
-              physics: NeverScrollableScrollPhysics(),
-              shrinkWrap: true,
-              itemBuilder: (_, index) {
-                return Padding(
-                  padding: EdgeInsets.symmetric(vertical: 10.h),
-                  child: TaskHistoryTileWidget(
-                    backgroundColor: AppColors.cFFA500,
-                    isTask: 'Pendentes',
-                    time: '08:30',
-                    points: '0.1 pontos ganhos',
-                    title: 'Registo de picagens',
-                    subtitle: 'Entrada ao trabalho.',
-                  ),
-                );
-              },
-            ), */
             CustomButton(
               color: AppColors.cF1C400,
               borderRadius: 15.r,
@@ -164,7 +149,9 @@ class _TaskHistoryScreenState extends State<TaskHistoryScreen> {
               height: 0.h,
               padding: EdgeInsets.symmetric(vertical: 18.h),
               buttonName: 'Ver todo o histórico',
-              onPressed: () {},
+              onPressed: () {
+                toogleTaskUpdated();
+              },
             ),
 
             UIHelper.verticalSpaceMediumLarge,

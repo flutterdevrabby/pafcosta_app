@@ -8,21 +8,19 @@ import 'package:rxdart/rxdart.dart';
 
 import '../../../../../helpers/toast.dart';
 import '../../../../../networks/rx_base.dart';
+import '../models/task_history_model.dart';
 import 'api.dart';
-import '../models/history_task_model.dart';
 
-
-
-final class HistoryTaskRx extends RxResponseInt<HistoryTaskModel> {
+final class HistoryTaskRx extends RxResponseInt<TaskHistoryModel> {
   final api = HistoryTaskApi.instance;
 
   HistoryTaskRx({required super.empty, required super.dataFetcher});
 
-  ValueStream<HistoryTaskModel> get historyTaskRxStream => dataFetcher.stream;
+  ValueStream<TaskHistoryModel> get historyTaskRxStream => dataFetcher.stream;
 
   Future<bool> historyTaskRx({required int userId}) async {
     try {
-      HistoryTaskModel data = await api.historyTask(userId: userId);
+      TaskHistoryModel data = await api.historyTask(userId: userId);
       handleSuccessWithReturn(data);
       return true;
     } catch (error) {

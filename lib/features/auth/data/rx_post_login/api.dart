@@ -1,5 +1,7 @@
 import 'dart:convert';
+
 import 'package:dio/dio.dart';
+
 import '../../../../networks/dio/dio.dart';
 import '../../../../networks/endpoints.dart';
 import '../../../../networks/exception_handler/data_source.dart';
@@ -15,13 +17,17 @@ final class PostLoginApi {
     required String password,
   }) async {
     try {
-      Map data = {"identifier": email, "password": password};
+      FormData data = FormData.fromMap({
+        "identifier": email,
+        "password": password,
+      });
+
       Response response = await postHttp(Endpoints.logIn(), data);
       if (response.statusCode == 200 || response.statusCode == 201) {
         PostLoginModel data = PostLoginModel.fromRawJson(
           json.encode(response.data),
         );
-       
+
         return data;
       } else {
         // Handle non-200 status code errors

@@ -5,7 +5,7 @@ import 'package:pafcosta/gen/colors.gen.dart';
 import 'package:pafcosta/helpers/ui_helpers.dart';
 
 class TaskHistoryTileWidget extends StatelessWidget {
-  final String isTask;
+  final String taskStatus;
   final String time;
   final String points;
   final String title;
@@ -14,7 +14,7 @@ class TaskHistoryTileWidget extends StatelessWidget {
   const TaskHistoryTileWidget({
     super.key,
 
-    required this.isTask,
+    required this.taskStatus,
     required this.time,
     required this.points,
     required this.title,
@@ -58,7 +58,7 @@ class TaskHistoryTileWidget extends StatelessWidget {
             ),
 
             child: Text(
-              isTask,
+              taskStatus,
               textAlign: TextAlign.center,
               style: TextFontStyle.textStyle10cFFFFFFNunitoSansw700,
             ),

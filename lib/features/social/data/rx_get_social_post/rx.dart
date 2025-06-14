@@ -3,9 +3,7 @@ import 'dart:developer';
 import 'package:dio/dio.dart';
 import 'package:rxdart/rxdart.dart';
 
-import '../../../../constants/app_constants.dart';
 import '../../../../helpers/all_routes.dart';
-import '../../../../helpers/di.dart';
 import '../../../../helpers/navigation_service.dart';
 import '../../../../helpers/strean_cleaner.dart';
 import '../../../../helpers/toast.dart';
@@ -33,15 +31,6 @@ final class GetSocailPostRx extends RxResponseInt<GetSocialPostModel> {
       return handleErrorWithReturn(error);
     }
   }
-
- /*  @override
-  handleSuccessWithReturn(GetSocialPostModel data) {
-   
-    appData.write(kKeyPostId, postIds);
-
-    dataFetcher.sink.add(data);
-    return true;
-  } */
 
   @override
   handleErrorWithReturn(dynamic error) {
