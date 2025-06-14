@@ -32,14 +32,14 @@ class _TaskHistoryScreenState extends State<TaskHistoryScreen> {
     historyTaskRxObj.historyTaskRx(userId: appData.read(kKeyUserId));
   }
 
+  bool isTask = false;
 
-bool isTask = false;
+  void toogleTaskUpdated() {
+    setState(() {
+      isTask = !isTask;
+    });
+  }
 
-void toogleTaskUpdated() {
-  setState(() {
-    isTask = ! isTask;
-  });
-}
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -73,12 +73,7 @@ void toogleTaskUpdated() {
               style: TextFontStyle.textStyle15c101820NunitoSansW400,
             ),
             UIHelper.verticalSpace(20.h),
-           /* 
-           
-           
-           
-            */
-
+            
             StreamBuilder<TaskHistoryModel>(
               stream: historyTaskRxObj.historyTaskRxStream,
               builder: (context, snapshot) {
@@ -90,13 +85,18 @@ void toogleTaskUpdated() {
                   TaskHistoryModel? taskHistoryModel = snapshot.data;
 
                   return ListView.builder(
-                    itemCount: isTask ?  taskHistoryModel?.data?.length : ( taskHistoryModel?.data?.length ?? 0).clamp(0, 10),
+                    itemCount:
+                        isTask
+                            ? taskHistoryModel?.data?.length
+                            : (taskHistoryModel?.data?.length ?? 0).clamp(
+                              0,
+                              10,
+                            ),
                     physics: NeverScrollableScrollPhysics(),
                     shrinkWrap: true,
                     itemBuilder: (_, index) {
                       var data = taskHistoryModel?.data?[index];
 
-                   
                       return Padding(
                         padding: EdgeInsets.symmetric(vertical: 10.h),
                         child: TaskHistoryTileWidget(

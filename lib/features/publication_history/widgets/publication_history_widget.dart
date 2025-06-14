@@ -1,22 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:pafcosta/common_widgets/custom_cached_network_image.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
 import 'package:pafcosta/helpers/ui_helpers.dart';
 
-class HistoryTileWidget extends StatelessWidget {
+class PublicHistoryTileWidget extends StatelessWidget {
   final String historyStatus;
   final String time;
   final String image;
-  final String title;
+  final String content;
+
 
   final Color backgroundColor;
-  const HistoryTileWidget({
+  const PublicHistoryTileWidget({
     super.key,
 
     required this.historyStatus,
     required this.time,
     required this.image,
-    required this.title,
+    required this.content,
+
 
     required this.backgroundColor,
   });
@@ -86,15 +89,15 @@ class HistoryTileWidget extends StatelessWidget {
               children: [
                 ClipRRect(
                   borderRadius: BorderRadius.circular(15.r),
-                  child: Image.asset(
+                  child: CustomCachedNetworkImage(imageUrl: 
                     image,
                     width: 80.w,
                     height: 60.h,
-                    fit: BoxFit.cover,
+                
                   ),
                 ),
                 Text(
-                  title,
+                  content,
                   overflow: TextOverflow.ellipsis,
                   maxLines: 3,
                   style: TextFontStyle.textStyle13c101820NunitoSansW600,
