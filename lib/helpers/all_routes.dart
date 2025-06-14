@@ -12,9 +12,9 @@ import '../features/bookmark/bookmark_screen.dart';
 import '../features/comments/presentation/comment_screen.dart';
 import '../features/edit_profile/edit_profile_screen.dart';
 import '../features/favorite/presentation/favorite_screen.dart';
-import '../features/history/presentation/history_screen.dart';
 import '../features/my_profile/presentation/my_profile_screen.dart';
 import '../features/notifcations/presentation/notifications_screen.dart';
+import '../features/publication_history/presentation/publication_history_screen.dart';
 import '../features/record_evidance/presentation/record_evidance_screen.dart';
 import '../features/task_history/presentation/task_history_screen.dart';
 import '../navigation_screen.dart';
@@ -54,8 +54,8 @@ final class RouteGenerator {
     switch (settings.name) {
       case Routes.historyScreen:
         return Platform.isAndroid
-            ? _FadedTransitionRoute(widget: HistoryScreen(), settings: settings)
-            : CupertinoPageRoute(builder: (context) => HistoryScreen());
+            ? _FadedTransitionRoute(widget: PublicationHistoryScreen(), settings: settings)
+            : CupertinoPageRoute(builder: (context) => PublicationHistoryScreen());
       case Routes.favoriteScreen:
         return Platform.isAndroid
             ? _FadedTransitionRoute(

@@ -4,13 +4,16 @@ import 'package:pafcosta/common_widgets/custom_button.dart';
 import 'package:pafcosta/common_widgets/custom_cached_network_image.dart';
 import 'package:pafcosta/features/ranking/data/models/ranking_model.dart';
 import 'package:pafcosta/helpers/all_routes.dart';
+import 'package:pafcosta/helpers/loading_helper.dart';
 import 'package:pafcosta/helpers/navigation_service.dart';
 
+import '../../../common_widgets/custom_alert_dialog.dart';
 import '../../../common_widgets/custom_appbar.dart';
 import '../../../common_widgets/custom_body_text_widget.dart';
 import '../../../common_widgets/waiting_widget.dart';
 import '../../../constants/app_constants.dart';
 import '../../../constants/text_font_style.dart';
+import '../../../gen/assets.gen.dart';
 import '../../../gen/colors.gen.dart';
 import '../../../helpers/di.dart';
 import '../../../helpers/ui_helpers.dart';
@@ -131,7 +134,7 @@ class _MyProfileScreenState extends State<MyProfileScreen> {
                     title: 'Guardados',
                     subtitle: 'Consulte as publicações guardadas.',
                     onTap: () {
-                         NavigationService.navigateTo(Routes.favoriteScreen);
+                      NavigationService.navigateTo(Routes.favoriteScreen);
                     },
                   ),
                   ProfileTileWidget(
@@ -144,7 +147,33 @@ class _MyProfileScreenState extends State<MyProfileScreen> {
                   ProfileTileWidget(
                     title: 'Terminar sessão',
                     subtitle: 'Terminar sessão neste dispositivo.',
-                    onTap: () {},
+                    onTap: () {
+                      showCustomDialog(
+                        subTitleAlign: TextAlign.justify,
+                        // ignore: use_build_context_synchronously
+                        context: context,
+                        icon: Assets.icons.aboutOrange,
+                        title: 'Terminar sessão?',
+                        subTitle:
+                            'Tem a certeza que quer terminar a sua sessão? Terá de iniciar sessão novamente para aceder à plataforma.',
+                        button1Text: 'Cancelar',
+                        button2Text: 'Terminar sessão',
+                        button1Action: () {
+                          NavigationService.goBack;
+                        },
+                        button2Action: () {
+
+                          logoutRxObj.logoutRx().waitingForFutureWithoutBg().then((success){
+                            if(success){
+                              NavigationService.navigateToUntilReplacement(Routes.logInScreen);
+                            }
+                          });
+                        },
+                        titleTextStyle: TextFontStyle
+                            .textStyle24cF1C400NunitoW700
+                            .copyWith(color: AppColors.cFFA500),
+                      );
+                    },
                   ),
                 ],
               );

@@ -24,7 +24,11 @@ final class Endpoints {
   //backend_url
 
   //Authentication Section
+  static String addVote() => "/wp-json/rdo-task-points/v1/vote";
   static String logIn() => "/wp-json/rdo-jwt-auth/v1/token";
+  static String logout() => "/wp-json/rdo-jwt-auth/v1/logout";
+  static String passwordReset() => "/wp-json/rdo-task-points/v1/request-password-reset";
+
   static String signup() => "/wp-json/rdo-task-points/v1/register-user";
   static String companyJobPosition() =>
       "/wp-json/rdo-task-points/v1/job-positions";
@@ -86,6 +90,8 @@ final class Endpoints {
 
       static String home({required int userId}) =>
       "/wp-json/rdo-task-points/v1/user?user_id=$userId";
+      static String getVote() =>
+      "/wp-json/rdo-task-points/v1/votings";
 
   /* // static String pro({required int categoryId}) => "/api/providers?category_id=$categoryId";
   static String providers({

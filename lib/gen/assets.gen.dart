@@ -18,6 +18,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/about1.svg
   String get about1 => 'assets/icons/about1.svg';
 
+  /// File path: assets/icons/about_orange.svg
+  String get aboutOrange => 'assets/icons/about_orange.svg';
+
   /// File path: assets/icons/address.svg
   String get address => 'assets/icons/address.svg';
 
@@ -124,6 +127,7 @@ class $AssetsIconsGen {
   List<String> get values => [
     about,
     about1,
+    aboutOrange,
     address,
     arrowRight,
     arrowDown,
