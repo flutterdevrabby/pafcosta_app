@@ -122,7 +122,7 @@ void toogleTaskUpdated() {
                             ).parse(data?.datetimeSubmission ?? ''),
                           ),
                           points: data?.taskPoints ?? '',
-                          title: '',
+                          title: data?.parentTask?.title ?? "",
                           subtitle: data?.description ?? '',
                         ),
                       );
