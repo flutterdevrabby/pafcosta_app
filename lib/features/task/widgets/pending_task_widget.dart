@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:intl/intl.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
 import 'package:pafcosta/gen/assets.gen.dart';
 import 'package:pafcosta/helpers/ui_helpers.dart';
@@ -48,6 +49,8 @@ class PendingTaskWidget extends StatelessWidget {
               ),
               child: Text(
                 isStatus,
+                overflow: TextOverflow.ellipsis,
+                maxLines: 1,
                 style: TextFontStyle.textStyle10cFFFFFFNunitoSansw600,
 
                 textAlign: TextAlign.center,
@@ -59,6 +62,7 @@ class PendingTaskWidget extends StatelessWidget {
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 10.w),
               child: Row(
+                //  crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
                   SvgPicture.asset(
@@ -69,6 +73,7 @@ class PendingTaskWidget extends StatelessWidget {
                   ),
                   UIHelper.horizontalSpace(10.w),
                   Expanded(
+                    flex: 2,
                     child: Text(
                       title,
                       style: TextFontStyle.textStyle15c101820NunitoW700,
@@ -76,6 +81,7 @@ class PendingTaskWidget extends StatelessWidget {
                   ),
                   Spacer(),
                   Expanded(
+                    flex: 2,
                     child: Container(
                       padding: EdgeInsets.symmetric(
                         horizontal: 5.w,
@@ -90,7 +96,9 @@ class PendingTaskWidget extends StatelessWidget {
                       ),
                       child: Text(
                         points,
-                        textAlign: TextAlign.center,
+                        overflow: TextOverflow.ellipsis,
+                        maxLines: 2,
+                        textAlign: TextAlign.start,
                         style: TextFontStyle.textStyle13c101820NunitoSansW400,
                       ),
                     ),
@@ -110,7 +118,10 @@ class PendingTaskWidget extends StatelessWidget {
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 10.w),
               child: Text(
-                date,
+                DateFormat(
+                  'dd MMMM yyyy',
+                ).format(DateFormat('dd/MM/yyyy HH:mm:ss').parse(date)),
+
                 style: TextFontStyle.textStyle10c101820NunitoSansW400,
               ),
             ),
