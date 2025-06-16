@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:pafcosta/common_widgets/custom_appbar.dart';
@@ -162,7 +160,15 @@ class _TaskScreenState extends State<TaskScreen> {
             UIHelper.verticalSpace(10.h),
 
             // Progress Bar
-            Stack(
+          /*    LinearPercentIndicator(
+                width: 1.sw,
+                lineHeight: 14.0,
+                percent: 0.5,
+                backgroundColor: Colors.grey,
+                progressColor: Colors.blue,
+              ), */
+            
+              Stack(
               children: [
                 // Background Bar
                 Container(
@@ -195,7 +201,12 @@ class _TaskScreenState extends State<TaskScreen> {
                   ),
                 ),
               ],
-            ),
+            ),  
+
+
+
+
+            
 
             UIHelper.verticalSpace(20.h),
 
@@ -211,60 +222,68 @@ class _TaskScreenState extends State<TaskScreen> {
                 } else if (snapshot.hasData) {
                   final tasks = snapshot.data!.data!;
 
-                  return ListView.builder(
-                    shrinkWrap: true,
-                    padding: EdgeInsets.zero,
-                    itemCount: tasks.length,
-                    physics: NeverScrollableScrollPhysics(),
-                    itemBuilder: (_, index) {
-                      var data = tasks[index];
+                  // Group tasks by status
+                  final pendingTasks =
+                      tasks.where((task) => task.status == 'pending').toList();
+                  final approvedTasks =
+                      tasks.where((task) => task.status == 'approved').toList();
+                  final rejectedTasks =
+                      tasks.where((task) => task.status == 'rejected').toList();
 
-                      log('data:${data.description ?? ''}');
+                  return Column(
+                    spacing: 10.h,
+                    children: [
+                      // Pending Tasks
+                      if (pendingTasks.isNotEmpty)
+                        CustomExpandsionTileWidget(
+                          title: 'Tarefas Pendentes',
+                          children:
+                              pendingTasks.map((data) {
+                                return PendingTaskWidget(
+                                  color: AppColors.cFFA500,
+                                  isStatus: data.status ?? '',
+                                  title: data.parentTask?.title ?? '',
+                                  points: data.taskPoints ?? '',
+                                  subtitle: data.description ?? '',
+                                  date: data.datetimeSubmission ?? '',
+                                );
+                              }).toList(),
+                        ),
 
-                      if (tasks[index].status == 'pending') {
-                        return CustomExpandsionTileWidget(
+                      // Approved Tasks
+                      if (approvedTasks.isNotEmpty)
+                        CustomExpandsionTileWidget(
+                          title: 'Tarefas Aprovadas',
+                          children:
+                              approvedTasks.map((data) {
+                                return PendingTaskWidget(
+                                  color: AppColors.c28A745,
+                                  isStatus: data.status ?? '',
+                                  title: data.parentTask?.title ?? '',
+                                  points: data.taskPoints ?? '',
+                                  subtitle: data.description ?? '',
+                                  date: data.datetimeSubmission ?? '',
+                                );
+                              }).toList(),
+                        ),
+
+                      // Rejected Tasks
+                      if (rejectedTasks.isNotEmpty)
+                        CustomExpandsionTileWidget(
                           title: 'Tarefas Não Aprovadas',
-                          children: [
-                            PendingTaskWidget(
-                              color: AppColors.cFFA500,
-                              isStatus: data.status ?? '',
-                              title: data.parentTask?.title ?? '',
-                              points: data.taskPoints ?? '',
-                              subtitle: data.description ?? '',
-                              date: data.datetimeSubmission ?? '',
-                            ),
-                          ],
-                        );
-                      } else if (tasks[index].status == 'approved') {
-                        return CustomExpandsionTileWidget(
-                          title: 'Tarefas Não Aprovadas',
-                          children: [
-                            PendingTaskWidget(
-                              color: AppColors.c28A745,
-                              isStatus: data.status ?? '',
-                              title: data.description ?? '',
-                              points: data.taskPoints ?? '',
-                              subtitle: data.description ?? '',
-                              date: data.datetimeSubmission ?? '',
-                            ),
-                          ],
-                        );
-                      } else {
-                        return CustomExpandsionTileWidget(
-                          title: 'Tarefas Não Aprovadas',
-                          children: [
-                            PendingTaskWidget(
-                              color: AppColors.cDC3545,
-                              isStatus: data.status ?? '',
-                              title: data.description ?? '',
-                              points: data.taskPoints ?? '',
-                              subtitle: data.description ?? '',
-                              date: data.datetimeSubmission ?? '',
-                            ),
-                          ],
-                        );
-                      }
-                    },
+                          children:
+                              rejectedTasks.map((data) {
+                                return PendingTaskWidget(
+                                  color: AppColors.cDC3545,
+                                  isStatus: data.status ?? '',
+                                  title: data.parentTask?.title ?? '',
+                                  points: data.taskPoints ?? '',
+                                  subtitle: data.description ?? '',
+                                  date: data.datetimeSubmission ?? '',
+                                );
+                              }).toList(),
+                        ),
+                    ],
                   );
                 } else {
                   return SizedBox.shrink();
@@ -288,7 +307,7 @@ class _TaskScreenState extends State<TaskScreen> {
                 ),
               ],
             ), */
-            UIHelper.verticalSpace(200.h),
+            UIHelper.verticalSpaceMedium,
           ],
         ),
       ),
