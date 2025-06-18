@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -210,17 +208,17 @@ class _SocialAllWidgetState extends State<SocialAllWidget> {
 
           Consumer<SocialNewsViewProvider>(
             builder: (context, provider, child) {
-            
               return Row(
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
+                  // LIke button
                   InkWell(
                     onTap: () {
-                      provider.toogleLikeUpdate(widget.id);
-                      log(widget.id.toString());
+                      /* provider.toogleLikeUpdate(widget.id);
+                      log(widget.id.toString()); */
                     },
                     child: SvgPicture.asset(
-                   provider.isLikeList.contains(widget.id)
+                      provider.isLikeList.contains(widget.id)
                           ? Assets.icons.checkHeart
                           : Assets.icons.uncheckedHeart,
                       width: 30.w,
@@ -231,14 +229,15 @@ class _SocialAllWidgetState extends State<SocialAllWidget> {
 
                   UIHelper.horizontalSpace(2.w),
 
-// like coint number show 
+                  // like coint number show
                   Text('5', style: TextFontStyle.textStyle15c000000NunitoW400),
 
                   UIHelper.horizontalSpace(10.w),
 
+                  // Comment button
                   InkWell(
-                    onTap: () async {
-                      await getCommentsRxObj
+                    onTap: () {
+                      getCommentsRxObj
                           .getCommentsRx(id: widget.id)
                           .waitingForFutureWithoutBg()
                           .then((success) {
@@ -249,10 +248,6 @@ class _SocialAllWidgetState extends State<SocialAllWidget> {
                               );
                             }
                           });
-                      NavigationService.navigateToWithArgs(
-                        Routes.commentScreen,
-                        {'id': widget.id},
-                      );
                     },
                     child: SvgPicture.asset(
                       Assets.icons.comments,

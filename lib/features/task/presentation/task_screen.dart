@@ -160,15 +160,14 @@ class _TaskScreenState extends State<TaskScreen> {
             UIHelper.verticalSpace(10.h),
 
             // Progress Bar
-          /*    LinearPercentIndicator(
+            /*    LinearPercentIndicator(
                 width: 1.sw,
                 lineHeight: 14.0,
                 percent: 0.5,
                 backgroundColor: Colors.grey,
                 progressColor: Colors.blue,
               ), */
-            
-              Stack(
+            Stack(
               children: [
                 // Background Bar
                 Container(
@@ -201,12 +200,7 @@ class _TaskScreenState extends State<TaskScreen> {
                   ),
                 ),
               ],
-            ),  
-
-
-
-
-            
+            ),
 
             UIHelper.verticalSpace(20.h),
 
@@ -307,7 +301,7 @@ class _TaskScreenState extends State<TaskScreen> {
                 ),
               ],
             ), */
-            UIHelper.verticalSpaceMedium,
+            UIHelper.verticalSpaceLarge,
           ],
         ),
       ),

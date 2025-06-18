@@ -247,7 +247,7 @@ class PointsData {
     String? evolutionDate;
     String? pointsAtDate;
     double? progressPercentage;
-    NextLevel? nextLevel;
+    String? nextLevel;
 
     PointsData({
         this.evolutionDate,
@@ -260,7 +260,7 @@ class PointsData {
         String? evolutionDate,
         String? pointsAtDate,
         double? progressPercentage,
-        NextLevel? nextLevel,
+        String? nextLevel,
     }) => 
         PointsData(
             evolutionDate: evolutionDate ?? this.evolutionDate,
@@ -277,47 +277,14 @@ class PointsData {
         evolutionDate: json["evolution_date"],
         pointsAtDate: json["points_at_date"],
         progressPercentage: json["progress_percentage"]?.toDouble(),
-        nextLevel: json["next_level"] == null ? null : NextLevel.fromJson(json["next_level"]),
+        nextLevel: json["next_level"],
     );
 
     Map<String, dynamic> toJson() => {
         "evolution_date": evolutionDate,
         "points_at_date": pointsAtDate,
         "progress_percentage": progressPercentage,
-        "next_level": nextLevel?.toJson(),
-    };
-}
-
-class NextLevel {
-    String? name;
-    String? minPoints;
-
-    NextLevel({
-        this.name,
-        this.minPoints,
-    });
-
-    NextLevel copyWith({
-        String? name,
-        String? minPoints,
-    }) => 
-        NextLevel(
-            name: name ?? this.name,
-            minPoints: minPoints ?? this.minPoints,
-        );
-
-    factory NextLevel.fromRawJson(String str) => NextLevel.fromJson(json.decode(str));
-
-    String toRawJson() => json.encode(toJson());
-
-    factory NextLevel.fromJson(Map<String, dynamic> json) => NextLevel(
-        name: json["name"],
-        minPoints: json["min_points"],
-    );
-
-    Map<String, dynamic> toJson() => {
-        "name": name,
-        "min_points": minPoints,
+        "next_level": nextLevel,
     };
 }
 

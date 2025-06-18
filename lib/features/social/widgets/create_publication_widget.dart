@@ -1,9 +1,9 @@
-import 'dart:developer';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+
 import 'package:provider/provider.dart';
 
 import '../../../common_widgets/custom_text_form_field.dart';
@@ -63,7 +63,7 @@ class CreatePublicationWidget extends StatelessWidget {
                 child: GridView.builder(
                   shrinkWrap: true,
                   physics: NeverScrollableScrollPhysics(),
-                  itemCount: provider.mediaList.length,
+                  itemCount: provider.selectedImages.length,
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: crossAxisCount,
                     crossAxisSpacing: 10.w,
@@ -71,7 +71,7 @@ class CreatePublicationWidget extends StatelessWidget {
                     childAspectRatio: itemWidth / 100.h,
                   ),
                   itemBuilder: (_, index) {
-                    var data = provider.mediaList[index];
+                    var data = provider.selectedImages[index];
                     var fileExtension = data.path.split('.').last.toLowerCase();
                     return Stack(
                       clipBehavior: Clip.none,
@@ -95,12 +95,11 @@ class CreatePublicationWidget extends StatelessWidget {
 
                         //cros icon
                         Positioned(
-                          right: -8.w,
-                          top: -15.h,
+                          right: 0.w,
+                          top: 0.h,
                           child: InkWell(
                             child: Icon(Icons.cancel, color: AppColors.cFF0000),
                             onTap: () {
-                              log('click me');
                               provider.cleanMedia(index);
                             },
                           ),

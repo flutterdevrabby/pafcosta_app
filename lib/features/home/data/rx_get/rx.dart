@@ -18,11 +18,11 @@ final class HomeRx extends RxResponseInt<HomeModel> {
 
   ValueStream<HomeModel> get homeRxStream => dataFetcher.stream;
 
-  Future<bool> homeRx({required int userId}) async {
+  Future<HomeModel> homeRx({required int userId}) async {
     try {
       HomeModel data = await api.homeApi(userId: userId);
       handleSuccessWithReturn(data);
-      return true;
+      return data;
     } catch (error) {
       return handleErrorWithReturn(error);
     }

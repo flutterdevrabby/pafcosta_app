@@ -2,10 +2,11 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
+import 'package:image_picker/image_picker.dart';
 
-import '../../../../networks/dio/dio.dart';
-import '../../../../networks/endpoints.dart';
-import '../../../../networks/exception_handler/data_source.dart';
+import '/networks/endpoints.dart';
+import '../../../../../../networks/dio/dio.dart';
+import '../../../../../../networks/exception_handler/data_source.dart';
 
 final class SubmitPostApi {
   static final SubmitPostApi _singleton = SubmitPostApi._internal();
@@ -14,50 +15,41 @@ final class SubmitPostApi {
 
   Future<Map> submitPost({
     required String content,
-    String? title,
-    List<File>? files,
+    required String title,
+    List<XFile>? files,
   }) async {
     try {
-    final Map<String, dynamic> formDataMap = { 
-        'content': content,
-        'title': title,
-    
-    };
+      FormData data = FormData.fromMap({"content": content, "title": title});
 
-    final formData = FormData.fromMap(formDataMap);
-
-     // Attach multiple images
-    if (files != null && files.isNotEmpty) {
-      for (int i = 0; i < files.length; i++) {
-        final file = files[i];
-        final fileName = file.path.split('/').last;
-
-        formData.files.add(
-          MapEntry(
-            'files[]', 
-            await MultipartFile.fromFile(
-              file.path,
-              filename: fileName,
-            ),
-          ),
-        );
+      if (files != null && files.isNotEmpty) {
+        for (var file in files) {
+          if (await File(file.path).exists()) {
+            data.files.add(
+              MapEntry('files[]', await MultipartFile.fromFile(file.path)),
+            );
+          }
+        }
       }
-    }
 
-      Response response = await postHttp(
-        Endpoints.submitSocialPost(),
-        formData,
-      );
+      // if (files != null && files.isNotEmpty) {
+      //   for (var image in files) {
+      //     if (await File(image.path).exists()) {
+      //       data.files.add(
+      //         MapEntry('files[]', await MultipartFile.fromFile(image.path)),
+      //       );
+      //     }
+      //   }
+      // }
+
+      Response response = await postHttp(Endpoints.submitSocialPost(), data);
+
       if (response.statusCode == 200 || response.statusCode == 201) {
-        Map data = json.decode(json.encode(response.data));
-
+        final data = json.decode(json.encode(response.data));
         return data;
       } else {
-        // Handle non-200 status code errors
         throw DataSource.DEFAULT.getFailure();
       }
     } catch (error) {
-      // Handle generic errors
       rethrow;
     }
   }

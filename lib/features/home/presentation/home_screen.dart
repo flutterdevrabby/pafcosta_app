@@ -33,7 +33,7 @@ class _HomeScreenState extends State<HomeScreen> {
   final CarouselSliderController _carouselController =
       CarouselSliderController();
   int _currentIndex = 0;
-
+  String avatar = '';
   @override
   void initState() {
     super.initState();
@@ -41,13 +41,16 @@ class _HomeScreenState extends State<HomeScreen> {
     // All Task will show from this apis == Registration Task
     coreTaskRxObj.coreTask(userId: appData.read(kKeyUserId));
 
-// This is Home screen and Edit Profile screen  is same apis
-    homeRxObj.homeRx(userId: appData.read(kKeyUserId));
+    // This is Home screen and Edit Profile screen  is same apis
+    homeRxObj.homeRx(userId: appData.read(kKeyUserId)).then((response) {
+     setState(() {
+        avatar = response.data?.avatar ?? '';
+     });
+    });
 
     rankingLevelRxObj.rankingLevelRx(userId: appData.read(kKeyUserId));
   }
 
-  var avatar = '';
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -86,8 +89,9 @@ class _HomeScreenState extends State<HomeScreen> {
               return WaitingWidget();
             } else if (snapshot.hasData) {
               var userData = snapshot.data?.data;
-              var myAvatar = userData?.avatar ?? '';
-              avatar = myAvatar;
+              //  var myAvatar = userData?.avatar ?? '';
+              // avatar = myAvatar;
+
               return Column(
                 children: [
                   SizedBox(

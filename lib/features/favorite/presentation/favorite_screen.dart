@@ -53,7 +53,9 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
                 if (snapshot.connectionState == ConnectionState.waiting) {
                   return WaitingWidget();
                 } else if (!snapshot.hasData || snapshot.data == null) {
-                  return Center(child: Text('No Favorite post Available'));
+                  return Center(
+                    child: Text('Ainda não existem publicações guardadas'),
+                  );
                 } else if (snapshot.hasData) {
                   FavoriteModel? favoriteModel = snapshot.data;
 
@@ -65,10 +67,11 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
                           0.5, // Adjust as needed
                       child: Center(
                         child: Text(
-                          favoriteModel?.message ??
-                              'No Favorite post Available',
+                          'Ainda não existem publicações guardadas',
                           style: TextStyle(
-                            fontSize: 16,
+                            overflow: TextOverflow.ellipsis,
+                            fontSize: 16.sp,
+
                             fontWeight: FontWeight.w500,
                           ),
                         ),
@@ -88,7 +91,6 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
                     itemBuilder: (_, index) {
                       var data = favoriteModel.data?[index];
 
-                    
                       return Column(
                         mainAxisSize: MainAxisSize.min,
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -110,9 +112,8 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
                                 bottom: 10.h,
                                 child: InkWell(
                                   onTap: () {
-
                                     log('${data!.postId!}');
-                                     postFavoriteRxObj
+                                    postFavoriteRxObj
                                         .postFavoriteRx(postId: data.postId!)
                                         .waitingForFutureWithoutBg()
                                         .then((sucess) {
@@ -121,7 +122,7 @@ class _FavoriteScreenState extends State<FavoriteScreen> {
                                               userId: appData.read(kKeyUserId),
                                             );
                                           }
-                                        }); 
+                                        });
                                   },
                                   child: SvgPicture.asset(
                                     Assets.icons.checkedBookmark,

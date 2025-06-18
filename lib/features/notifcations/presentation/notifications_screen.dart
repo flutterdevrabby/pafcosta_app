@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+/* import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:pafcosta/common_widgets/custom_appbar.dart';
 import 'package:pafcosta/features/notifcations/widgets/notification_widget.dart';
@@ -43,3 +43,4 @@ class NotificationsScreen extends StatelessWidget {
     );
   }
 }
+ */

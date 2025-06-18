@@ -2,10 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
-import '../features/task/widgets/notification_badges.dart';
+
 import '../gen/assets.gen.dart';
 import '../gen/colors.gen.dart';
-import '../helpers/all_routes.dart';
 import '../helpers/navigation_service.dart';
 import '../helpers/ui_helpers.dart';
 
@@ -57,12 +56,12 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       actions:
           actions ??
           [
-            NotificationBadge(
+            /* NotificationBadge(
               notificationCount: 3,
               onTap: () {
                 NavigationService.navigateTo(Routes.notificationScreen);
               },
-            ),
+            ), */
             UIHelper.horizontalSpace(5.w),
             Builder(
               builder:

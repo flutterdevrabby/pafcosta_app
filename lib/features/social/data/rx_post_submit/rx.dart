@@ -2,6 +2,7 @@ import 'dart:developer';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:rxdart/rxdart.dart';
 
 import '../../../../helpers/all_routes.dart';
@@ -19,12 +20,17 @@ final class SubmitPostRx extends RxResponseInt<Map> {
   ValueStream get postLikeModelStream => dataFetcher.stream;
 
   Future<bool> submitPostRx({
-   required String content,
-    String? title,
-    List<File>? files,
+    required String content,
+    required String title,
+    List<XFile>? files,
   }) async {
     try {
-      Map data = await api.submitPost(content: content, files: files,title: title);
+      Map data = await api.submitPost(
+        content: content,
+        files: files,
+        title: title,
+      );
+
       handleSuccessWithReturn(data);
       return true;
     } catch (error) {
