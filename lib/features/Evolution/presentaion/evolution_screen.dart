@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:pafcosta/common_widgets/custom_appbar.dart';
 import 'package:pafcosta/common_widgets/waiting_widget.dart';
-import 'package:pafcosta/helpers/loading_helper.dart';
 import 'package:pafcosta/helpers/ui_helpers.dart';
 
 import '../../../common_widgets/custom_body_text_widget.dart';
@@ -51,24 +50,16 @@ class _EvolutionScreenState extends State<EvolutionScreen>
   void fetchEvolutionData(int index) {
     switch (index) {
       case 0:
-        evoluation1dRxObj
-            .evoluation1DRx(userId: appData.read(kKeyUserId))
-            .waitingForFutureWithoutBg();
+        evoluation1dRxObj.evoluation1DRx(userId: appData.read(kKeyUserId));
         break;
       case 1:
-        evoluation7dRxObj
-            .evoluation7DRx(userId: appData.read(kKeyUserId))
-            .waitingForFutureWithoutBg();
+        evoluation7dRxObj.evoluation7DRx(userId: appData.read(kKeyUserId));
         break;
       case 2:
-        evoluation3WRxObj
-            .evoluation3WRx(userId: appData.read(kKeyUserId))
-            .waitingForFutureWithoutBg();
+        evoluation3WRxObj.evoluation3WRx(userId: appData.read(kKeyUserId));
         break;
       case 3:
-        evoluation1YRxObj
-            .evoluation1YRx(userId: appData.read(kKeyUserId))
-            .waitingForFutureWithoutBg();
+        evoluation1YRxObj.evoluation1YRx(userId: appData.read(kKeyUserId));
         break;
     }
   }

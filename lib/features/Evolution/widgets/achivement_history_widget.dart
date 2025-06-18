@@ -56,12 +56,14 @@ class AchivementHistoryWidget extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                    
                       'Data da conquista',
                       style: TextFontStyle.textStyle16c101820NunitoW700,
                     ),
                     UIHelper.verticalSpace(5.h),
-                    Text(date, style: TextFontStyle.textStyle15c101820NunitoW400),
+                    Text(
+                      date,
+                      style: TextFontStyle.textStyle15c101820NunitoW400,
+                    ),
                   ],
                 ),
               ),

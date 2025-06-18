@@ -1,7 +1,8 @@
-import 'dart:io';
+import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:pafcosta/common_widgets/custom_button.dart';
 import 'package:pafcosta/common_widgets/waiting_widget.dart';
 import 'package:pafcosta/helpers/loading_helper.dart';
@@ -10,7 +11,6 @@ import 'package:provider/provider.dart';
 import '../../../common_widgets/custom_alert_dialog.dart';
 import '../../../common_widgets/custom_appbar.dart';
 import '../../../common_widgets/custom_body_text_widget.dart';
-import '../../../common_widgets/loading_indicators.dart';
 import '../../../constants/text_font_style.dart';
 import '../../../gen/assets.gen.dart';
 import '../../../gen/colors.gen.dart';
@@ -66,6 +66,8 @@ class _SocialScreenState extends State<SocialScreen>
     getSocailPostRxObj.getSocialPostRx();
   }
 
+  final ValueNotifier<List<XFile>> imageListNotifier = ValueNotifier([]);
+
   @override
   void dispose() {
     _tabController.dispose();
@@ -101,6 +103,7 @@ class _SocialScreenState extends State<SocialScreen>
               ),
               UIHelper.verticalSpace(10.h),
 
+              //     CustomImgePicked(imageListNotifier: imageListNotifier),
               CreatePublicationWidget(inputController: _inputController),
 
               UIHelper.verticalSpace(10.h),
@@ -113,14 +116,13 @@ class _SocialScreenState extends State<SocialScreen>
                     listen: false,
                   );
 
+                  log('lenth: ${provider.selectedImages.length.toString()}');
+
                   submitPostRxObj
                       .submitPostRx(
                         title: '',
-                        content: _inputController.text,
-                        files:
-                            provider.mediaList
-                                .map((xfile) => File(xfile.path))
-                                .toList(),
+                        content: _inputController.text.toString(),
+                        files: imageListNotifier.value,
                       )
                       .waitingForFutureWithoutBg()
                       .then((success) {
@@ -197,32 +199,18 @@ class _SocialScreenState extends State<SocialScreen>
                   controller: _tabController,
                   children: [
                     // SocialAllWidget
-                    StreamBuilder<GetSocialPostModel>(
+                    fetchDataApis<GetSocialPostModel>(
                       stream: getSocailPostRxObj.getSocialPostRxStream,
-                      builder: (context, snapshot) {
-                        if (snapshot.connectionState ==
-                            ConnectionState.waiting) {
-                          // Show loading spinner while waiting for data
-                          return WaitingWidget();
-                        } else if (snapshot.hasError) {
-                          // Show error widget or message
-                          return Center(child: Text('Error loading posts'));
-                        } else if (!snapshot.hasData ||
-                            snapshot.data!.data == null ||
-                            snapshot.data!.data!.isEmpty) {
-                          // No data available
-                          return Center(child: Text('No posts available'));
-                        } else if (snapshot.hasData) {
-                          return ListView.builder(
+                      builder:
+                          (data) => ListView.builder(
                             shrinkWrap: true,
                             physics: NeverScrollableScrollPhysics(),
-                            itemCount: snapshot.data?.data?.length,
+                            itemCount: data.data?.length,
                             itemBuilder: (_, index) {
-                              final dataItem = snapshot.data?.data?[index];
-
+                              final dataItem = data.data?[index];
                               return Padding(
                                 padding: EdgeInsets.symmetric(vertical: 10.h),
-                                child: SocialAllWidget( 
+                                child: SocialAllWidget(
                                   id: dataItem!.id!,
                                   isLiked: dataItem.currentUserLiked ?? false,
                                   isBooked:
@@ -241,39 +229,19 @@ class _SocialScreenState extends State<SocialScreen>
                                 ),
                               );
                             },
-                          );
-                        } else {
-                          return const SizedBox.shrink();
-                        }
-                      },
+                          ),
                     ),
+
                     // SocialCompanyWidget
-                    StreamBuilder<GetSocialPostModel>(
+                    fetchDataApis<GetSocialPostModel>(
                       stream: getSocailPostRxObj.getSocialPostRxStream,
-                      builder: (context, snapshot) {
-                        if (snapshot.connectionState ==
-                            ConnectionState.waiting) {
-                          return loadingIndicatorCircle();
-                        }
-                        if (snapshot.connectionState ==
-                            ConnectionState.waiting) {
-                          // Show loading spinner while waiting for data
-                          return loadingIndicatorCircle();
-                        } else if (snapshot.hasError) {
-                          // Show error widget or message
-                          return Center(child: Text('Error loading posts'));
-                        } else if (!snapshot.hasData ||
-                            snapshot.data!.data == null ||
-                            snapshot.data!.data!.isEmpty) {
-                          // No data available
-                          return Center(child: Text('No posts available'));
-                        } else if (snapshot.hasData) {
-                          return ListView.builder(
+                      builder:
+                          (data) => ListView.builder(
                             shrinkWrap: true,
                             physics: NeverScrollableScrollPhysics(),
-                            itemCount: snapshot.data?.data?.length,
+                            itemCount: data.data?.length,
                             itemBuilder: (_, index) {
-                              final dataItem = snapshot.data?.data?[index];
+                              final dataItem = data.data?[index];
 
                               return Padding(
                                 padding: EdgeInsets.symmetric(vertical: 10.h),
@@ -296,35 +264,19 @@ class _SocialScreenState extends State<SocialScreen>
                                 ),
                               );
                             },
-                          );
-                        } else {
-                          return const SizedBox.shrink();
-                        }
-                      },
+                          ),
                     ),
+
                     // SocialTrendsWidget
-                    StreamBuilder<GetSocialPostModel>(
+                    fetchDataApis<GetSocialPostModel>(
                       stream: getSocailPostRxObj.getSocialPostRxStream,
-                      builder: (context, snapshot) {
-                        if (snapshot.connectionState ==
-                            ConnectionState.waiting) {
-                          return WaitingWidget();
-                        } else if (snapshot.hasError) {
-                          // Show error widget or message
-                          return Center(child: Text('Error loading posts'));
-                        } else if (!snapshot.hasData ||
-                            snapshot.data!.data == null ||
-                            snapshot.data!.data!.isEmpty) {
-                          // No data available
-                          return Center(child: Text('No posts available'));
-                        } else if (snapshot.hasData) {
-                          return ListView.builder(
+                      builder:
+                          (data) => ListView.builder(
                             shrinkWrap: true,
                             physics: NeverScrollableScrollPhysics(),
-                            itemCount: snapshot.data?.data?.length,
+                            itemCount: data.data?.length,
                             itemBuilder: (_, index) {
-                              final dataItem = snapshot.data?.data?[index];
-
+                              final dataItem = data.data?[index];
                               return Padding(
                                 padding: EdgeInsets.symmetric(vertical: 10.h),
                                 child: SocialTrendsWidget(
@@ -346,11 +298,7 @@ class _SocialScreenState extends State<SocialScreen>
                                 ),
                               );
                             },
-                          );
-                        } else {
-                          return const SizedBox.shrink();
-                        }
-                      },
+                          ),
                     ),
                   ],
                 ),
@@ -362,4 +310,24 @@ class _SocialScreenState extends State<SocialScreen>
       ),
     );
   }
+}
+
+Widget fetchDataApis<T>({
+  required Stream<T> stream,
+  required Widget Function(T data) builder,
+}) {
+  return StreamBuilder<T>(
+    stream: stream,
+    builder: (_, snapshot) {
+      if (snapshot.connectionState == ConnectionState.waiting) {
+        return WaitingWidget();
+      } else if (snapshot.hasError) {
+        return Center(child: Text('Something went wrong'));
+      } else if (snapshot.hasData) {
+        return builder(snapshot.data as T);
+      } else {
+        return SizedBox.shrink();
+      }
+    },
+  );
 }

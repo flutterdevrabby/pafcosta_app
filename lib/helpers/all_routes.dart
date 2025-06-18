@@ -13,7 +13,6 @@ import '../features/comments/presentation/comment_screen.dart';
 import '../features/edit_profile/edit_profile_screen.dart';
 import '../features/favorite/presentation/favorite_screen.dart';
 import '../features/my_profile/presentation/my_profile_screen.dart';
-import '../features/notifcations/presentation/notifications_screen.dart';
 import '../features/publication_history/presentation/publication_history_screen.dart';
 import '../features/record_evidance/presentation/record_evidance_screen.dart';
 import '../features/task_history/presentation/task_history_screen.dart';
@@ -106,13 +105,13 @@ final class RouteGenerator {
             : CupertinoPageRoute(
               builder: (context) => CommentScreen(id: args['id']),
             );
-      case Routes.notificationScreen:
+      /* case Routes.notificationScreen:
         return Platform.isAndroid
             ? _FadedTransitionRoute(
               widget: NotificationsScreen(),
               settings: settings,
             )
-            : CupertinoPageRoute(builder: (context) => NotificationsScreen());
+            : CupertinoPageRoute(builder: (context) => NotificationsScreen()); */
       case Routes.taskHistoryScreen:
         return Platform.isAndroid
             ? _FadedTransitionRoute(

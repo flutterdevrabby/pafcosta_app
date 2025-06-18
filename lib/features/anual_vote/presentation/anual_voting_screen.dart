@@ -47,45 +47,53 @@ class _AnualVotingScreenState extends State<AnualVotingScreen> {
       body: SingleChildScrollView(
         physics: BouncingScrollPhysics(),
         padding: EdgeInsets.symmetric(horizontal: 15.w),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            UIHelper.verticalSpace(10.h),
-            Text(
-              'Prémios de excelência',
-              style: TextFontStyle.textStyle24c101820NunitoW700,
-            ),
-            UIHelper.verticalSpace(5.h),
+        child: StreamBuilder<VoteModel>(
+          stream: getVoteRxObj.getVoteRxStream,
+          builder: (context, snapshot) {
+            if (snapshot.connectionState == ConnectionState.waiting) {
+              return WaitingWidget();
+            } else if (!snapshot.hasData ||
+                snapshot.data?.data == null ||
+                snapshot.data!.data!.isEmpty) {
+              return Center(child: Text('Voter not Available'));
+            } else if (snapshot.hasData) {
+              VoteModel? voteModel = snapshot.data;
 
-            Text.rich(
-              TextSpan(
-                text:
-                    'Vote no colaborador que considera ser o melhor exemplo de boas práticas. Cada colaborador só pode votar',
-                style: TextFontStyle.textStyle15c101820NunitoSansW400,
-                children: <TextSpan>[
-                  TextSpan(
-                    text: ' numa única pessoa.',
-                    style:
-                        TextFontStyle.textStyle15c000000NunitoSansSemiBoldw700,
+              var title = voteModel?.data
+                  ?.map((e) => e.title)
+                  .whereType<String>()
+                  .join(', ');
+
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  UIHelper.verticalSpace(10.h),
+                  Text(
+                    title ?? '',
+
+                    style: TextFontStyle.textStyle24c101820NunitoW700,
                   ),
-                ],
-              ),
-            ),
+                  UIHelper.verticalSpace(5.h),
 
-            UIHelper.verticalSpace(20.h),
-            StreamBuilder<VoteModel>(
-              stream: getVoteRxObj.getVoteRxStream,
-              builder: (context, snapshot) {
-                if (snapshot.connectionState == ConnectionState.waiting) {
-                  return WaitingWidget();
-                } else if (!snapshot.hasData ||
-                    snapshot.data?.data == null ||
-                    snapshot.data!.data!.isEmpty) {
-                  return Center(child: Text('Voter not Available'));
-                } else if (snapshot.hasData) {
-                  VoteModel? voteModel = snapshot.data;
+                  Text.rich(
+                    TextSpan(
+                      text:
+                          'Vote no colaborador que considera ser o melhor exemplo de boas práticas. Cada colaborador só pode votar',
+                      style: TextFontStyle.textStyle15c101820NunitoSansW400,
+                      children: <TextSpan>[
+                        TextSpan(
+                          text: ' numa única pessoa.',
+                          style:
+                              TextFontStyle
+                                  .textStyle15c000000NunitoSansSemiBoldw700,
+                        ),
+                      ],
+                    ),
+                  ),
 
-                  return ListView.builder(
+                  UIHelper.verticalSpace(20.h),
+
+                  ListView.builder(
                     shrinkWrap: true,
                     physics: NeverScrollableScrollPhysics(),
                     itemCount: voteModel?.data?.length,
@@ -99,13 +107,13 @@ class _AnualVotingScreenState extends State<AnualVotingScreen> {
                         desigination: data?.jobPositionLabel ?? '',
                       );
                     },
-                  );
-                } else {
-                  return SizedBox.shrink();
-                }
-              },
-            ),
-          ],
+                  ),
+                ],
+              );
+            } else {
+              return SizedBox.shrink();
+            }
+          },
         ),
       ),
     );

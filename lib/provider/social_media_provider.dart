@@ -1,18 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:pafcosta/helpers/navigation_service.dart';
 
+import '../helpers/navigation_service.dart';
 import '../helpers/toast.dart';
 
 class SocialMediaProvider extends ChangeNotifier {
+
+    
   // List of Item
-  final List<XFile> mediaList = [];
+  final List<XFile> _mediaList = [];
+
+  List<XFile> get selectedImages => _mediaList;
 
   final ImagePicker picker = ImagePicker();
 
   // Check duplicate Item
   bool _isDuplicate(String fileName) {
-    return mediaList.any((media) => media.name == fileName);
+    return _mediaList.any((media) => media.name == fileName);
   }
 
   //Capture a Photo
@@ -55,7 +59,7 @@ class SocialMediaProvider extends ChangeNotifier {
         return;
       }
 
-      mediaList.add(file);
+      _mediaList.add(file);
 
       notifyListeners();
       NavigationService.goBack;
@@ -113,7 +117,7 @@ class SocialMediaProvider extends ChangeNotifier {
             continue;
           }
 
-          mediaList.add(file);
+          _mediaList.add(file);
         }
         notifyListeners();
         NavigationService.goBack;
@@ -127,11 +131,11 @@ class SocialMediaProvider extends ChangeNotifier {
   }
 
   void cleanMedia(int index) {
-    mediaList.removeAt(index);
+    _mediaList.removeAt(index);
     notifyListeners();
   }
   void cleanAll() {
-    mediaList.clear();
+    _mediaList.clear();
     notifyListeners();
-  }
+  } 
 }

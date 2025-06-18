@@ -88,10 +88,10 @@ class GlobalLevelsDistribution {
     String? level;
     String? minPoints;
     String? maxPoints;
-    int? userCount;
-    int? avgPointsInLevel;
-    int? maxPointsInLevel;
-    int? minPointsInLevel;
+    num? userCount;
+    num? avgPointsInLevel;
+    num? maxPointsInLevel;
+    num? minPointsInLevel;
 
     GlobalLevelsDistribution({
         this.level,
@@ -107,10 +107,10 @@ class GlobalLevelsDistribution {
         String? level,
         String? minPoints,
         String? maxPoints,
-        int? userCount,
-        int? avgPointsInLevel,
-        int? maxPointsInLevel,
-        int? minPointsInLevel,
+        num? userCount,
+        num? avgPointsInLevel,
+        num? maxPointsInLevel,
+        num? minPointsInLevel,
     }) => 
         GlobalLevelsDistribution(
             level: level ?? this.level,
