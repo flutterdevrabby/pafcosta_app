@@ -1,20 +1,21 @@
 import 'package:flutter/material.dart';
 
-import '../features/social/data/model/get_social_post_model.dart';
 import '../networks/api_acess.dart';
 
 class SocialNewsViewProvider extends ChangeNotifier {
-  final List<GetSocialPostList> data = [];
+  //final List<GetSocialPostList> data = [];
 
   Set<int> isLikeList = {};
 
-  void toogleLikeUpdate(int id) {
-    if (isLikeList.contains(id)) {
-      isLikeList.remove(id);
-       postLikeRxObj.postLikeRx(id: id);
+  //List<GetSocialPostList> isLikeList = [];
+
+  void toogleLikeUpdate(int postId) {
+    if (isLikeList.contains(postId)) {
+      isLikeList.remove(postId);
+      postLikeRxObj.postLikeRx(id: postId);
     } else {
-      postLikeRxObj.postLikeRx(id: id);
-      isLikeList.add(id);
+      postLikeRxObj.postLikeRx(id: postId);
+      isLikeList.add(postId);
     }
     notifyListeners();
   }

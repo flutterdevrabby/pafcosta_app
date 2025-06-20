@@ -72,6 +72,9 @@ class _RankingScreenState extends State<RankingScreen> {
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                     TextButton(onPressed: (){
+                 postLikeRxObj.postLikeRx(id: 393);
+              }, child: Text('Click here')),
                   // Body Text
                   CustomBodyTextWidget(
                     titleText: 'Ranking',

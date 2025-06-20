@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
@@ -85,7 +83,7 @@ class _SocialScreenState extends State<SocialScreen>
           automaticallyImplyLeading: false,
         ),
         body: SingleChildScrollView(
-          physics: BouncingScrollPhysics(),
+          physics: ClampingScrollPhysics(),
           padding: EdgeInsets.symmetric(horizontal: 15.w),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -103,7 +101,6 @@ class _SocialScreenState extends State<SocialScreen>
               ),
               UIHelper.verticalSpace(10.h),
 
-              //     CustomImgePicked(imageListNotifier: imageListNotifier),
               CreatePublicationWidget(inputController: _inputController),
 
               UIHelper.verticalSpace(10.h),
@@ -115,8 +112,6 @@ class _SocialScreenState extends State<SocialScreen>
                     context,
                     listen: false,
                   );
-
-                  log('lenth: ${provider.selectedImages.length.toString()}');
 
                   submitPostRxObj
                       .submitPostRx(
@@ -204,6 +199,7 @@ class _SocialScreenState extends State<SocialScreen>
                       builder:
                           (data) => ListView.builder(
                             shrinkWrap: true,
+                            primary: false,
                             physics: NeverScrollableScrollPhysics(),
                             itemCount: data.data?.length,
                             itemBuilder: (_, index) {
@@ -211,7 +207,7 @@ class _SocialScreenState extends State<SocialScreen>
                               return Padding(
                                 padding: EdgeInsets.symmetric(vertical: 10.h),
                                 child: SocialAllWidget(
-                                  id: dataItem!.id!,
+                                  postId: dataItem!.id!,
                                   isLiked: dataItem.currentUserLiked ?? false,
                                   isBooked:
                                       dataItem.currentUserFavorited ?? false,
@@ -238,6 +234,7 @@ class _SocialScreenState extends State<SocialScreen>
                       builder:
                           (data) => ListView.builder(
                             shrinkWrap: true,
+                            primary: false,
                             physics: NeverScrollableScrollPhysics(),
                             itemCount: data.data?.length,
                             itemBuilder: (_, index) {
@@ -246,7 +243,7 @@ class _SocialScreenState extends State<SocialScreen>
                               return Padding(
                                 padding: EdgeInsets.symmetric(vertical: 10.h),
                                 child: SocialCompanyWidget(
-                                  id: dataItem!.id!,
+                                  postId: dataItem!.id!,
                                   isLiked: dataItem.currentUserLiked ?? false,
                                   isBooked:
                                       dataItem.currentUserFavorited ?? false,
@@ -273,6 +270,7 @@ class _SocialScreenState extends State<SocialScreen>
                       builder:
                           (data) => ListView.builder(
                             shrinkWrap: true,
+                            primary: false,
                             physics: NeverScrollableScrollPhysics(),
                             itemCount: data.data?.length,
                             itemBuilder: (_, index) {
@@ -280,7 +278,7 @@ class _SocialScreenState extends State<SocialScreen>
                               return Padding(
                                 padding: EdgeInsets.symmetric(vertical: 10.h),
                                 child: SocialTrendsWidget(
-                                  id: dataItem!.id!,
+                                  postId: dataItem!.id!,
                                   isLiked: dataItem.currentUserLiked ?? false,
                                   isBooked:
                                       dataItem.currentUserFavorited ?? false,

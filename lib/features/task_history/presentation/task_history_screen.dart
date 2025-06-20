@@ -87,15 +87,15 @@ class _TaskHistoryScreenState extends State<TaskHistoryScreen> {
                   return ListView.builder(
                     itemCount:
                         isTask
-                            ? taskHistoryModel?.data?.length
-                            : (taskHistoryModel?.data?.length ?? 0).clamp(
+                            ? taskHistoryModel?.data?.tasks?.length
+                            : (taskHistoryModel?.data?.tasks?.length ?? 0).clamp(
                               0,
                               10,
                             ),
                     physics: NeverScrollableScrollPhysics(),
                     shrinkWrap: true,
                     itemBuilder: (_, index) {
-                      var data = taskHistoryModel?.data?[index];
+                      var data = taskHistoryModel?.data?.tasks?[index];
 
                       return Padding(
                         padding: EdgeInsets.symmetric(vertical: 10.h),

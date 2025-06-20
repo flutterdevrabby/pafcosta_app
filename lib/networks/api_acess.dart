@@ -34,7 +34,6 @@ import '../features/record_evidance/data/rx_post/rx.dart';
 import '../features/social/data/model/get_comments_model.dart';
 import '../features/social/data/model/get_social_post_model.dart';
 import '../features/social/data/model/post_bookmark_model.dart';
-import '../features/social/data/model/post_like_model.dart';
 import '../features/social/data/rx_get_comments/rx.dart';
 import '../features/social/data/rx_get_social_post/rx.dart';
 import '../features/social/data/rx_post_favorite/rx.dart';
@@ -60,8 +59,8 @@ PostSubmitTaskRx postSubmitTaskModelObj = PostSubmitTaskRx(
   dataFetcher: BehaviorSubject<PostSubmitTaskModel>(),
 );
 PostLikeRx postLikeRxObj = PostLikeRx(
-  empty: PostLikeModel(),
-  dataFetcher: BehaviorSubject<PostLikeModel>(),
+  empty: {},
+  dataFetcher: BehaviorSubject<Map>(),
 );
 UserProfileRx userProfileRxObj = UserProfileRx(
   empty: ProfileModel(),

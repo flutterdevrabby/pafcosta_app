@@ -1,4 +1,4 @@
-/* import 'package:badges/badges.dart' as badges;
+/*  import 'package:badges/badges.dart' as badges;
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -44,4 +44,4 @@ class NotificationBadge extends StatelessWidget {
     );
   }
 }
- */
+  */

@@ -1,19 +1,26 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:intl/intl.dart';
 import 'package:pafcosta/common_widgets/custom_cached_network_image.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
 import 'package:pafcosta/gen/assets.gen.dart';
+import 'package:pafcosta/helpers/all_routes.dart';
+import 'package:pafcosta/helpers/loading_helper.dart';
 import 'package:pafcosta/helpers/ui_helpers.dart';
+import 'package:provider/provider.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 import '../../../gen/colors.gen.dart';
+import '../../../helpers/navigation_service.dart';
+import '../../../networks/api_acess.dart';
+import '../../../provider/social_news_view_provider.dart';
 import '../data/model/get_social_post_model.dart';
 
 // Tudo that means Instead of english =>> All
 class SocialTrendsWidget extends StatefulWidget {
-  final int id;
+  final int postId;
   final String authorPhoto;
   final String name;
   final String time;
@@ -38,7 +45,7 @@ class SocialTrendsWidget extends StatefulWidget {
     required this.commentsCount,
     required this.index,
     required this.isLiked,
-    required this.id,
+    required this.postId,
     required this.isBooked,
   });
 
@@ -177,18 +184,19 @@ class _SocialTrendsWidgetState extends State<SocialTrendsWidget> {
 
           UIHelper.verticalSpace(20.h),
 
-        /*   Consumer<SocialNewsViewProvider>(
+          Consumer<SocialNewsViewProvider>(
             builder: (context, provider, child) {
-           
               return Row(
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
+                  // LIke button
                   InkWell(
-                    onTap: ()  {
-                     
+                    onTap: () {
+                      provider.toogleLikeUpdate(widget.postId);
                     },
                     child: SvgPicture.asset(
-                      isLiked
+                      //     provider.isLikeList.contains(widget.postId)
+                      widget.isLiked
                           ? Assets.icons.checkHeart
                           : Assets.icons.uncheckedHeart,
                       width: 30.w,
@@ -198,31 +206,29 @@ class _SocialTrendsWidgetState extends State<SocialTrendsWidget> {
                   ),
 
                   UIHelper.horizontalSpace(2.w),
+
+                  // like coint number show
                   Text(
-                    likeCount.toString(),
+                    widget.likeCount == 0 ? '' : widget.likeCount.toString(),
                     style: TextFontStyle.textStyle15c000000NunitoW400,
                   ),
 
                   UIHelper.horizontalSpace(10.w),
 
-                  // Comments
+                  // Comment button
                   InkWell(
-                    onTap: () async {
-                      await getCommentsRxObj
-                          .getCommentsRx(id: widget.id)
+                    onTap: () {
+                      getCommentsRxObj
+                          .getCommentsRx(id: widget.postId)
                           .waitingForFutureWithoutBg()
                           .then((success) {
                             if (success) {
                               NavigationService.navigateToWithArgs(
                                 Routes.commentScreen,
-                                {'id': widget.id},
+                                {'id': widget.postId},
                               );
                             }
                           });
-                      NavigationService.navigateToWithArgs(
-                        Routes.commentScreen,
-                        {'id': widget.id},
-                      );
                     },
                     child: SvgPicture.asset(
                       Assets.icons.comments,
@@ -233,6 +239,7 @@ class _SocialTrendsWidgetState extends State<SocialTrendsWidget> {
                   ),
 
                   UIHelper.horizontalSpace(2.w),
+
                   Text(
                     widget.commentsCount == 0
                         ? ''
@@ -241,13 +248,14 @@ class _SocialTrendsWidgetState extends State<SocialTrendsWidget> {
                   ),
 
                   Spacer(),
+
                   InkWell(
                     onTap: () async {
-                      provider.togglePostBookmark(postId);
-                      await postBookmarkRxObj.postBookmarkRx(id: postId);
+                      /*  provider.togglePostBookmark(postId);
+                      await postBookmarkRxObj.postBookmarkRx(id: postId); */
                     },
                     child: SvgPicture.asset(
-                      isBooked
+                      widget.isBooked
                           ? Assets.icons.checkedBookmark
                           : Assets.icons.uncheckedBookmark,
                       width: 30.w,
@@ -258,7 +266,7 @@ class _SocialTrendsWidgetState extends State<SocialTrendsWidget> {
                 ],
               );
             },
-          ), */
+          ),
         ],
       ),
     );

@@ -43,9 +43,9 @@ class _HomeScreenState extends State<HomeScreen> {
 
     // This is Home screen and Edit Profile screen  is same apis
     homeRxObj.homeRx(userId: appData.read(kKeyUserId)).then((response) {
-     setState(() {
+      setState(() {
         avatar = response.data?.avatar ?? '';
-     });
+      });
     });
 
     rankingLevelRxObj.rankingLevelRx(userId: appData.read(kKeyUserId));
@@ -86,12 +86,12 @@ class _HomeScreenState extends State<HomeScreen> {
           stream: homeRxObj.homeRxStream,
           builder: (context, snapshot) {
             if (snapshot.connectionState == ConnectionState.waiting) {
-              return WaitingWidget();
+              return Align(
+                alignment: Alignment.center,
+                child: Center(child: WaitingWidget()),
+              );
             } else if (snapshot.hasData) {
               var userData = snapshot.data?.data;
-              //  var myAvatar = userData?.avatar ?? '';
-              // avatar = myAvatar;
-
               return Column(
                 children: [
                   SizedBox(

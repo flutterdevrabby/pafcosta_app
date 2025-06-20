@@ -1,5 +1,4 @@
 import 'dart:developer';
-import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:image_picker/image_picker.dart';
@@ -37,12 +36,6 @@ final class SubmitPostRx extends RxResponseInt<Map> {
       return handleErrorWithReturn(error);
     }
   }
-
-  /*   @override
-  handleSuccessWithReturn(PostLikeModel data) {
-    dataFetcher.sink.add(data);
-    return true;
-  } */
 
   @override
   handleErrorWithReturn(dynamic error) {
