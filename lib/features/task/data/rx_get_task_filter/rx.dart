@@ -20,11 +20,11 @@ final class TaskFilteringRx extends RxResponseInt<TaskFilteringModel> {
 
   ValueStream<TaskFilteringModel> get taskFilteringRxStream => dataFetcher.stream;
 
-  Future<bool> taskFilteringRx({required int userId}) async {
+  Future<TaskFilteringModel> taskFilteringRx({required int userId}) async {
     try {
       TaskFilteringModel data = await api.taskFiltering(userId: userId);
       handleSuccessWithReturn(data);
-      return true;
+      return data;
     } catch (error) {
       return handleErrorWithReturn(error);
     }

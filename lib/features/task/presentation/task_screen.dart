@@ -28,7 +28,8 @@ class TaskScreen extends StatefulWidget {
 }
 
 class _TaskScreenState extends State<TaskScreen> {
-  double progress = 0.4; // From 0.0 to 1.0 (60% progress)
+  String? overallCount;
+  double? overallPercentage;
 
   @override
   void initState() {
@@ -39,7 +40,14 @@ class _TaskScreenState extends State<TaskScreen> {
 
     // 3 Types Task Filtering like Pending , Approved and No Approve
     // User id Must be need other wise it is not working
-    taskFilteringRxObj.taskFilteringRx(userId: appData.read(kKeyUserId));
+    taskFilteringRxObj.taskFilteringRx(userId: appData.read(kKeyUserId)).then((
+      response,
+    ) {
+      setState(() {
+        overallCount = response.data?.overallCount ?? '';
+        overallPercentage = response.data?.overallPercentage ?? 0.0;
+      });
+    });
   }
 
   bool isTask = false;
@@ -150,7 +158,8 @@ class _TaskScreenState extends State<TaskScreen> {
             Align(
               alignment: Alignment.center,
               child: Text(
-                '3 tarefas aprovadas de 6',
+                overallCount ?? '',
+                // '3 tarefas aprovadas de 6',
                 style: TextFontStyle.textStyle13c101820NunitoSansW600.copyWith(
                   decoration: TextDecoration.underline,
                   fontSize: 15.sp,
@@ -160,13 +169,6 @@ class _TaskScreenState extends State<TaskScreen> {
             UIHelper.verticalSpace(10.h),
 
             // Progress Bar
-            /*    LinearPercentIndicator(
-                width: 1.sw,
-                lineHeight: 14.0,
-                percent: 0.5,
-                backgroundColor: Colors.grey,
-                progressColor: Colors.blue,
-              ), */
             Stack(
               children: [
                 // Background Bar
@@ -183,13 +185,12 @@ class _TaskScreenState extends State<TaskScreen> {
 
                 // Progress Bar
                 Container(
-                  width: 1.sw * progress,
+                  width: 1.sw * (overallPercentage ?? 0.0),
                   height: 14.h,
                   decoration: ShapeDecoration(
                     gradient: LinearGradient(
                       colors: [
-                        // ignore: deprecated_member_use
-                        AppColors.cF1C400.withOpacity(0.40),
+                        AppColors.cF1C400.withValues(alpha: 0.40),
                         AppColors.cF1C400,
                       ],
                     ),
@@ -214,7 +215,9 @@ class _TaskScreenState extends State<TaskScreen> {
                     child: Text('Something Went Wrong.\n Please try again.'),
                   );
                 } else if (snapshot.hasData) {
-                  final tasks = snapshot.data!.data!;
+                  // final tasks = snapshot.data!.overallData!.data; //snapshot.data!.data!;
+
+                  final tasks = snapshot.data!.data!.tasks!;
 
                   // Group tasks by status
                   final pendingTasks =
@@ -223,6 +226,8 @@ class _TaskScreenState extends State<TaskScreen> {
                       tasks.where((task) => task.status == 'approved').toList();
                   final rejectedTasks =
                       tasks.where((task) => task.status == 'rejected').toList();
+
+                  //     final pend =
 
                   return Column(
                     spacing: 10.h,
@@ -301,7 +306,7 @@ class _TaskScreenState extends State<TaskScreen> {
                 ),
               ],
             ), */
-            UIHelper.verticalSpaceLarge,
+            UIHelper.verticalSpaceExtraLarge,
           ],
         ),
       ),

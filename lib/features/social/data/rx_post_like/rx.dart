@@ -8,10 +8,9 @@ import '../../../../helpers/navigation_service.dart';
 import '../../../../helpers/strean_cleaner.dart';
 import '../../../../helpers/toast.dart';
 import '../../../../networks/rx_base.dart';
-import '../model/post_like_model.dart';
 import 'api.dart';
 
-final class PostLikeRx extends RxResponseInt<PostLikeModel> {
+final class PostLikeRx extends RxResponseInt<Map> {
   final api = PostLikeApi.instance;
 
   PostLikeRx({required super.empty, required super.dataFetcher});
@@ -20,7 +19,7 @@ final class PostLikeRx extends RxResponseInt<PostLikeModel> {
 
   Future<bool> postLikeRx({required int id}) async {
     try {
-      final PostLikeModel data = await api.postLike(id: id);
+       Map data = await api.postLike(id: id);
       handleSuccessWithReturn(data);
       return true;
     } catch (error) {

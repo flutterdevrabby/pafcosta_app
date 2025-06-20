@@ -20,7 +20,7 @@ import '../data/model/get_social_post_model.dart';
 
 // Tudo that means Instead of english =>> All
 class SocialAllWidget extends StatefulWidget {
-  final int id;
+  final int postId;
   final String authorPhoto;
   final String name;
   final String time;
@@ -45,7 +45,7 @@ class SocialAllWidget extends StatefulWidget {
     required this.commentsCount,
     required this.index,
     required this.isLiked,
-    required this.id,
+    required this.postId,
     required this.isBooked,
   });
 
@@ -214,11 +214,13 @@ class _SocialAllWidgetState extends State<SocialAllWidget> {
                   // LIke button
                   InkWell(
                     onTap: () {
-                      /* provider.toogleLikeUpdate(widget.id);
-                      log(widget.id.toString()); */
+                     
+                       provider.toogleLikeUpdate(widget.postId);
+                         getSocailPostRxObj.getSocialPostRx();
                     },
                     child: SvgPicture.asset(
-                      provider.isLikeList.contains(widget.id)
+                      //     provider.isLikeList.contains(widget.postId)
+                      widget.isLiked
                           ? Assets.icons.checkHeart
                           : Assets.icons.uncheckedHeart,
                       width: 30.w,
@@ -230,7 +232,10 @@ class _SocialAllWidgetState extends State<SocialAllWidget> {
                   UIHelper.horizontalSpace(2.w),
 
                   // like coint number show
-                  Text('5', style: TextFontStyle.textStyle15c000000NunitoW400),
+                  Text(
+                    widget.likeCount == 0 ? '' : widget.likeCount.toString(),
+                    style: TextFontStyle.textStyle15c000000NunitoW400,
+                  ),
 
                   UIHelper.horizontalSpace(10.w),
 
@@ -238,13 +243,13 @@ class _SocialAllWidgetState extends State<SocialAllWidget> {
                   InkWell(
                     onTap: () {
                       getCommentsRxObj
-                          .getCommentsRx(id: widget.id)
+                          .getCommentsRx(id: widget.postId)
                           .waitingForFutureWithoutBg()
                           .then((success) {
                             if (success) {
                               NavigationService.navigateToWithArgs(
                                 Routes.commentScreen,
-                                {'id': widget.id},
+                                {'id': widget.postId},
                               );
                             }
                           });
@@ -268,20 +273,20 @@ class _SocialAllWidgetState extends State<SocialAllWidget> {
 
                   Spacer(),
 
-                  /*  InkWell(
+                  InkWell(
                     onTap: () async {
-                      provider.togglePostBookmark(postId);
-                      await postBookmarkRxObj.postBookmarkRx(id: postId);
+                      /*  provider.togglePostBookmark(postId);
+                      await postBookmarkRxObj.postBookmarkRx(id: postId); */
                     },
                     child: SvgPicture.asset(
-                      isBooked
+                      widget.isBooked
                           ? Assets.icons.checkedBookmark
                           : Assets.icons.uncheckedBookmark,
                       width: 30.w,
                       height: 30.h,
                       fit: BoxFit.none,
                     ),
-                  ), */
+                  ),
                 ],
               );
             },

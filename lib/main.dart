@@ -21,7 +21,7 @@ void main() async {
   await GetStorage.init();
 
   diSetup();
-  // initiInternetChecker();
+ //  initiInternetChecker();
 
   DioSingleton.instance.create();
 

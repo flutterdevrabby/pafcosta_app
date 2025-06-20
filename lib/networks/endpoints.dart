@@ -27,7 +27,8 @@ final class Endpoints {
   static String addVote() => "/wp-json/rdo-task-points/v1/vote";
   static String logIn() => "/wp-json/rdo-jwt-auth/v1/token";
   static String logout() => "/wp-json/rdo-jwt-auth/v1/logout";
-  static String passwordReset() => "/wp-json/rdo-task-points/v1/request-password-reset";
+  static String passwordReset() =>
+      "/wp-json/rdo-task-points/v1/request-password-reset";
 
   static String signup() => "/wp-json/rdo-task-points/v1/register-user";
   static String companyJobPosition() =>
@@ -45,19 +46,19 @@ final class Endpoints {
       "/wp-json/rdo-task-points/v1/user-tasks/submitted-tasks?user_id=$userId";
 
   //Socail Bottom Bar
- static String socailPost({bool? isCompany, bool? trendings}) {
-  final params = <String, String>{};
-  if (isCompany != null) params['is_company_post'] = isCompany.toString();
-  if (trendings != null) params['trendings'] = trendings.toString();
+  static String socailPost({bool? isCompany, bool? trendings}) {
+    final params = <String, String>{};
+    if (isCompany != null) params['is_company_post'] = isCompany.toString();
+    if (trendings != null) params['trendings'] = trendings.toString();
 
-  if (params.isEmpty) return "/wp-json/rdo-task-points/v1/social-posts";
+    if (params.isEmpty) return "/wp-json/rdo-task-points/v1/social-posts";
 
-  final query = params.entries
-      .map((e) => "${e.key}=${Uri.encodeComponent(e.value)}")
-      .join('&');
+    final query = params.entries
+        .map((e) => "${e.key}=${Uri.encodeComponent(e.value)}")
+        .join('&');
 
-  return "/wp-json/rdo-task-points/v1/social-posts?$query";
-}
+    return "/wp-json/rdo-task-points/v1/social-posts?$query";
+  }
 
   static String getComments({required int id}) =>
       "/wp-json/rdo-task-points/v1/social-posts/comments?post_id=$id";
@@ -88,10 +89,9 @@ final class Endpoints {
   static String rankingLevel({required int userId}) =>
       "/wp-json/rdo-task-points/v1/user-points/ranking?user_id=$userId";
 
-      static String home({required int userId}) =>
+  static String home({required int userId}) =>
       "/wp-json/rdo-task-points/v1/user?user_id=$userId";
-      static String getVote() =>
-      "/wp-json/rdo-task-points/v1/votings";
+  static String getVote() => "/wp-json/rdo-task-points/v1/votings";
 
   /* // static String pro({required int categoryId}) => "/api/providers?category_id=$categoryId";
   static String providers({
