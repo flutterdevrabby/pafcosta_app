@@ -84,11 +84,11 @@ class _PublicationHistoryScreenState extends State<PublicationHistoryScreen> {
                         child: PublicHistoryTileWidget(
                           historyStatus:
                               data?.status == 'approved'
-                                  ? 'approved'
+                                  ? data?.statusLabel ?? ''
                                   : data?.status == 'pending'
-                                  ? 'pending'
+                                  ? data?.statusLabel ?? ''
                                   : data?.status == 'rejected'
-                                  ? 'rejected'
+                                  ? data?.statusLabel ?? ''
                                   : 'none',
                           time:
                               data?.createdAt != null
