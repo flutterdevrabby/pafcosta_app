@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:intl/intl.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
 import 'package:pafcosta/gen/assets.gen.dart';
 import 'package:pafcosta/helpers/ui_helpers.dart';
@@ -118,10 +117,7 @@ class PendingTaskWidget extends StatelessWidget {
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 10.w),
               child: Text(
-                DateFormat(
-                  'dd MMMM yyyy',
-                ).format(DateFormat('dd/MM/yyyy HH:mm:ss').parse(date)),
-
+                date,
                 style: TextFontStyle.textStyle10c101820NunitoSansW400,
               ),
             ),

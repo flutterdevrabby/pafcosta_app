@@ -49,7 +49,7 @@ class AnualVoteTileWidget extends StatelessWidget {
             height: 50.h,
             decoration: ShapeDecoration(
               image: DecorationImage(
-                image: AssetImage(image),
+                image: NetworkImage(image),
                 fit: BoxFit.cover,
               ),
               shape: OvalBorder(),

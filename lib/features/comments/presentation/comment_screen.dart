@@ -52,7 +52,7 @@ class _CommentScreenState extends State<CommentScreen> {
                 } else if (snapshot.data == null ||
                     snapshot.data!.data == null ||
                     snapshot.data!.data!.isEmpty) {
-                  return Center(child: Text('Comments not Available'));
+                  return Center(child: Text('Este post ainda não tem comentários'));
                 } else {
                   return ListView.separated(
                     padding: EdgeInsets.only(bottom: 10.h, top: 10.h),
@@ -175,15 +175,15 @@ class _CommentScreenState extends State<CommentScreen> {
                             .waitingForFutureWithoutBg()
                             .then((success) {
                               ToastUtil.showShortToast(
-                                title: 'Awesome',
-                                message: 'Comments Pending Request Successully',
+                                title: 'Comentário enviado',
+                                message: 'O comentário ficará disponível assim que aprovado',
                               );
                               NavigationService.goBack;
                             });
                       } else {
                         ToastUtil.showShortToast(
-                          title: 'Warning',
-                          message: 'Please add your Comments??',
+                          title: 'Atenção',
+                          message: 'Adicione texto ao comentário',
                         );
                       }
                     },
