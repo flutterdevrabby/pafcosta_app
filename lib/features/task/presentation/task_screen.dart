@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:intl/intl.dart';
 import 'package:pafcosta/common_widgets/custom_appbar.dart';
 import 'package:pafcosta/constants/app_constants.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
@@ -221,11 +222,17 @@ class _TaskScreenState extends State<TaskScreen> {
 
                   // Group tasks by status
                   final pendingTasks =
-                      tasks.where((task) => task.status == 'pending').toList();
+                      tasks
+                          .where((task) => task.statusCode == 'pending')
+                          .toList();
                   final approvedTasks =
-                      tasks.where((task) => task.status == 'approved').toList();
+                      tasks
+                          .where((task) => task.statusCode == 'approved')
+                          .toList();
                   final rejectedTasks =
-                      tasks.where((task) => task.status == 'rejected').toList();
+                      tasks
+                          .where((task) => task.statusCode == 'rejected')
+                          .toList();
 
                   //     final pend =
 
@@ -240,11 +247,16 @@ class _TaskScreenState extends State<TaskScreen> {
                               pendingTasks.map((data) {
                                 return PendingTaskWidget(
                                   color: AppColors.cFFA500,
-                                  isStatus: data.status ?? '',
+                                  isStatus: data.statusLabel ?? '',
                                   title: data.parentTask?.title ?? '',
                                   points: data.taskPoints ?? '',
                                   subtitle: data.description ?? '',
-                                  date: data.datetimeSubmission ?? '',
+                                  date:
+                                      data.datetimeSubmission != null
+                                          ? DateFormat(
+                                            'HH:mm',
+                                          ).format(data.datetimeSubmission!)
+                                          : '',
                                 );
                               }).toList(),
                         ),
@@ -257,11 +269,16 @@ class _TaskScreenState extends State<TaskScreen> {
                               approvedTasks.map((data) {
                                 return PendingTaskWidget(
                                   color: AppColors.c28A745,
-                                  isStatus: data.status ?? '',
+                                  isStatus: data.statusLabel ?? '',
                                   title: data.parentTask?.title ?? '',
                                   points: data.taskPoints ?? '',
                                   subtitle: data.description ?? '',
-                                  date: data.datetimeSubmission ?? '',
+                                 date:
+                                      data.datetimeSubmission != null
+                                          ? DateFormat(
+                                            'dd/MM/yyyy HH:mm:ss',
+                                          ).format(data.datetimeSubmission!)
+                                          : '',
                                 );
                               }).toList(),
                         ),
@@ -274,11 +291,16 @@ class _TaskScreenState extends State<TaskScreen> {
                               rejectedTasks.map((data) {
                                 return PendingTaskWidget(
                                   color: AppColors.cDC3545,
-                                  isStatus: data.status ?? '',
+                                  isStatus: data.statusLabel ?? '',
                                   title: data.parentTask?.title ?? '',
                                   points: data.taskPoints ?? '',
                                   subtitle: data.description ?? '',
-                                  date: data.datetimeSubmission ?? '',
+                                 date:
+                                      data.datetimeSubmission != null
+                                          ? DateFormat(
+                                            'dd/MM/yyyy HH:mm:ss',
+                                          ).format(data.datetimeSubmission!)
+                                          : '',
                                 );
                               }).toList(),
                         ),

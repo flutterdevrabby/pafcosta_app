@@ -14,7 +14,7 @@ import '../../../helpers/navigation_service.dart';
 import '../../../helpers/ui_helpers.dart';
 import '../../../networks/api_acess.dart';
 import '../../home/widgets/custom_drawer_widget.dart';
-import '../data/models/task_history_model.dart';
+import '../../task/data/rx_get_task_filter/model/task_filtering_model.dart';
 import '../widgets/task_history_tile_widget.dart';
 
 class TaskHistoryScreen extends StatefulWidget {
@@ -74,15 +74,15 @@ class _TaskHistoryScreenState extends State<TaskHistoryScreen> {
             ),
             UIHelper.verticalSpace(20.h),
             
-            StreamBuilder<TaskHistoryModel>(
-              stream: historyTaskRxObj.historyTaskRxStream,
+            StreamBuilder<TaskFilteringModel>(
+                stream: taskFilteringRxObj.taskFilteringRxStream,
               builder: (context, snapshot) {
                 if (snapshot.connectionState == ConnectionState.waiting) {
                   return WaitingWidget();
                 } else if (snapshot.hasError) {
                   return Center(child: Text('Something went Wrong'));
                 } else if (snapshot.hasData) {
-                  TaskHistoryModel? taskHistoryModel = snapshot.data;
+                  TaskFilteringModel? taskHistoryModel = snapshot.data;
 
                   return ListView.builder(
                     itemCount:
@@ -101,26 +101,26 @@ class _TaskHistoryScreenState extends State<TaskHistoryScreen> {
                         padding: EdgeInsets.symmetric(vertical: 10.h),
                         child: TaskHistoryTileWidget(
                           backgroundColor:
-                              data?.status == 'approved'
+                              data?.statusCode == 'approved'
                                   ? AppColors.c28A745
-                                  : data?.status == 'pending'
+                                  : data?.statusCode == 'pending'
                                   ? AppColors.cFFA500
-                                  : data?.status == 'rejected'
+                                  : data?.statusCode == 'rejected'
                                   ? AppColors.cDC3545
                                   : Colors.grey,
                           taskStatus:
-                              data?.status == 'approved'
-                                  ? 'approved'
-                                  : data?.status == 'pending'
-                                  ? 'pending'
-                                  : data?.status == 'rejected'
-                                  ? 'rejected'
+                              data?.statusCode == 'approved'
+                                  ? data?.statusLabel ?? ''
+                                  : data?.statusCode == 'pending'
+                                  ? data?.statusLabel ?? ''
+                                  : data?.statusCode == 'rejected'
+                                  ? data?.statusLabel ?? ''
                                   : 'none',
-                          time: DateFormat("HH:mm").format(
-                            DateFormat(
-                              "dd/MM/yyyy HH:mm:ss",
-                            ).parse(data?.datetimeSubmission ?? ''),
-                          ),
+                          time: data?.datetimeSubmission != null
+                              ? DateFormat('HH:mm').format(data!.datetimeSubmission!)
+                              : '',
+                          
+                       
                           points: data?.taskPoints ?? '',
                           title: data?.parentTask?.title ?? "",
                           subtitle: data?.description ?? '',
