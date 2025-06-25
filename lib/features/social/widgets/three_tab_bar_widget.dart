@@ -21,7 +21,7 @@ class _ThreeTabBarWidgetState extends State<ThreeTabBarWidget>
     _tabController.addListener(() {
       if (_tabController.indexIsChanging) {
         // This triggers when the tab is tapped or changed
-        print('Selected tab index: ${_tabController.index}');
+       // print('Selected tab index: ${_tabController.index}');
         // You can also call a callback or setState here
       }
     });

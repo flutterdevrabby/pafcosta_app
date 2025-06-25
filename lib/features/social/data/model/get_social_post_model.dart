@@ -19,7 +19,9 @@ class GetSocialPostModel {
         data:
             json["data"] == null
                 ? []
-                : List<GetSocialPostList>.from(json["data"]!.map((x) => GetSocialPostList.fromJson(x))),
+                : List<GetSocialPostList>.from(
+                  json["data"]!.map((x) => GetSocialPostList.fromJson(x)),
+                ),
       );
 
   Map<String, dynamic> toJson() => {
@@ -35,6 +37,7 @@ class GetSocialPostList {
   final String? title;
   final String? content;
   final String? status;
+  final String? statusLabel;
   final bool? isCompanyPost;
   final String? featuredImage;
   final List<OnboardImageVideo>? onboardImageVideoList;
@@ -51,6 +54,7 @@ class GetSocialPostList {
     this.title,
     this.content,
     this.status,
+    this.statusLabel,
     this.isCompanyPost,
     this.featuredImage,
     this.onboardImageVideoList,
@@ -63,38 +67,44 @@ class GetSocialPostList {
     this.createdAt,
   });
 
-  factory GetSocialPostList.fromRawJson(String str) => GetSocialPostList.fromJson(json.decode(str));
+  factory GetSocialPostList.fromRawJson(String str) =>
+      GetSocialPostList.fromJson(json.decode(str));
 
   String toRawJson() => json.encode(toJson());
 
-  factory GetSocialPostList.fromJson(Map<String, dynamic> json) => GetSocialPostList(
-    id: json["id"],
-    title: json["title"],
-    content: json["content"],
-    status: json["status"],
-    isCompanyPost: json["is_company_post"],
-    featuredImage: json["featured_image"],
-    onboardImageVideoList:
-        json["images"] == null
-            ? []
-            : List<OnboardImageVideo>.from(
-              json["images"]!.map((x) => OnboardImageVideo.fromJson(x)),
-            ),
-    likes: json["likes"],
-    favorites: json["favorites"],
-    currentUserLiked: json["current_user_liked"],
-    currentUserFavorited: json["current_user_favorited"],
-    commentsCount: json["comments_count"],
-    author: json["author"] == null ? null : Author.fromJson(json["author"]),
-    createdAt:
-        json["created_at"] == null ? null : DateTime.parse(json["created_at"]),
-  );
+  factory GetSocialPostList.fromJson(Map<String, dynamic> json) =>
+      GetSocialPostList(
+        id: json["id"],
+        title: json["title"],
+        content: json["content"],
+        status: json["status"],
+         statusLabel: json["status_label"],
+        isCompanyPost: json["is_company_post"],
+        featuredImage: json["featured_image"],
+        onboardImageVideoList:
+            json["images"] == null
+                ? []
+                : List<OnboardImageVideo>.from(
+                  json["images"]!.map((x) => OnboardImageVideo.fromJson(x)),
+                ),
+        likes: json["likes"],
+        favorites: json["favorites"],
+        currentUserLiked: json["current_user_liked"],
+        currentUserFavorited: json["current_user_favorited"],
+        commentsCount: json["comments_count"],
+        author: json["author"] == null ? null : Author.fromJson(json["author"]),
+        createdAt:
+            json["created_at"] == null
+                ? null
+                : DateTime.parse(json["created_at"]),
+      );
 
   Map<String, dynamic> toJson() => {
     "id": id,
     "title": title,
     "content": content,
     "status": status,
+    "status_label": statusLabel,
     "is_company_post": isCompanyPost,
     "featured_image": featuredImage,
     "images":
