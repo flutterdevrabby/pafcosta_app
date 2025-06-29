@@ -16,6 +16,7 @@ import '../../../../common_widgets/custom_appbar.dart';
 import '../../../../common_widgets/custom_button.dart';
 import '../../../../common_widgets/custom_drop_down_widget.dart';
 import '../../../../gen/colors.gen.dart';
+import '../../../../helpers/url_lunch.dart';
 import '../../../../provider/sign_in_provider.dart';
 
 class SignupScreen extends StatefulWidget {
@@ -199,7 +200,7 @@ class _SignupScreenState extends State<SignupScreen> {
                   if (value == null || value.isEmpty) {
                     return 'This field is required';
                   }
-                
+
                   return null;
                 },
                 keyboardType: TextInputType.number,
@@ -332,6 +333,14 @@ class _SignupScreenState extends State<SignupScreen> {
                             style: TextFontStyle
                                 .textStyle15c000000NunitoSansSemiBoldw700
                                 .copyWith(decoration: TextDecoration.underline),
+                            recognizer:
+                                TapGestureRecognizer()
+                                  ..onTap = () {
+                                    urlLaunch(
+                                      'https://sandbox.iva.makeasy.pt/termos-condicoes',
+                                      //  'https://blogger.googleblog.com/',
+                                    );
+                                  },
                           ),
                           TextSpan(
                             text: 'e com a ',
@@ -343,6 +352,15 @@ class _SignupScreenState extends State<SignupScreen> {
                             style: TextFontStyle
                                 .textStyle15c000000NunitoSansSemiBoldw700
                                 .copyWith(decoration: TextDecoration.underline),
+
+                            recognizer:
+                                TapGestureRecognizer()
+                                  ..onTap = () {
+                                    urlLaunch(
+                                      'https://sandbox.iva.makeasy.pt/politica-privacidade',
+                                       // 'https://blogger.googleblog.com/',
+                                    );
+                                  },
                           ),
                         ],
                       ),
