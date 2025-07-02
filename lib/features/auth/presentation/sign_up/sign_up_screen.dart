@@ -8,6 +8,7 @@ import 'package:pafcosta/constants/text_font_style.dart';
 import 'package:pafcosta/constants/validator.dart';
 import 'package:pafcosta/gen/assets.gen.dart';
 import 'package:pafcosta/helpers/all_routes.dart';
+import 'package:pafcosta/helpers/loading_helper.dart';
 import 'package:pafcosta/helpers/navigation_service.dart';
 import 'package:pafcosta/helpers/ui_helpers.dart';
 import 'package:provider/provider.dart';
@@ -16,6 +17,8 @@ import '../../../../common_widgets/custom_appbar.dart';
 import '../../../../common_widgets/custom_button.dart';
 import '../../../../common_widgets/custom_drop_down_widget.dart';
 import '../../../../gen/colors.gen.dart';
+import '../../../../helpers/url_lunch.dart';
+import '../../../../networks/api_acess.dart';
 import '../../../../provider/sign_in_provider.dart';
 
 class SignupScreen extends StatefulWidget {
@@ -28,9 +31,10 @@ class SignupScreen extends StatefulWidget {
 class _SignupScreenState extends State<SignupScreen> {
   final TextEditingController _nameController = TextEditingController();
   final TextEditingController _emailController = TextEditingController();
-  final TextEditingController _cargoController = TextEditingController();
+  final TextEditingController _nifController = TextEditingController();
   final TextEditingController _anosController = TextEditingController();
-  final TextEditingController _palavraController = TextEditingController();
+  final TextEditingController _passwordController = TextEditingController();
+  final TextEditingController _confirmController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
 
   bool isChecked = false;
@@ -60,6 +64,20 @@ class _SignupScreenState extends State<SignupScreen> {
       selectedCargoTitle = _cargoList[0]['title'];
       selectedCargoId = _cargoList[0]['id'];
     }
+
+    //  jobPositionRxObj.jobPositionRx();
+  }
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    _emailController.dispose();
+    _nifController.dispose();
+    _passwordController.dispose();
+    _anosController.dispose();
+    _confirmController.dispose();
+
+    super.dispose();
   }
 
   @override
@@ -172,7 +190,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 },
                 keyboardType: TextInputType.number,
                 textInputAction: TextInputAction.next,
-                controller: _cargoController,
+                controller: _nifController,
 
                 hintText: 'Número de identificação fiscal',
                 prefixIcon: Assets.icons.address,
@@ -199,7 +217,7 @@ class _SignupScreenState extends State<SignupScreen> {
                   if (value == null || value.isEmpty) {
                     return 'This field is required';
                   }
-                
+
                   return null;
                 },
                 keyboardType: TextInputType.number,
@@ -226,7 +244,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     keyboardType: TextInputType.visiblePassword,
                     validator: passwordValidator,
                     textInputAction: TextInputAction.next,
-                    controller: _palavraController,
+                    controller: _passwordController,
                     hintText: 'Criar palavra-passe',
                     suffixIcon: IconButton(
                       onPressed: provider.togglePasswordVisibility,
@@ -250,6 +268,8 @@ class _SignupScreenState extends State<SignupScreen> {
                 },
               ),
               UIHelper.verticalSpace(20.h),
+
+              // COnfrim Password Conttroller
               Consumer<SignupProvider>(
                 builder: (context, provider, child) {
                   return CustomTextFormField(
@@ -258,10 +278,10 @@ class _SignupScreenState extends State<SignupScreen> {
                     validator:
                         (value) => confirmPasswordValidator(
                           value,
-                          _palavraController.text,
+                          _passwordController.text,
                         ),
                     textInputAction: TextInputAction.next,
-                    controller: _nameController,
+                    controller: _confirmController,
                     hintText: 'Confirmar palavra-passe',
                     suffixIcon: IconButton(
                       onPressed: provider.toggleConfirmPasswordVisibility,
@@ -332,6 +352,14 @@ class _SignupScreenState extends State<SignupScreen> {
                             style: TextFontStyle
                                 .textStyle15c000000NunitoSansSemiBoldw700
                                 .copyWith(decoration: TextDecoration.underline),
+                            recognizer:
+                                TapGestureRecognizer()
+                                  ..onTap = () {
+                                    urlLaunch(
+                                      'https://sandbox.iva.makeasy.pt/termos-condicoes',
+                                      //'https://blogger.googleblog.com/',
+                                    );
+                                  },
                           ),
                           TextSpan(
                             text: 'e com a ',
@@ -343,6 +371,15 @@ class _SignupScreenState extends State<SignupScreen> {
                             style: TextFontStyle
                                 .textStyle15c000000NunitoSansSemiBoldw700
                                 .copyWith(decoration: TextDecoration.underline),
+
+                            recognizer:
+                                TapGestureRecognizer()
+                                  ..onTap = () {
+                                    urlLaunch(
+                                      'https://sandbox.iva.makeasy.pt/politica-privacidade',
+                                      //   'https://blogger.googleblog.com/',
+                                    );
+                                  },
                           ),
                         ],
                       ),
@@ -371,10 +408,27 @@ class _SignupScreenState extends State<SignupScreen> {
                       );
                       return;
                     }
-                    NavigationService.navigateToWithArgs(
-                      Routes.navigationBarScreen,
-                      {'index': 2},
-                    );
+
+                    postSignupRxObj
+                        .postSignupRx(
+                          name: _nameController.text.toString(),
+                          email: _emailController.text.toString().trim(),
+                          nif: _nifController.text.toString().trim(),
+                          password: _passwordController.text.toString().trim(),
+                          jobPositionId: selectedCargoId.toString().trim(),
+                          yearsInCompany:
+                              _anosController.text.toString().trim(),
+                        )
+                        .waitingForFutureWithoutBg()
+                        .then((success) {
+                          if (success) {
+                            NavigationService.navigateToUntilReplacement(
+                              Routes.logInScreen,
+                            );
+
+                            _formKey.currentState!.reset();
+                          }
+                        });
                   }
                 },
                 color: AppColors.cF1C400,

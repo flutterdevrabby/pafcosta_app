@@ -6,25 +6,20 @@ import 'package:rxdart/rxdart.dart';
 import '../../../../helpers/toast.dart';
 import '../../../../networks/rx_base.dart';
 import 'api.dart';
-import 'model/password_reset_model.dart';
 
-final class PasswordResetRx extends RxResponseInt<PasswordResetModel> {
+final class PasswordResetRx extends RxResponseInt<Map> {
   final api = PasswordResetApi.instance;
 
   PasswordResetRx({required super.empty, required super.dataFetcher});
 
-  ValueStream<PasswordResetModel> get passwordResetRxStream =>
-      dataFetcher.stream;
+  ValueStream<Map> get passwordResetRxStream => dataFetcher.stream;
 
   Future<bool> passwordResetRx({
     required String nif,
     required String newPassword,
   }) async {
     try {
-      PasswordResetModel data = await api.passwordReset(
-        newPassword: newPassword,
-        nif: nif,
-      );
+      Map data = await api.passwordReset(newPassword: newPassword, nif: nif);
       handleSuccessWithReturn(data);
       return true;
     } catch (error) {

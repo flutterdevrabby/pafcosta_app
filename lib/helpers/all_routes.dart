@@ -39,7 +39,7 @@ final class Routes {
   static const String resetPasswordScreen = '/resetPasswordScreen';
   static const String editProfileScreen = '/editProfileScreen';
   static const String bookMarkScreen = '/bookMarkScreen';
-  static const String otpScreen = '/tpScreen';
+  static const String otpScreen = '/otpScreen';
   static const String favoriteScreen = '/favoriteScreen';
   static const String historyScreen = '/historyScreen';
 }
@@ -68,9 +68,15 @@ final class RouteGenerator {
             )
             : CupertinoPageRoute(builder: (context) => FavoriteScreen());
       case Routes.otpScreen:
+        final args = settings.arguments as Map;
         return Platform.isAndroid
-            ? _FadedTransitionRoute(widget: OtpScreen(), settings: settings)
-            : CupertinoPageRoute(builder: (context) => OtpScreen());
+            ? _FadedTransitionRoute(
+              widget: OtpScreen(nif: args["nif"]),
+              settings: settings,
+            )
+            : CupertinoPageRoute(
+              builder: (context) => OtpScreen(nif: args["nif"]),
+            );
       case Routes.bookMarkScreen:
         final args = settings.arguments as Map;
         return Platform.isAndroid

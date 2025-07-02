@@ -29,6 +29,9 @@ final class Endpoints {
   static String logout() => "/wp-json/rdo-jwt-auth/v1/logout";
   static String passwordReset() =>
       "/wp-json/rdo-task-points/v1/request-password-reset";
+  static String jobPositionEnd() =>
+      "/wp-json/rdo-task-points/v1/job-positions";
+
 
   static String signup() => "/wp-json/rdo-task-points/v1/register-user";
   static String companyJobPosition() =>

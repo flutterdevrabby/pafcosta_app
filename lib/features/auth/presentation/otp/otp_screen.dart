@@ -5,6 +5,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:pafcosta/common_widgets/custom_text_form_field.dart';
 import 'package:pafcosta/constants/text_font_style.dart';
 import 'package:pafcosta/gen/assets.gen.dart';
+import 'package:pafcosta/helpers/loading_helper.dart';
 import 'package:pafcosta/helpers/navigation_service.dart';
 import 'package:pafcosta/helpers/ui_helpers.dart';
 
@@ -12,9 +13,11 @@ import '../../../../common_widgets/custom_appbar.dart';
 import '../../../../common_widgets/custom_button.dart';
 import '../../../../gen/colors.gen.dart';
 import '../../../../helpers/all_routes.dart';
+import '../../../../networks/api_acess.dart';
 
 class OtpScreen extends StatefulWidget {
-  const OtpScreen({super.key});
+  final String nif;
+  const OtpScreen({super.key, required this.nif});
 
   @override
   State<OtpScreen> createState() => _OtpScreenState();
@@ -27,10 +30,24 @@ class _OtpScreenState extends State<OtpScreen> {
   final _formKey = GlobalKey<FormState>();
 
   @override
+  void initState() {
+    super.initState();
+    _nifController.text = widget.nif;
+  }
+
+  @override
+  void dispose() {
+    _nifController.dispose();
+    _otpController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(
         actions: [],
+        automaticallyImplyLeading: true,
         backgroundColor: AppColors.scaffoldBackgroundColor,
         title: 'Finalizar recuperação',
         centerTitle: false,
@@ -73,29 +90,16 @@ class _OtpScreenState extends State<OtpScreen> {
               ),
               UIHelper.verticalSpace(10.h),
               CustomTextFormField(
-                validator: (value) {
-                  if (value == null || value.isEmpty) {
-                    return 'This field is required';
-                  }
-
-                  if (value.length != 9) {
-                    return 'The NIF must have exactly 9 digits';
-                  }
-                  null;
-                  return null;
-                },
-                keyboardType: TextInputType.number,
-                textInputAction: TextInputAction.next,
                 controller: _nifController,
-
+                readOnly: true,
                 hintText: 'Número de identificação fiscal',
                 prefixIcon: Assets.icons.address,
-                inputFormatters: [
+
+                /*  inputFormatters: [
                   // digit only
                   FilteringTextInputFormatter.digitsOnly,
                   LengthLimitingTextInputFormatter(9),
-                ],
-
+                ], */
                 prefixIconColorFilter: ColorFilter.mode(
                   AppColors.c8F9098,
                   BlendMode.srcIn,
@@ -124,7 +128,6 @@ class _OtpScreenState extends State<OtpScreen> {
                 keyboardType: TextInputType.number,
                 textInputAction: TextInputAction.next,
                 controller: _otpController,
-
                 hintText: 'Insira o código de verificação',
                 prefixIcon: Assets.icons.primeKey,
                 inputFormatters: [
@@ -166,11 +169,21 @@ class _OtpScreenState extends State<OtpScreen> {
               CustomButton(
                 buttonName: 'Concluir',
                 onPressed: () {
-                  // if (_formKey.currentState!.validate()) {}
-                  NavigationService.popAndReplaceWihArgs(
-                    Routes.navigationBarScreen,
-                    {"index": 2},
-                  );
+                  if (_formKey.currentState!.validate()) {
+                    otpVerifyRxObj
+                        .otpVerifyRx(
+                          nif: widget.nif,
+                          verificationCode: _otpController.text.toString(),
+                        )
+                        .waitingForFutureWithoutBg()
+                        .then((success) {
+                          if (success) {
+                            NavigationService.navigateToReplacement(
+                              Routes.logInScreen,
+                            );
+                          }
+                        });
+                  }
                 },
                 color: AppColors.cF1C400,
                 side: BorderSide.none,
