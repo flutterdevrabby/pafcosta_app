@@ -1,19 +1,17 @@
-/* import 'dart:developer';
+import 'dart:developer';
 import 'package:dio/dio.dart';
 import 'package:rxdart/rxdart.dart';
-import '../../../../constants/app_constants.dart';
-import '../../../../helpers/di.dart';
 import '../../../../helpers/toast.dart';
-import '../../../../networks/dio/dio.dart';
 import '../../../../networks/rx_base.dart';
 import 'api.dart';
+import 'model/post_signup_model.dart';
 
-final class PostSignupRx extends RxResponseInt<Map> {
+final class PostSignupRx extends RxResponseInt<SignupModel> {
   final api = PostSignupApi.instance;
 
   PostSignupRx({required super.empty, required super.dataFetcher});
 
-  ValueStream<Map> get postSignupRxStream => dataFetcher.stream;
+  ValueStream<SignupModel> get postSignupRxStream => dataFetcher.stream;
 
   Future<bool> postSignupRx({
     required String name,
@@ -24,7 +22,7 @@ final class PostSignupRx extends RxResponseInt<Map> {
     required String yearsInCompany,
   }) async {
     try {
-      Map data = await api.postSignup(
+      SignupModel data = await api.postSignup(
         name: name,
         email: email,
         nif: nif,
@@ -40,14 +38,7 @@ final class PostSignupRx extends RxResponseInt<Map> {
   }
 
   @override
-  handleSuccessWithReturn(data) {
-   
-   
-
-    var token = data.data!.token!;
-    appData.write(kKeyAccessToken, token);
-    appData.write(kKeyIsLoggedIn, true);
-    DioSingleton.instance.update(token);
+  handleSuccessWithReturn(SignupModel data) {
     dataFetcher.sink.add(data);
     return true;
   }
@@ -58,18 +49,24 @@ final class PostSignupRx extends RxResponseInt<Map> {
       if (error.response!.statusCode == 400) {
         ToastUtil.showShortToast(
           title: 'Warning',
-          message: error.response!.data["error"],
+          message: error.response!.data["message"],
         );
       } else {
-        ToastUtil.showShortToast(
-          title: 'Warning',
-          message: error.response!.data["error"],
-        );
+        if (error.response!.statusCode == 401) {
+          ToastUtil.showShortToast(
+            title: 'UnAuthorised',
+            message: error.response!.data["message"],
+          );
+        } else {
+          ToastUtil.showShortToast(
+            title: 'Warning',
+            message: error.response!.data["message"],
+          );
+        }
       }
+      log(error.toString());
+      dataFetcher.sink.addError(error);
+      return false;
     }
-    log(error.toString());
-    dataFetcher.sink.addError(error);
-    return false;
   }
 }
- */

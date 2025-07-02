@@ -1,4 +1,5 @@
 import 'package:pafcosta/features/Evolution/data/rx_get/model/evolution_model_1y.dart';
+import 'package:pafcosta/features/auth/data/rx_post_signup/model/post_signup_model.dart';
 import 'package:rxdart/rxdart.dart';
 
 import '../features/Evolution/data/rx_get/model/evolution_model_1d.dart';
@@ -11,12 +12,15 @@ import '../features/Evolution/data/rx_get/rx_get_7d/rx.dart';
 import '../features/anual_vote/data/rx_get_vote/models/vote_model.dart';
 import '../features/anual_vote/data/rx_get_vote/rx.dart';
 import '../features/anual_vote/data/rx_post_vote/rx.dart';
+import '../features/auth/data/rx_get_job_position/model/job_poistion_model.dart';
+import '../features/auth/data/rx_get_job_position/rx.dart';
 import '../features/auth/data/rx_password_reset/model/password_reset_model.dart';
 import '../features/auth/data/rx_password_reset/rx.dart';
 import '../features/auth/data/rx_post_login/model/post_login_model.dart';
 import '../features/auth/data/rx_post_login/rx.dart';
 import '../features/auth/data/rx_post_logout/model/logout_model.dart';
 import '../features/auth/data/rx_post_logout/rx.dart';
+import '../features/auth/data/rx_post_signup/rx.dart';
 import '../features/bookmark/data/models/bookmark_model.dart';
 import '../features/bookmark/data/rx_get_bookmark/rx.dart';
 import '../features/comments/data/rx_post_comments/rx.dart';
@@ -154,7 +158,11 @@ PostVoteRx postVoteRxObj = PostVoteRx(
   empty: {},
   dataFetcher: BehaviorSubject<Map>(),
 );
-/* CompanyPositionRx companyPositionRxObj = CompanyPositionRx(
-  empty: CompanyPositionModel(),
-  dataFetcher: BehaviorSubject<CompanyPositionModel>(),
-); */
+ PostSignupRx postSignupRxObj = PostSignupRx(
+  empty: SignupModel(),
+  dataFetcher: BehaviorSubject<SignupModel>(),
+); 
+ JobPositionRx jobPositionRxObj = JobPositionRx(
+  empty: JobPostionModel(),
+  dataFetcher: BehaviorSubject<JobPostionModel>(),
+); 
