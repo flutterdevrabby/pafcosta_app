@@ -8,7 +8,6 @@ import 'package:pafcosta/constants/validator.dart';
 import 'package:pafcosta/gen/assets.gen.dart';
 import 'package:pafcosta/helpers/loading_helper.dart';
 import 'package:pafcosta/helpers/navigation_service.dart';
-import 'package:pafcosta/helpers/toast.dart';
 import 'package:pafcosta/helpers/ui_helpers.dart';
 import 'package:provider/provider.dart';
 
@@ -16,6 +15,7 @@ import '../../../../common_widgets/custom_appbar.dart';
 import '../../../../common_widgets/custom_button.dart';
 import '../../../../gen/colors.gen.dart';
 import '../../../../helpers/all_routes.dart';
+import '../../../../helpers/toast.dart';
 import '../../../../networks/api_acess.dart';
 import '../../../../provider/reset_password_provider.dart';
 
@@ -36,10 +36,14 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(
+        automaticallyImplyLeading: true,
         actions: [],
-        leading: BackButton(color: AppColors.c000000,onPressed: () {
-          NavigationService.goBack;
-        },),
+        leading: BackButton(
+          color: AppColors.c000000,
+          onPressed: () {
+            NavigationService.goBack;
+          },
+        ),
         backgroundColor: AppColors.scaffoldBackgroundColor,
         title: 'Recuperar palavra-passe',
         centerTitle: false,
@@ -216,23 +220,26 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
               CustomButton(
                 buttonName: 'Enviar',
                 onPressed: () {
-                      if (_formKey.currentState!.validate()) {
-
-                        passwordResetRxObj.passwordResetRx(
-                          nif: _nifController.text.toString(), 
-                          newPassword: _confirmController.text.toString()
-                          ).waitingForFutureWithoutBg().then((success){
-
-                            if(success) {
-NavigationService.navigateToReplacement(Routes.otpScreen);
-
-ToastUtil.showShortToast(title: success['message'], message: '');
-                            }
-
-                          });
-                      }
-
-               
+                  if (_formKey.currentState!.validate()) {
+                    passwordResetRxObj
+                        .passwordResetRx(
+                          nif: _nifController.text.toString(),
+                          newPassword: _passwordController.text.toString(),
+                        )
+                        .waitingForFutureWithoutBg()
+                        .then((success) {
+                          if (success) {
+                            ToastUtil.showShortToast(
+                              title: 'Verification code sent to your email',
+                              message: '',
+                            );
+                            NavigationService.popAndReplaceWihArgs(
+                              Routes.otpScreen,
+                              {"nif": _nifController.text.toString()},
+                            );
+                          }
+                        });
+                  }
                 },
                 color: AppColors.cF1C400,
                 side: BorderSide.none,

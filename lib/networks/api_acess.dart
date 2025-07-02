@@ -14,12 +14,12 @@ import '../features/anual_vote/data/rx_get_vote/rx.dart';
 import '../features/anual_vote/data/rx_post_vote/rx.dart';
 import '../features/auth/data/rx_get_job_position/model/job_poistion_model.dart';
 import '../features/auth/data/rx_get_job_position/rx.dart';
-import '../features/auth/data/rx_password_reset/model/password_reset_model.dart';
 import '../features/auth/data/rx_password_reset/rx.dart';
 import '../features/auth/data/rx_post_login/model/post_login_model.dart';
 import '../features/auth/data/rx_post_login/rx.dart';
 import '../features/auth/data/rx_post_logout/model/logout_model.dart';
 import '../features/auth/data/rx_post_logout/rx.dart';
+import '../features/auth/data/rx_post_otp_verify/rx.dart';
 import '../features/auth/data/rx_post_signup/rx.dart';
 import '../features/bookmark/data/models/bookmark_model.dart';
 import '../features/bookmark/data/rx_get_bookmark/rx.dart';
@@ -147,8 +147,8 @@ LogoutRx logoutRxObj = LogoutRx(
   dataFetcher: BehaviorSubject<LogoutModel>(),
 );
 PasswordResetRx passwordResetRxObj = PasswordResetRx(
-  empty: PasswordResetModel(),
-  dataFetcher: BehaviorSubject<PasswordResetModel>(),
+  empty: {},
+  dataFetcher: BehaviorSubject<Map>(),
 );
 GetVoteRx getVoteRxObj = GetVoteRx(
   empty: VoteModel(),
@@ -165,4 +165,8 @@ PostVoteRx postVoteRxObj = PostVoteRx(
  JobPositionRx jobPositionRxObj = JobPositionRx(
   empty: JobPostionModel(),
   dataFetcher: BehaviorSubject<JobPostionModel>(),
+); 
+ OtpVerifyRx otpVerifyRxObj = OtpVerifyRx(
+  empty: {},
+  dataFetcher: BehaviorSubject<Map>(),
 ); 
